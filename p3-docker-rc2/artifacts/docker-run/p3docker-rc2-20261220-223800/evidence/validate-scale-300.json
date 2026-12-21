@@ -1,0 +1,1067 @@
+{
+  "checks": [
+    {
+      "detail": "workflow p3docker-rc2-20261220-223800-scale4-300 found (status=SUCCEEDED, state_version=2)",
+      "name": "workflow_exists",
+      "pass": true
+    },
+    {
+      "detail": "300 task(s) terminal",
+      "name": "all_tasks_terminal",
+      "pass": true
+    },
+    {
+      "detail": "workflow.status=SUCCEEDED expected=SUCCEEDED (succeeded=300, failed=0, cancelled=0)",
+      "name": "workflow_status_matches_tasks",
+      "pass": true
+    },
+    {
+      "detail": "status=SUCCEEDED state_version=2 finished_at_ms=Some(1797778397166)",
+      "name": "workflow_terminal_fields",
+      "pass": true
+    },
+    {
+      "detail": "300 task(s): input_digest==sha256(payload), steps mirror, task-scoped unique idempotency_key (dup_keys=0)",
+      "name": "task_inputs_and_keys",
+      "pass": true
+    },
+    {
+      "detail": "300 terminal task(s): completed_at/state_version/result_ref/last_error consistent",
+      "name": "task_terminal_fields",
+      "pass": true
+    },
+    {
+      "detail": "300 succeeded task(s): result.output == p3_core::execute_pure and output_digest recomputed (300 checked)",
+      "name": "outputs_recomputed",
+      "pass": true
+    },
+    {
+      "detail": "results=300 final_effects=300 succeeded=300 failed=0 cancelled=0; failed/cancelled have 0 results/effects",
+      "name": "one_result_one_effect_per_succeeded",
+      "pass": true
+    },
+    {
+      "detail": "300 grant event(s): per-task tokens strictly increasing, first=ACQUIRED, later=TAKEOVER with previous_* links, generation/attempt rank, task token==latest grant",
+      "name": "lease_event_tokens_monotonic",
+      "pass": true
+    },
+    {
+      "detail": "300 distinct lease_id(s), 300 distinct grant token(s): one owner/node/token/generation per lease, one owner/lease per token",
+      "name": "lease_single_owner_per_lease_and_token",
+      "pass": true
+    },
+    {
+      "detail": "300 task(s), 300 p3_leases row(s): latest grant owner/node/token/generation/lease_id match; terminal SUCCEEDED/FAILED lease EXPIRED; CANCELLED lease not ACTIVE",
+      "name": "lease_table_matches_latest_grant",
+      "pass": true
+    },
+    {
+      "detail": "every result and final effect uses the task's latest fencing token/lease/owner/node/generation; generic effects only use actual grant tokens",
+      "name": "results_effects_use_latest_fence",
+      "pass": true
+    },
+    {
+      "detail": "0 stale_fencing_token rejection(s) {}: rejection token older than current grant; no result/final effect/RESULT_COMMITTED event under a stale token",
+      "name": "stale_token_rejections_never_committed",
+      "pass": true
+    },
+    {
+      "detail": "900 checkpoint(s) across 300 task(s): surviving versions contiguous, blob sha256==state_digest re-hashed (strict: any tampered blob fails), canonical state, validate_state passes, resume==execute_pure, CHECKPOINT_SAVED events and current_* pointers match (900 resume recomputations)",
+      "name": "checkpoint_chains_valid",
+      "pass": true
+    },
+    {
+      "detail": "terminal events result=300 failed=0 cancelled=0 match task statuses; state_version monotonic and terminal event==task.state_version; RESULT_COMMITTED token/digest/lease match",
+      "name": "terminal_events_and_state_versions",
+      "pass": true
+    },
+    {
+      "detail": "workflow_result row: status/counts/aggregate_digest/summary match p3_store::compute_workflow_aggregate (all-success digest over sorted (task_id, output_digest); else status/counts digest) aggregate=0a2cbce9948c0073035cc0105422149f673888f43bf4f7d8d723df8876edaefe",
+      "name": "workflow_result_aggregate",
+      "pass": true
+    },
+    {
+      "detail": "WORKFLOW_CREATED x1, WORKFLOW_FINALIZED x1, WORKFLOW_CANCELLED x0; finalized detail counts/aggregate match",
+      "name": "workflow_events",
+      "pass": true
+    },
+    {
+      "detail": "301 outbox row(s): result_committed=300 (one per succeeded task, fence/digest match), workflow_finalized=1 (exactly 1), unknown=0; each event_id maps to p3_events",
+      "name": "outbox_exactly_once",
+      "pass": true
+    },
+    {
+      "detail": "counter=891 max_token_any=891 (task=891, lease=891, result=891, checkpoint=891, effect=891, event=891), grant_events=891 distinct_tokens=891, active_tasks=0, active_leases=0, quiescent=true",
+      "name": "fencing_counter_authority",
+      "pass": true
+    }
+  ],
+  "checks_passed": 19,
+  "checks_total": 19,
+  "command": "validate",
+  "counts": {
+    "checkpoint_blobs": 900,
+    "checkpoints": 900,
+    "effects": 300,
+    "final_effects": 300,
+    "grants": 300,
+    "outbox": {
+      "pending": 301,
+      "published": 0,
+      "result_committed": 300,
+      "total": 301,
+      "workflow_finalized": 1
+    },
+    "rejections": 0,
+    "results": 300,
+    "tasks": {
+      "cancelled": 0,
+      "failed": 0,
+      "leased": 0,
+      "pending": 0,
+      "running": 0,
+      "succeeded": 300,
+      "total": 300
+    },
+    "workflow_status": "SUCCEEDED"
+  },
+  "ok": true,
+  "stats": {
+    "active_leases_global": 0,
+    "active_tasks_global": 0,
+    "aggregate_digest": "0a2cbce9948c0073035cc0105422149f673888f43bf4f7d8d723df8876edaefe",
+    "cancelled": 0,
+    "checkpoints": 900,
+    "counter_eq_max_token": true,
+    "counter_ge_all_tokens": true,
+    "counter_max_token": 891,
+    "effects": 300,
+    "failed": 0,
+    "grants": 300,
+    "lease_held_rejections": 0,
+    "max_rejection_fencing_token": 461,
+    "max_token_any": 891,
+    "quiescent": true,
+    "rejections_total": 0,
+    "results": 300,
+    "stale_fencing_token_rejections": 0,
+    "succeeded": 300,
+    "task_count": 300,
+    "tokens_by_task": {
+      "p3docker-rc2-20261220-223800-scale4-300-task-001": [
+        592
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-002": [
+        593
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-003": [
+        594
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-004": [
+        595
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-005": [
+        596
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-006": [
+        597
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-007": [
+        598
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-008": [
+        599
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-009": [
+        600
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-010": [
+        601
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-011": [
+        602
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-012": [
+        603
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-013": [
+        604
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-014": [
+        605
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-015": [
+        606
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-016": [
+        607
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-017": [
+        608
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-018": [
+        609
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-019": [
+        610
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-020": [
+        611
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-021": [
+        612
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-022": [
+        613
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-023": [
+        614
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-024": [
+        615
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-025": [
+        616
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-026": [
+        617
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-027": [
+        618
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-028": [
+        619
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-029": [
+        620
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-030": [
+        621
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-031": [
+        622
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-032": [
+        623
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-033": [
+        624
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-034": [
+        625
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-035": [
+        626
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-036": [
+        627
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-037": [
+        628
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-038": [
+        629
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-039": [
+        630
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-040": [
+        631
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-041": [
+        632
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-042": [
+        633
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-043": [
+        634
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-044": [
+        635
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-045": [
+        636
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-046": [
+        637
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-047": [
+        638
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-048": [
+        639
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-049": [
+        640
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-050": [
+        641
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-051": [
+        642
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-052": [
+        643
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-053": [
+        644
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-054": [
+        645
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-055": [
+        646
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-056": [
+        647
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-057": [
+        648
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-058": [
+        649
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-059": [
+        650
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-060": [
+        651
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-061": [
+        652
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-062": [
+        653
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-063": [
+        654
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-064": [
+        655
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-065": [
+        656
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-066": [
+        657
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-067": [
+        658
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-068": [
+        659
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-069": [
+        660
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-070": [
+        661
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-071": [
+        662
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-072": [
+        663
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-073": [
+        664
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-074": [
+        665
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-075": [
+        666
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-076": [
+        667
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-077": [
+        668
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-078": [
+        669
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-079": [
+        670
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-080": [
+        671
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-081": [
+        672
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-082": [
+        673
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-083": [
+        674
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-084": [
+        675
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-085": [
+        676
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-086": [
+        677
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-087": [
+        678
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-088": [
+        679
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-089": [
+        680
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-090": [
+        681
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-091": [
+        682
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-092": [
+        683
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-093": [
+        684
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-094": [
+        685
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-095": [
+        686
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-096": [
+        687
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-097": [
+        688
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-098": [
+        689
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-099": [
+        690
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-100": [
+        691
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-101": [
+        692
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-102": [
+        693
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-103": [
+        694
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-104": [
+        695
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-105": [
+        696
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-106": [
+        697
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-107": [
+        698
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-108": [
+        699
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-109": [
+        700
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-110": [
+        701
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-111": [
+        702
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-112": [
+        703
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-113": [
+        704
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-114": [
+        705
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-115": [
+        706
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-116": [
+        707
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-117": [
+        708
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-118": [
+        709
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-119": [
+        710
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-120": [
+        711
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-121": [
+        712
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-122": [
+        713
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-123": [
+        714
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-124": [
+        715
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-125": [
+        716
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-126": [
+        717
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-127": [
+        718
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-128": [
+        719
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-129": [
+        720
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-130": [
+        721
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-131": [
+        722
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-132": [
+        723
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-133": [
+        724
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-134": [
+        725
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-135": [
+        726
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-136": [
+        727
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-137": [
+        728
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-138": [
+        729
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-139": [
+        730
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-140": [
+        731
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-141": [
+        732
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-142": [
+        733
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-143": [
+        734
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-144": [
+        735
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-145": [
+        736
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-146": [
+        737
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-147": [
+        738
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-148": [
+        739
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-149": [
+        740
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-150": [
+        741
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-151": [
+        742
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-152": [
+        743
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-153": [
+        744
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-154": [
+        745
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-155": [
+        746
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-156": [
+        747
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-157": [
+        748
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-158": [
+        749
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-159": [
+        750
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-160": [
+        751
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-161": [
+        752
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-162": [
+        753
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-163": [
+        754
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-164": [
+        755
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-165": [
+        756
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-166": [
+        757
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-167": [
+        758
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-168": [
+        759
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-169": [
+        760
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-170": [
+        761
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-171": [
+        762
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-172": [
+        763
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-173": [
+        764
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-174": [
+        765
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-175": [
+        766
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-176": [
+        767
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-177": [
+        768
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-178": [
+        769
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-179": [
+        770
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-180": [
+        771
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-181": [
+        772
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-182": [
+        773
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-183": [
+        774
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-184": [
+        775
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-185": [
+        776
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-186": [
+        777
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-187": [
+        778
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-188": [
+        779
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-189": [
+        780
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-190": [
+        781
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-191": [
+        782
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-192": [
+        783
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-193": [
+        784
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-194": [
+        785
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-195": [
+        786
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-196": [
+        787
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-197": [
+        788
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-198": [
+        789
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-199": [
+        790
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-200": [
+        791
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-201": [
+        792
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-202": [
+        793
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-203": [
+        794
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-204": [
+        795
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-205": [
+        796
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-206": [
+        797
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-207": [
+        798
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-208": [
+        799
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-209": [
+        800
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-210": [
+        801
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-211": [
+        802
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-212": [
+        803
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-213": [
+        804
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-214": [
+        805
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-215": [
+        806
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-216": [
+        807
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-217": [
+        808
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-218": [
+        809
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-219": [
+        810
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-220": [
+        811
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-221": [
+        812
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-222": [
+        813
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-223": [
+        814
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-224": [
+        815
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-225": [
+        816
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-226": [
+        817
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-227": [
+        818
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-228": [
+        819
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-229": [
+        820
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-230": [
+        821
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-231": [
+        822
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-232": [
+        823
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-233": [
+        824
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-234": [
+        825
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-235": [
+        826
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-236": [
+        827
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-237": [
+        828
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-238": [
+        829
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-239": [
+        830
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-240": [
+        831
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-241": [
+        832
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-242": [
+        833
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-243": [
+        834
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-244": [
+        835
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-245": [
+        836
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-246": [
+        837
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-247": [
+        838
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-248": [
+        839
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-249": [
+        840
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-250": [
+        841
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-251": [
+        842
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-252": [
+        843
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-253": [
+        844
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-254": [
+        845
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-255": [
+        846
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-256": [
+        847
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-257": [
+        848
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-258": [
+        849
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-259": [
+        850
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-260": [
+        851
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-261": [
+        852
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-262": [
+        853
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-263": [
+        854
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-264": [
+        855
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-265": [
+        856
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-266": [
+        857
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-267": [
+        858
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-268": [
+        859
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-269": [
+        860
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-270": [
+        861
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-271": [
+        862
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-272": [
+        863
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-273": [
+        864
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-274": [
+        865
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-275": [
+        866
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-276": [
+        867
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-277": [
+        868
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-278": [
+        869
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-279": [
+        870
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-280": [
+        871
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-281": [
+        872
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-282": [
+        873
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-283": [
+        874
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-284": [
+        875
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-285": [
+        876
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-286": [
+        877
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-287": [
+        878
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-288": [
+        879
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-289": [
+        880
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-290": [
+        881
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-291": [
+        882
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-292": [
+        883
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-293": [
+        884
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-294": [
+        885
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-295": [
+        886
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-296": [
+        887
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-297": [
+        888
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-298": [
+        889
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-299": [
+        890
+      ],
+      "p3docker-rc2-20261220-223800-scale4-300-task-300": [
+        891
+      ]
+    },
+    "workflow_id": "p3docker-rc2-20261220-223800-scale4-300",
+    "workflow_result_aggregate_digest": "0a2cbce9948c0073035cc0105422149f673888f43bf4f7d8d723df8876edaefe",
+    "workflow_status": "SUCCEEDED"
+  },
+  "workflow": {
+    "created_at_ms": 1797778394262,
+    "finished_at_ms": 1797778397166,
+    "metadata": {},
+    "state_version": 2,
+    "status": "SUCCEEDED",
+    "title": "Docker RC scale 300",
+    "updated_at_ms": 1797778397166,
+    "workflow_id": "p3docker-rc2-20261220-223800-scale4-300"
+  },
+  "workflow_id": "p3docker-rc2-20261220-223800-scale4-300"
+}

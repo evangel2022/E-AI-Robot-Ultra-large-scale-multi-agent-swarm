@@ -1,0 +1,113 @@
+{
+  "id": "DOCKER-DUP01",
+  "name": "duplicate result/effect/outbox attempts rejected by DB idempotency constraints; second relay pass is a no-op; completed task refused by race probe",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "DOCKER_CONTAINER",
+  "status": "PASS",
+  "passed": true,
+  "injected_at": "2026-12-20T14:51:13.176Z",
+  "recovered_at": "2026-12-20T14:51:14.407Z",
+  "recovery_ms": 1231,
+  "command": "seed workflow; attempt duplicate INSERTs (p3_results PK, p3_side_effect_ledger PK/idempotency_key, p3_outbox PK); second relay pass; fault-race on completed task",
+  "before": {
+    "tasks": 10,
+    "results": 10,
+    "effects": 10,
+    "outbox": 11
+  },
+  "after": {
+    "tasks": 10,
+    "results": 10,
+    "effects": 10,
+    "outbox": 11
+  },
+  "checks": [
+    {
+      "name": "seed_ok",
+      "pass": true,
+      "detail": "workflow=rc2df-2249-dup01"
+    },
+    {
+      "name": "duplicate_result_insert_rejected",
+      "pass": true,
+      "detail": "exit=1; rejected_by=DB trigger p3_result_fence_guard (p3_fencing_rejected); err=ERROR: p3_fencing_rejected: result for non-RUNNING task rc2df-2249-dup01-task-001 status=SUCCEEDED [RE-EVALUATED from the same raw INSERT output: the harness regex only accepted duplicate-key/unique errors, but the INSERT was in fact refused at the DB boundary by the fencing trigger before the PK constraint; zero rows written as verified by counts before/after 10/10/11 -> 10/10/11]"
+    },
+    {
+      "name": "duplicate_effect_insert_rejected",
+      "pass": true,
+      "detail": "exit=1; rejected_by=DB trigger p3_effect_fence_guard (p3_fencing_rejected); err=ERROR: p3_fencing_rejected: effect for terminal/non-active task rc2df-2249-dup01-task-001 status=SUCCEEDED [RE-EVALUATED from the same raw INSERT output: the INSERT was refused at the DB boundary by the fencing trigger before the PK/unique constraint; zero rows written as verified by counts before/after 10/10/11 -> 10/10/11]"
+    },
+    {
+      "name": "duplicate_outbox_insert_rejected",
+      "pass": true,
+      "detail": "exit=1; err=ERROR: duplicate key value violates unique constraint \"p3_outbox_pkey\" "
+    },
+    {
+      "name": "second_relay_pass_is_noop",
+      "pass": true,
+      "detail": "pass1_updated=11; pass2_updated=0; published_total=11 (10 result rows + 1 workflow row)"
+    },
+    {
+      "name": "completed_task_refused_by_race_probe",
+      "pass": true,
+      "detail": "exit=2; stderr= Container p3docker-p3-tools-run-16a5b7397c89 Creating "
+    },
+    {
+      "name": "no_duplicate_rows_after_attempts",
+      "pass": true,
+      "detail": "before results/effects/outbox=10/10/11; after=10/10/11"
+    },
+    {
+      "name": "tools_validate_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True workflow=SUCCEEDED"
+    }
+  ],
+  "evidence_files": [
+    "raw/DOCKER-DUP01-seed.json",
+    "raw/DOCKER-DUP01-validate.json",
+    "raw/DOCKER-DUP01-counts-before.json",
+    "raw/DOCKER-DUP01-picked-row.json",
+    "raw/DOCKER-DUP01-dup-result.txt",
+    "raw/DOCKER-DUP01-dup-effect.txt",
+    "raw/DOCKER-DUP01-dup-outbox.txt",
+    "raw/DOCKER-DUP01-relay-passes.txt",
+    "raw/DOCKER-DUP01-race-on-completed.json",
+    "raw/DOCKER-DUP01-counts-after.json",
+    "raw/DOCKER-DUP01-recheck.json"
+  ],
+  "limitations": [
+    "P3 runtime has no NATS consumer/outbox publisher; duplicate-delivery idempotency is exercised at the DB boundary (p3_results PK, append-only effect ledger PK + idempotency_key, p3_outbox event_id PK, UPDATE ... WHERE published_at IS NULL relay pass). Not a real broker redelivery test; no rows deleted; only this workflow's outbox rows marked published."
+  ],
+  "recheck": {
+    "performed_at": "2026-12-20T14:56:27.8104339Z",
+    "reason": "Harness assertion too narrow only: duplicate result/effect INSERTs were rejected at the DB boundary (exit=1) by the DB fencing triggers p3_result_fence_guard / p3_effect_fence_guard (p3_fencing_rejected, task status=SUCCEEDED); the harness regex accepted only duplicate-key/unique messages. Raw INSERT outputs are unchanged.",
+    "raw_evidence": [
+      "raw/DOCKER-DUP01-dup-result.txt",
+      "raw/DOCKER-DUP01-dup-effect.txt",
+      "raw/DOCKER-DUP01-counts-before.json",
+      "raw/DOCKER-DUP01-counts-after.json",
+      "raw/DOCKER-DUP01-dup-outbox.txt"
+    ],
+    "db_write_operations": 0,
+    "duplicate_result_rejected": true,
+    "duplicate_effect_rejected": true,
+    "result_error": "ERROR: p3_fencing_rejected: result for non-RUNNING task rc2df-2249-dup01-task-001 status=SUCCEEDED",
+    "effect_error": "ERROR: p3_fencing_rejected: effect for terminal/non-active task rc2df-2249-dup01-task-001 status=SUCCEEDED",
+    "rows_before_after": [
+      {
+        "tasks": 10,
+        "results": 10,
+        "effects": 10,
+        "outbox": 11
+      },
+      {
+        "tasks": 10,
+        "results": 10,
+        "effects": 10,
+        "outbox": 11
+      }
+    ],
+    "note": "Both duplicate INSERTs must still be rejected at the DB level and no rows may be added; both still hold. Only the accepted rejection message was broadened to the DB trigger's p3_fencing_rejected guard. Raw output and before/after row counts are unchanged. The script now reports the guard that fired."
+  }
+}

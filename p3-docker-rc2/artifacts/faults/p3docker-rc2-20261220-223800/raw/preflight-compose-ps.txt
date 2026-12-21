@@ -1,0 +1,13 @@
+exit=0
+p3docker-db-primary	Up About a minute (healthy)	p3-postgres:local
+p3docker-db-standby	Up 54 seconds (healthy)	p3-postgres:local
+p3docker-nats-1	Up About a minute (healthy)	p3-nats:local
+p3docker-nats-2	Up About a minute (healthy)	p3-nats:local
+p3docker-nats-3	Up About a minute (healthy)	p3-nats:local
+p3docker-node-1	Up 55 seconds (healthy)	p3-runtime:local
+p3docker-node-2	Up 55 seconds (healthy)	p3-runtime:local
+p3docker-node-3	Up 55 seconds (healthy)	p3-runtime:local
+p3docker-node-4	Up 55 seconds (healthy)	p3-runtime:local
+p3docker-scheduler-1	Up 11 seconds (healthy)	p3-runtime:local
+p3docker-scheduler-2	Up 11 seconds (healthy)	p3-runtime:local
+p3docker-scheduler-3	Up 11 seconds (healthy)	p3-runtime:local

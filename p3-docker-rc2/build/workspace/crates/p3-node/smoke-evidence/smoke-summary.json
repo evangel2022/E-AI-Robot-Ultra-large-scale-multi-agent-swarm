@@ -1,0 +1,505 @@
+{
+  "label": "LOCAL_MULTI_PROCESS",
+  "dsn": "postgres://p1@127.0.0.1:55432/p3test_runtime?sslmode=disable",
+  "ran_at": "2026-12-20T18:21:40.2462002+08:00",
+  "checks": [
+    {
+      "name": "A.task_succeeded",
+      "ok": true,
+      "detail": "{\"attempt\":1,\"checkpoint_version\":4,\"fencing_token\":1,\"last_error\":null,\"status\":\"Succeeded\",\"task_id\":\"task-smoke-basic\"}"
+    },
+    {
+      "name": "A.attempt_is_1",
+      "ok": true,
+      "detail": "attempt=1"
+    },
+    {
+      "name": "A.checkpoints_4",
+      "ok": true,
+      "detail": "checkpoints=4"
+    },
+    {
+      "name": "A.result_1",
+      "ok": true,
+      "detail": "results=1"
+    },
+    {
+      "name": "A.result_token_matches_task",
+      "ok": true,
+      "detail": "result_token=1 task_token=1"
+    },
+    {
+      "name": "A.result_recomputed_by_execute_pure",
+      "ok": true,
+      "detail": "{\"bad\":0,\"ok\":1,\"results\":1,\"tasks\":1}"
+    },
+    {
+      "name": "A.node_health_ok",
+      "ok": true,
+      "detail": "{\"active_leases\":0,\"agent_prefix\":\"agent\",\"agents_total\":4,\"boot_id\":\"5c3a0a04-8a60-44e9-bae9-94266f357209\",\"clock_offset_ms\":0,\"draining\":false,\"executor_version\":\"1.0\",\"fault_marker_dir\":\"E:\\\\AI-Robot\\\\Ultra-large-scale-multi-agent-swarm\\\\p3\\\\crates\\\\p3-node\\\\smoke-evidence\\\\fault_markers\",\"host_label\":\"local-host\",\"in_progress_task_ids\":[],\"lease_ttl_ms\":3000,\"local_clock_ms\":1797762092854,\"node_id\":\"node-smoke-a\",\"ok\":true,\"pid\":21160,\"renew_interval_ms\":400,\"restart_count\":0,\"status\":\"ACTIVE\",\"uptime_ms\":683}"
+    },
+    {
+      "name": "A.node_stats_dispatched_all",
+      "ok": true,
+      "detail": "{\"checkpoint_errors\":0,\"checkpoint_loaded\":0,\"checkpoint_save_retries\":0,\"checkpoint_saved\":4,\"completed\":1,\"failed\":0,\"fault_aborts\":0,\"lease_lost\":0,\"leases_seen\":1,\"payload_rejected\":0,\"renew_failed\":0,\"renew_ok\":0,\"result_commits\":1,\"result_duplicates\":0,\"result_errors\":0,\"result_rejected\":0,\"stale_rejected\":0,\"steps_done\":4,\"worker_errors\":0,\"workers_started\":1}"
+    },
+    {
+      "name": "A.node_graceful_exit_0",
+      "ok": true,
+      "detail": "exited=True code=0"
+    },
+    {
+      "name": "A.scheduler_graceful_exit_0",
+      "ok": true,
+      "detail": "exited=True code=0"
+    },
+    {
+      "name": "A.workflow_finalized",
+      "ok": true,
+      "detail": "{\"state_version\":2,\"status\":\"SUCCEEDED\",\"workflow_id\":\"wf-smoke-basic\"}"
+    },
+    {
+      "name": "B.marker_written",
+      "ok": true,
+      "detail": "{\"boot_id\":\"292a62a9-e675-4571-9909-6beba68817e6\",\"fault\":\"crash_before_checkpoint_step\",\"node_id\":\"node-smoke-a2\",\"pid\":3488,\"step\":2,\"task_id\":\"task-smoke-f07\"}"
+    },
+    {
+      "name": "B.node_aborted_nonzero",
+      "ok": true,
+      "detail": "exited=True exitcode=-1073740791"
+    },
+    {
+      "name": "B.crash_after_checkpoint_1",
+      "ok": true,
+      "detail": "cpv=1 attempt=1"
+    },
+    {
+      "name": "B.no_result_before_takeover",
+      "ok": true,
+      "detail": "result must be null while crashed"
+    },
+    {
+      "name": "B.old_lease_active",
+      "ok": true,
+      "detail": "{\"is_active\":true,\"lease_id\":\"91cf7834-ba64-4337-94a7-16ec1ad871ee\",\"node\":\"node-smoke-a2\",\"owner\":\"agent-node-smoke-a2-000\",\"status\":\"ACTIVE\",\"token\":2}"
+    },
+    {
+      "name": "B.takeover_attempt_2",
+      "ok": true,
+      "detail": "attempt=2"
+    },
+    {
+      "name": "B.resumed_from_checkpoint_1",
+      "ok": true,
+      "detail": "final cp version=5"
+    },
+    {
+      "name": "B.result_owner_node_b",
+      "ok": true,
+      "detail": "{\"agent\":\"agent-node-smoke-b2-000\",\"node\":\"node-smoke-b2\",\"output_digest\":\"0d317ececa27db4969be8c7f3fcab8d5ff8b2eb5d95c32e09d628881dcc8beb5\",\"task_id\":\"task-smoke-f07\",\"token\":3}"
+    },
+    {
+      "name": "B.new_token_greater",
+      "ok": true,
+      "detail": "old=2 new=3"
+    },
+    {
+      "name": "B.takeover_event_recorded",
+      "ok": true,
+      "detail": "{\"ACQUIRED\":2,\"AGENTS_REGISTERED\":3,\"CHECKPOINT_SAVED\":9,\"NODE_REGISTERED\":3,\"NODE_STALE\":1,\"NODE_STOPPED\":1,\"RENEWED\":1,\"RESULT_COMMITTED\":2,\"SCHEDULER_REGISTERED\":2,\"SCHEDULER_STOPPED\":1,\"STARTED\":3,\"TAKEOVER\":1,\"WORKFLOW_CREATED\":2,\"WORKFLOW_FINALIZED\":2}"
+    },
+    {
+      "name": "B.no_duplicate_result",
+      "ok": true,
+      "detail": "results=2"
+    },
+    {
+      "name": "B.old_token_commit_rejected",
+      "ok": true,
+      "detail": "exit=0 rejected is_lease_lost=true is_fencing_rejected=true reason=stale_fencing_token error=fencing rejected for task task-smoke-f07: stale_fencing_token (existing result token=3 lease_id=0b90b28b-357f-4f8f-abbb-870ef2c01988 owner=agent-node-smoke-b2-000@node-smoke-b2, caller token=2 lease_id=91cf7834-ba64-4337-94a7-16ec1ad871ee owner=agent-node-smoke-a2-000@node-smoke-a2)"
+    },
+    {
+      "name": "B.result_still_one_for_task",
+      "ok": true,
+      "detail": "results=2"
+    },
+    {
+      "name": "B.rejection_recorded_for_result_commit",
+      "ok": true,
+      "detail": "{\"result_commit:stale_fencing_token\":1}"
+    },
+    {
+      "name": "B.still_no_second_result_after_probe",
+      "ok": true,
+      "detail": "results=2"
+    },
+    {
+      "name": "B.results_recomputed_by_execute_pure",
+      "ok": true,
+      "detail": "{\"bad\":0,\"ok\":2,\"results\":2,\"tasks\":2}"
+    },
+    {
+      "name": "C.all_18_results",
+      "ok": true,
+      "detail": "results=18 by_status={\"Succeeded\":18}"
+    },
+    {
+      "name": "C.race_tasks_each_attempt_1",
+      "ok": true,
+      "detail": "race=16 nonzero_attempts=0"
+    },
+    {
+      "name": "C.race_results_unique_16",
+      "ok": true,
+      "detail": "race_results=16"
+    },
+    {
+      "name": "C.checkpoints_all_steps",
+      "ok": true,
+      "detail": "checkpoints=105 expected=105"
+    },
+    {
+      "name": "C.scheduler_race_conflicts_recorded",
+      "ok": true,
+      "detail": "acquire:lease_held=16 all={\"acquire:lease_held\":16,\"result_commit:stale_fencing_token\":1}"
+    },
+    {
+      "name": "C.results_recomputed_by_execute_pure",
+      "ok": true,
+      "detail": "{\"bad\":0,\"ok\":18,\"results\":18,\"tasks\":18}"
+    }
+  ],
+  "passed": 33,
+  "failed": 0,
+  "final": {
+    "checkpoints_total": 105,
+    "events_by_type": {
+      "ACQUIRED": 18,
+      "AGENTS_REGISTERED": 5,
+      "CHECKPOINT_SAVED": 105,
+      "NODE_REGISTERED": 5,
+      "NODE_STALE": 1,
+      "NODE_STOPPED": 4,
+      "RENEWED": 17,
+      "RESULT_COMMITTED": 18,
+      "SCHEDULER_REGISTERED": 5,
+      "SCHEDULER_STOPPED": 3,
+      "STARTED": 19,
+      "TAKEOVER": 1,
+      "WORKFLOW_CREATED": 3,
+      "WORKFLOW_FINALIZED": 3
+    },
+    "events_total": 207,
+    "leases_total": 18,
+    "rejections_by_op_reason": {
+      "acquire:lease_held": 16,
+      "result_commit:stale_fencing_token": 1
+    },
+    "rejections_total": 17,
+    "results": [
+      {
+        "agent": "agent-node-race-c-000",
+        "node": "node-race-c",
+        "output_digest": "c0a3bc2a6d3a6fc8849099758a784ccad44dc2be40be3054b0986be369bfddc1",
+        "task_id": "race-000",
+        "token": 4
+      },
+      {
+        "agent": "agent-node-race-c-001",
+        "node": "node-race-c",
+        "output_digest": "108f5b0a4a403cd00fff2494bf9f87d42a5243705ffef56d420cc45dd587f04d",
+        "task_id": "race-001",
+        "token": 5
+      },
+      {
+        "agent": "agent-node-race-c-002",
+        "node": "node-race-c",
+        "output_digest": "4a754ae50cfa1e1c9e6d2cee9ca19e1ce539566c10fa7a1eee0cee03a7cfcc4f",
+        "task_id": "race-002",
+        "token": 6
+      },
+      {
+        "agent": "agent-node-race-c-003",
+        "node": "node-race-c",
+        "output_digest": "cff0859b477928b6f269d28b86e8a8b29717539c7ba416616271df21ad183aa1",
+        "task_id": "race-003",
+        "token": 7
+      },
+      {
+        "agent": "agent-node-race-c-004",
+        "node": "node-race-c",
+        "output_digest": "6bfdc6adb3bb8e807c6126a848e0130a84f4d017ffaaaf7f31cd1a39b472630f",
+        "task_id": "race-004",
+        "token": 8
+      },
+      {
+        "agent": "agent-node-race-c-005",
+        "node": "node-race-c",
+        "output_digest": "d6749703282bf951fe5e830070e504f474e5d617e3ab22d9092cac7e96da11fb",
+        "task_id": "race-005",
+        "token": 9
+      },
+      {
+        "agent": "agent-node-race-c-006",
+        "node": "node-race-c",
+        "output_digest": "b3b9e584393b33856f676852de2735738d278a36e3139b06cd2b3d8141d60352",
+        "task_id": "race-006",
+        "token": 10
+      },
+      {
+        "agent": "agent-node-race-c-007",
+        "node": "node-race-c",
+        "output_digest": "da077bff07f83e73b5784aa13c38791cb74d624c7471ffc43dfcc9ba6ae39763",
+        "task_id": "race-007",
+        "token": 11
+      },
+      {
+        "agent": "agent-node-race-d-000",
+        "node": "node-race-d",
+        "output_digest": "715f1ca76a74fcb9a9dbb4e7a172c5bafb98339f37544f8f33035096b5b152a8",
+        "task_id": "race-008",
+        "token": 12
+      },
+      {
+        "agent": "agent-node-race-d-001",
+        "node": "node-race-d",
+        "output_digest": "85191b70b72702f62506ff1d503ede22a5cca0aa7c515db467c402943ec7a481",
+        "task_id": "race-009",
+        "token": 13
+      },
+      {
+        "agent": "agent-node-race-d-002",
+        "node": "node-race-d",
+        "output_digest": "dabe3ec2a72b61500bd73bf0a55786972dc3640e5a0348e17a7e237b8c1d7823",
+        "task_id": "race-010",
+        "token": 14
+      },
+      {
+        "agent": "agent-node-race-d-003",
+        "node": "node-race-d",
+        "output_digest": "1b3cdb612ae804ab403234d920bde25eaa6b239fcbe18860b1582d28c7b108b9",
+        "task_id": "race-011",
+        "token": 15
+      },
+      {
+        "agent": "agent-node-race-d-004",
+        "node": "node-race-d",
+        "output_digest": "ba2ba8b3fe95b524d8e9cf31adbcd4451ce88b2621c237d0581b30adda7fd733",
+        "task_id": "race-012",
+        "token": 16
+      },
+      {
+        "agent": "agent-node-race-d-005",
+        "node": "node-race-d",
+        "output_digest": "9d5db3b9fd1a9468308e92b8301437b689345afafed672791d5a77c2865606b3",
+        "task_id": "race-013",
+        "token": 17
+      },
+      {
+        "agent": "agent-node-race-d-006",
+        "node": "node-race-d",
+        "output_digest": "a4c4d18d4f5bdc1efa5ed87ac77c06298101ccae8e57c5324ff92d6d2c8924da",
+        "task_id": "race-014",
+        "token": 18
+      },
+      {
+        "agent": "agent-node-race-d-007",
+        "node": "node-race-d",
+        "output_digest": "bc2a4b89762be8f2332ca2bac3d3f9a9dba3588b4a2f916c9c8414938b467907",
+        "task_id": "race-015",
+        "token": 19
+      },
+      {
+        "agent": "agent-node-smoke-a-000",
+        "node": "node-smoke-a",
+        "output_digest": "37d3a1f3e6c09530c47ace536d7ce06d995466cd6dd41cf349d28795013a1f93",
+        "task_id": "task-smoke-basic",
+        "token": 1
+      },
+      {
+        "agent": "agent-node-smoke-b2-000",
+        "node": "node-smoke-b2",
+        "output_digest": "0d317ececa27db4969be8c7f3fcab8d5ff8b2eb5d95c32e09d628881dcc8beb5",
+        "task_id": "task-smoke-f07",
+        "token": 3
+      }
+    ],
+    "results_total": 18,
+    "tasks": [
+      {
+        "attempt": 1,
+        "checkpoint_version": 4,
+        "fencing_token": 1,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "task-smoke-basic"
+      },
+      {
+        "attempt": 2,
+        "checkpoint_version": 5,
+        "fencing_token": 3,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "task-smoke-f07"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 4,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-000"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 5,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-001"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 6,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-002"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 7,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-003"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 8,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-004"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 9,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-005"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 10,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-006"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 11,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-007"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 12,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-008"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 13,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-009"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 14,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-010"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 15,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-011"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 16,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-012"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 17,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-013"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 18,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-014"
+      },
+      {
+        "attempt": 1,
+        "checkpoint_version": 6,
+        "fencing_token": 19,
+        "last_error": null,
+        "status": "Succeeded",
+        "task_id": "race-015"
+      }
+    ],
+    "tasks_by_status": {
+      "Succeeded": 18
+    },
+    "tasks_total": 18,
+    "workflows": [
+      {
+        "state_version": 2,
+        "status": "SUCCEEDED",
+        "workflow_id": "wf-smoke-basic"
+      },
+      {
+        "state_version": 2,
+        "status": "SUCCEEDED",
+        "workflow_id": "wf-smoke-f07"
+      },
+      {
+        "state_version": 2,
+        "status": "SUCCEEDED",
+        "workflow_id": "wf-smoke-race"
+      }
+    ]
+  },
+  "marker": {
+    "boot_id": "292a62a9-e675-4571-9909-6beba68817e6",
+    "fault": "crash_before_checkpoint_step",
+    "node_id": "node-smoke-a2",
+    "pid": 3488,
+    "step": 2,
+    "task_id": "task-smoke-f07"
+  },
+  "old_token_probe": "rejected is_lease_lost=true is_fencing_rejected=true reason=stale_fencing_token error=fencing rejected for task task-smoke-f07: stale_fencing_token (existing result token=3 lease_id=0b90b28b-357f-4f8f-abbb-870ef2c01988 owner=agent-node-smoke-b2-000@node-smoke-b2, caller token=2 lease_id=91cf7834-ba64-4337-94a7-16ec1ad871ee owner=agent-node-smoke-a2-000@node-smoke-a2)"
+}

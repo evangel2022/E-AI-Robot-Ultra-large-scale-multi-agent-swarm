@@ -1,0 +1,7 @@
+
+---STDERR---
+2026-12-20T14:50:44.552577019Z {"agent_id":"agent-p3-node-1-000","attempt":1,"boot_id":"43146788-bf08-4965-afe2-84cad30cbc96","event":"claim_win","fencing_token":460,"lease_generation":1,"lease_id":"36946b0b-6d7c-4f3b-832c-8cce06686ada","lease_until_ms":1797778247549,"level":"info","node_id":"p3-node-1","pid":1,"previous_attempt":0,"previous_task_status":"Pending","scheduler_id":"p3-scheduler-2","task_id":"rc2df-2249-chk01-task-001","ts_ms":1797778244552}
+2026-12-20T14:50:52.814730814Z {"admin_bind":"0.0.0.0:19302","boot_id":"0b296730-96a3-40ea-b5c4-e7da4f895f32","claim_batch":64,"deployment_class":"LOCAL_MULTI_PROCESS","event":"scheduler_starting","heartbeat_ms":300,"lease_ttl_ms":3000,"level":"info","node_offline_ms":2500,"pid":1,"scheduler_id":"p3-scheduler-2","tick_ms":60,"ts_ms":1797778252814}
+2026-12-20T14:50:52.826743356Z {"attempt":1,"boot_id":"0b296730-96a3-40ea-b5c4-e7da4f895f32","event":"store_ready","level":"info","pid":1,"scheduler_id":"p3-scheduler-2","ts_ms":1797778252826}
+2026-12-20T14:50:52.832661942Z {"boot_id":"0b296730-96a3-40ea-b5c4-e7da4f895f32","event":"scheduler_registered","level":"info","pid":1,"restart_count":5,"scheduler_id":"p3-scheduler-2","started_at_ms":1797778252828,"ts_ms":1797778252832}
+2026-12-20T14:50:52.834674518Z {"admin_bind":"0.0.0.0:19302","boot_id":"0b296730-96a3-40ea-b5c4-e7da4f895f32","event":"scheduler_active","level":"info","pid":1,"restart_count":5,"scheduler_id":"p3-scheduler-2","ts_ms":1797778252834}

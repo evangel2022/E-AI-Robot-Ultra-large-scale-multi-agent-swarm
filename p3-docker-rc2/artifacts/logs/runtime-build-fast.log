@@ -1,0 +1,62 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.fast
+#1 transferring dockerfile: 2.10kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 295B done
+#3 DONE 0.0s
+
+#4 [ 1/11] FROM docker.io/library/debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc
+#4 resolve docker.io/library/debian:bookworm-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 69.62MB 5.1s
+#5 transferring context: 139.91MB 10.1s
+#5 transferring context: 187.49MB 13.6s done
+#5 DONE 13.6s
+
+#6 [ 6/11] COPY --chown=10001:10001 build/prebuilt/p3-docker-tools /usr/local/bin/p3-docker-tools
+#6 CACHED
+
+#7 [ 7/11] COPY --chown=10001:10001 scripts/p3-entrypoint /usr/local/bin/p3-entrypoint
+#7 CACHED
+
+#8 [ 9/11] COPY --chown=10001:10001 build/workspace/sql /app/sql
+#8 CACHED
+
+#9 [10/11] RUN chmod 0755 /usr/local/bin/p3-node /usr/local/bin/p3-scheduler /usr/local/bin/p3-verify       /usr/local/bin/p3-bench /usr/local/bin/p3-docker-tools /usr/local/bin/p3-entrypoint /usr/local/bin/p3-healthcheck  && mkdir -p /app /evidence /work && chown -R 10001:10001 /app /evidence /work
+#9 CACHED
+
+#10 [ 3/11] COPY --chown=10001:10001 build/prebuilt/p3-scheduler /usr/local/bin/p3-scheduler
+#10 CACHED
+
+#11 [ 5/11] COPY --chown=10001:10001 build/prebuilt/p3-bench /usr/local/bin/p3-bench
+#11 CACHED
+
+#12 [ 4/11] COPY --chown=10001:10001 build/prebuilt/p3-verify /usr/local/bin/p3-verify
+#12 CACHED
+
+#13 [ 8/11] COPY --chown=10001:10001 scripts/p3-healthcheck /usr/local/bin/p3-healthcheck
+#13 CACHED
+
+#14 [ 2/11] COPY --chown=10001:10001 build/prebuilt/p3-node /usr/local/bin/p3-node
+#14 CACHED
+
+#15 [11/11] WORKDIR /app
+#15 CACHED
+
+#16 exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:45ab18c52e5526615af9f43689f1c99f0c93c7e6795747ada1ac9354ddc9fde8 done
+#16 exporting config sha256:f19de43532d77f8568bf4895dc4e70da7e48b187fcedef9a94352f3502583487 done
+#16 exporting attestation manifest sha256:52f8d75164bdeb8152590b7422d85b8e4f4b53d05673f5f1da8c2a597202cf06 done
+#16 exporting manifest list sha256:64583341b5f933ee8f69b30ace730bd013bd057627d8472c3c9c7399b15516c7 done
+#16 naming to docker.io/library/p3-runtime:local done
+#16 unpacking to docker.io/library/p3-runtime:local done
+#16 DONE 0.1s

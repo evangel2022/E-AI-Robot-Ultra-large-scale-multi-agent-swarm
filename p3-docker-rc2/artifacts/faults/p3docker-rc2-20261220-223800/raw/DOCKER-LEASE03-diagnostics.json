@@ -1,0 +1,57 @@
+{
+  "task_id": "rc2df-2249-lease03",
+  "task": {
+    "status": "SUCCEEDED",
+    "attempt": 2,
+    "fencing_token": 459,
+    "lease_generation": 2,
+    "checkpoint_version": 2,
+    "last_error": null,
+    "result_ref": "rc2df-2249-lease03"
+  },
+  "lease_rows": [
+    {
+      "owner": "takeover-agent-b",
+      "node": "takeover-node-b",
+      "token": 459,
+      "generation": 2,
+      "status": "EXPIRED",
+      "attempt": 2
+    }
+  ],
+  "results": 1,
+  "effects": 1,
+  "checkpoints": [
+    {
+      "version": 1,
+      "state_digest": "c8493330f4a7b80f6264d2d754e466c37a682a38ad1b33ad84eee97159f77762",
+      "source_node": "takeover-node-a",
+      "fencing_token": 458,
+      "created_at": "2026-12-20T22:50:35.71499+08:00"
+    },
+    {
+      "version": 2,
+      "state_digest": "88fa90ab65af1f1c5f21d2465d24e8e84c58eef1d864a390168e3074970a4582",
+      "source_node": "takeover-node-b",
+      "fencing_token": 459,
+      "created_at": "2026-12-20T22:50:36.352394+08:00"
+    }
+  ],
+  "rejections": [
+    {
+      "operation": "checkpoint_save",
+      "reason": "stale_fencing_token",
+      "token": 458,
+      "owner": "takeover-agent-a",
+      "node": "takeover-node-a",
+      "occurred_at": "2026-12-20T22:50:36.34781+08:00"
+    }
+  ],
+  "event_types": {
+    "ACQUIRED": 1,
+    "CHECKPOINT_SAVED": 2,
+    "RESULT_COMMITTED": 1,
+    "STARTED": 2,
+    "TAKEOVER": 1
+  }
+}

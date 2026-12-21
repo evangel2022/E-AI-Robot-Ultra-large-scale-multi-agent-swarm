@@ -1,0 +1,25 @@
+=== pg_restore 2026-12-20T11:25:04Z ===
+backup: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-src.dump
+target container: p3pgtest-restore  scratch db: p3swarm_restore_verify
+pgrestore-src.dump: OK
+--- dropping/creating fresh scratch database 'p3swarm_restore_verify' ---
+DROP DATABASE
+NOTICE:  database "p3swarm_restore_verify" does not exist, skipping
+ERROR:  syntax error at or near "CURRENT_USER"
+LINE 1: CREATE DATABASE "p3swarm_restore_verify" OWNER CURRENT_USER;
+                                                       ^
+=== pg_restore 2026-12-20T11:25:35Z ===
+backup: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-src.dump
+target container: p3pgtest-restore  scratch db: p3swarm_restore_verify
+pgrestore-src.dump: OK
+--- dropping/creating fresh scratch database 'p3swarm_restore_verify' ---
+DROP DATABASE
+NOTICE:  database "p3swarm_restore_verify" does not exist, skipping
+CREATE DATABASE
+--- restoring archive (custom format, --no-owner --no-privileges --exit-on-error) ---
+pg_restore exit=0
+--- verifying restored catalog/counts against pgrestore-src.dump.meta ---
+tables expected=16 restored=16 mismatches=0
+RESTORE VERIFY: PASS (all table names and row counts match backup metadata)
+scratch database 'p3swarm_restore_verify' KEPT in container 'p3pgtest-restore' (drop manually when done)
+report: <workspace>/p3-docker/artifacts/pg-nats-lab/logs/pg-restore-verify.log

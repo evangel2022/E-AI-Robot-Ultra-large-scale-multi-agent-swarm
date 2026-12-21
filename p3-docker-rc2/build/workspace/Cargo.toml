@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/p3-core",
+    "crates/p3-store",
+    "crates/p3-node",
+    "crates/p3-scheduler",
+    "crates/p3-bench",
+    "crates/p3-verify",
+    "crates/p3-tests",
+    "crates/p3-docker-tools",
+]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.80"
+
+[workspace.dependencies]
+async-nats = "0.46.0"
+axum = "0.8"
+clap = { version = "4.6", features = ["derive"] }
+deadpool-postgres = "0.15.0"
+futures-util = "0.3.34"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.143"
+sha2 = "0.10.9"
+thiserror = "2.0.18"
+tokio = { version = "1.52", features = ["macros", "rt-multi-thread", "signal", "sync", "time", "net", "process", "io-util", "fs"] }
+tokio-postgres = "0.7.19"
+uuid = { version = "1.26", features = ["v4", "serde"] }
+
+[profile.release]
+opt-level = 2
+debug = 1

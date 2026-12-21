@@ -1,0 +1,88 @@
+[
+    {
+        "Id": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+        "RepoTags": [
+            "p3-postgres:local"
+        ],
+        "RepoDigests": [
+            "p3-postgres@sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-20T11:20:58.235142053Z",
+        "Config": {
+            "ExposedPorts": {
+                "5432/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin",
+                "GOSU_VERSION=1.19",
+                "LANG=en_US.utf8",
+                "PG_MAJOR=16",
+                "PG_VERSION=16.15-1.pgdg13+2",
+                "PGDATA=/var/lib/postgresql/data"
+            ],
+            "Entrypoint": [
+                "/usr/local/bin/pg-entrypoint.sh"
+            ],
+            "Cmd": [
+                "postgres"
+            ],
+            "Volumes": {
+                "/var/lib/postgresql/data": {}
+            },
+            "Labels": {
+                "org.opencontainers.image.description": "P3 Docker RC PostgreSQL 16 streaming-replication primary/standby (local single-host RC)",
+                "org.opencontainers.image.title": "p3-postgres",
+                "org.opencontainers.image.version": "local"
+            },
+            "StopSignal": "SIGINT",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 636542045,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:a5d6d345f6afa08d7c31272055746d60a838b290bfcc82c0a23e8e984d61a933",
+                "sha256:25815b760b5546a3e4416eda206c644ac20fbeb8a6521a91e52c6189ff6eb522",
+                "sha256:7ecd2c9cd6a6a3f79baf186cf4aa5ddf8f79dcdff1e60174a25eaa521b69bdfd",
+                "sha256:e21c8a46c0598de8eb8cf82296058bf31e2ba1281850e705620288752bb60bcf",
+                "sha256:3a027dba476d677f14dedc81bb0717c18756a81ec912ce4a4e34e917473d8fae",
+                "sha256:9e3a4252b06dee0bba9381db17e3f79b5b37b24b8efc6dbde4d3ca49b2f02c0e",
+                "sha256:1befd9fe1a239c769166d9010aa5fa39e3e8fc937bdbd3cad28a365b7fda7236",
+                "sha256:dac254bdd262b10d586c77d4b241daa99c7a396c414b38209ac7a9c96071a598",
+                "sha256:17fdf6513fd268af4ddf8e7b9024eaa6cb18ca33b5de2d48164f8df8751c1951",
+                "sha256:a8defd8420d3ee95e24695db5f5f981c24ee178f8e298f124501aa1be5f42f4f",
+                "sha256:536661b082abad59622520f7dde93f5d550bb16261a2913141c38bd01c8fc2c0",
+                "sha256:0684f727d6d66bf4b17468311e5c59dd248a19d09999dfc1fdd0a012889cc677",
+                "sha256:b4fddb5f57df3d2b14799467d45cdf56622eb6129466adc5a788486dda2bbefc",
+                "sha256:f2e66c5cba051b12b6978d6ab908cf4e4776cdc9a820a14a4f2e92c04e4183c8",
+                "sha256:129b700a7c42d37bc7cfa32be362c2f62d950ed5c34bb9e83ebed64578af4679",
+                "sha256:75c477ad8135abcc862ce244b2a49c40ae485b8cb695036783c5000cb2beb7a8",
+                "sha256:2ba53743a1cdf3fe9df22b2c1ac3cb765bde55ee04a6c5f6f1a90454cae5e811",
+                "sha256:64088c3c1e94f7e76da7c83a7d9c2ad3d464ff1e960f2c2ed3fad82ffdc3ae76",
+                "sha256:711bbec6f877e9a43a565214e25ebf992edf712490d9d2059a4ff26d1de4fed1",
+                "sha256:7b8f8e401e053a4e111b12cd5e1612aaa71022a8244a682191a5057ae6fa6545",
+                "sha256:0e9f028fef41569d904da25af487219c6ab86374df4cf5183dc646f91a8e51bd",
+                "sha256:e1740199a27e262562e539557df12d76fa17606b2383228be3de013df7bdf307"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-20T11:20:58.450845972Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "k54img8yj78jqigkmjq3x5j04",
+                    "CreatedAt": "2026-12-20T11:20:58.528544647Z"
+                }
+            ]
+        }
+    }
+]

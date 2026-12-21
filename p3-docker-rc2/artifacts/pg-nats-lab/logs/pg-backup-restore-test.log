@@ -1,0 +1,40 @@
+=== backup/restore lab 2026-12-20T11:25:31Z ===
+--- 1) read-only pg_dump of official p3docker-db-primary -> artifacts/pg-nats-lab/backups/pgrestore-src.dump ---
+[pg_backup] dumping database 'p3swarm' from container 'p3docker-db-primary'
+[pg_backup] target: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-src.dump
+[pg_backup] OK sha256=c119561e48bf0d25d5163007d5bf8d549543df6704d7c469f9c8d7e22f85c668 bytes=49329 tables=16
+[pg_backup] dump: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-src.dump
+[pg_backup] meta: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-src.dump.meta
+[pg_backup] sha256 file: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-src.dump.sha256
+--- 2) start isolated scratch container p3pgtest-restore (image postgres:16, own volume p3pgtest-restore-data, network p3pgtest-net) ---
+/var/run/postgresql:5432 - accepting connections
+--- 3) safety guard: restoring over protected official DB name must be refused ---
+ERROR: refusing to restore into protected database 'p3swarm'; choose a fresh scratch DB name
+guard exit=65 (expected 65)
+--- 4) restore into fresh scratch DB p3swarm_restore_verify (--keep for inspection) ---
+=== pg_restore 2026-12-20T11:25:35Z ===
+backup: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-src.dump
+target container: p3pgtest-restore  scratch db: p3swarm_restore_verify
+pgrestore-src.dump: OK
+--- dropping/creating fresh scratch database 'p3swarm_restore_verify' ---
+DROP DATABASE
+NOTICE:  database "p3swarm_restore_verify" does not exist, skipping
+CREATE DATABASE
+--- restoring archive (custom format, --no-owner --no-privileges --exit-on-error) ---
+pg_restore exit=0
+--- verifying restored catalog/counts against pgrestore-src.dump.meta ---
+tables expected=16 restored=16 mismatches=0
+RESTORE VERIFY: PASS (all table names and row counts match backup metadata)
+scratch database 'p3swarm_restore_verify' KEPT in container 'p3pgtest-restore' (drop manually when done)
+report: <workspace>/p3-docker/artifacts/pg-nats-lab/logs/pg-restore-verify.log
+pg_restore.sh exit=0
+--- 5) independent spot checks on restored scratch DB ---
+restored tables: 16
+p3_tasks rows: 0  p3_fencing_counter: 0
+p3 schema triggers present: 12
+p3_workflows rows: 0  p3_run_meta rows: 0
+backup meta table count: 16
+--- 6) confirm official primary has NO scratch DB and official tables unchanged by restore ---
+scratch DBs on official primary: '' (expected empty)
+official p3_tasks rows: 0
+=== backup/restore lab done 2026-12-20T11:25:37Z, exit=0 ===

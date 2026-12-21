@@ -1,0 +1,49 @@
+=== isolated p3natstest NATS lab start 2026-12-20T11:28:19Z ===
+image: sha256:b9732bc7bc31  binary: nats-server: v2.15.4
+node p3-nats-1 healthz=t
+node p3-nats-2 healthz=t
+node p3-nats-3 healthz=t
+--- phase 1: cluster + R3 stream + dedupe + durable consumer + redelivery ---
+CHECK cluster_routes_full_mesh: PASS {"p3-nats-1": {"num_routes": 8, "peers": ["p3-nats-2", "p3-nats-3"]}, "p3-nats-2": {"num_routes": 8, "peers": ["p3-nats-1", "p3-nats-3"]}, "p3-nats-3": {"num_routes": 8, "peers": ["p3-nats-1", "p3-nats-2"]}}
+CHECK varz_3_nodes_P3-DOCKER_jetstream: PASS {"p3-nats-1": {"server_name": "p3-nats-1", "version": "2.15.4", "port": 4222, "http_port": 8222, "cluster": "P3-DOCKER", "cluster_urls": ["p3-nats-2:6222", "p3-nats-3:6222"], "route_pool_size": 3, "jetstream_enabled": true, "connections": 0}, "p3-nats-2": {"server_name": "p3-nats-2", "version": "2.15.4", "port": 4222, "http_port": 8222, "cluster": "P3-DOCKER", "cluster_urls": ["p3-nats-1:6222", "p3-nats-3:6222"], "route_pool_size": 3, "jetstream_enabled": true, "connections": 0}, "p3-nats-3": {"server_name": "p3-nats-3", "version": "2.15.4", "port": 4222, "http_port": 8222, "cluster": "P3-DOCKER", "cluster_urls": ["p3-nats-1:6222", "p3-nats-2:6222"], "route_pool_size": 3, "jetstream_enabled": true, "connections": 0}}
+CHECK nats_server_version_2.15.4: PASS {"p3-nats-1": "2.15.4", "p3-nats-2": "2.15.4", "p3-nats-3": "2.15.4"}
+CHECK all_3_healthz_ok: PASS {"p3-nats-1": {"status": "ok"}, "p3-nats-2": {"status": "ok"}, "p3-nats-3": {"status": "ok"}}
+CHECK stream_create_num_replicas_3: PASS 3
+CHECK jetstream_R3_leader_and_3_current_replicas: PASS {"leader": "p3-nats-1", "cluster_replicas": [{"name": "p3-nats-2", "current": true, "active": 523424, "offline": null}, {"name": "p3-nats-3", "current": true, "active": 528083, "offline": null}], "state_replicas": [], "num_replicas_config": 3, "messages": 0, "first_seq": 0, "last_seq": 0, "consumer_count": 0}
+CHECK publish_6_unique_seq_1_6: PASS [{"stream": "P3_LAB", "seq": 1}, {"stream": "P3_LAB", "seq": 2}, {"stream": "P3_LAB", "seq": 3}, {"stream": "P3_LAB", "seq": 4}, {"stream": "P3_LAB", "seq": 5}, {"stream": "P3_LAB", "seq": 6}]
+CHECK duplicate_Nats-Msg-Id_deduped: PASS {"duplicate_response": {"stream": "P3_LAB", "seq": 1, "duplicate": true}, "messages": 6}
+CHECK stream_messages_10_after_unique_publishes: PASS {"messages": 10, "first": 1, "last": 10}
+CHECK durable_consumer_received_and_acked_10: PASS {"received": 10, "consumer": {"num_pending": 0, "num_ack_pending": 0, "num_redelivered": 0, "delivered": {"consumer_seq": 10, "stream_seq": 10, "last_active": "2026-12-20T11:28:22.960031347Z"}, "ack_floor": {"consumer_seq": 10, "stream_seq": 10, "last_active": "2026-12-20T11:28:23.008134651Z"}, "name": "lab-durable"}}
+CHECK delivered_unacked_pending_ack: PASS {"meta": {"delivered": 1, "sseq": 11, "dseq": 11, "pending": 0, "reply": "$JS.ACK.P3_LAB.lab-durable.1.11.11.1797766103099708170.0"}, "num_ack_pending": 1}
+CHECK redelivery_after_ack_wait_delivered_count_2: PASS {"first": {"delivered": 1, "sseq": 11, "dseq": 11, "pending": 0, "reply": "$JS.ACK.P3_LAB.lab-durable.1.11.11.1797766103099708170.0"}, "second": {"delivered": 2, "sseq": 11, "dseq": 12, "pending": 0, "reply": "$JS.ACK.P3_LAB.lab-durable.2.11.12.1797766103099708170.0"}}
+CHECK redelivered_message_acked_pending_drained: PASS {"num_pending": 0, "num_ack_pending": 0, "num_redelivered": 0, "delivered": {"consumer_seq": 12, "stream_seq": 11, "last_active": "2026-12-20T11:28:26.38903113Z"}, "ack_floor": {"consumer_seq": 12, "stream_seq": 11, "last_active": "2026-12-20T11:28:26.436206899Z"}, "name": "lab-durable"}
+CHECK stream_has_11_messages_before_failover: PASS {"messages": 11}
+PHASE1_DONE leader=p3-nats-1
+phase1 exit=0
+stream leader before kill: 'p3-nats-1' -> container 'p3natstest-nats-1'
+--- phase 2: kill stream-leader container p3natstest-nats-1 (docker stop, graceful), wait re-election ---
+docker stop p3natstest-nats-1 returned after 186 ms; container running=false
+CHECK new_stream_leader_elected_after_kill: PASS {"old_leader": "p3-nats-1", "new_leader": "p3-nats-2", "election_ms": 334, "last_err": null}
+CHECK stream_messages_11_preserved_after_leader_kill: PASS {"messages": 11, "state_replicas": []}
+CHECK quorum_2_of_3_replicas_current_during_failover: PASS {"current_replicas": ["p3-nats-2", "p3-nats-3"]}
+CHECK publish_after_failover_seq_12_13: PASS {"p12": {"stream": "P3_LAB", "seq": 12}, "p13": {"stream": "P3_LAB", "seq": 13}, "messages": 13}
+CHECK durable_consumer_resumed_after_leader_change: PASS {"got": [{"data": "message-12-after-failover", "delivered": 1, "sseq": 12, "dseq": 13, "pending": 1, "reply": "$JS.ACK.P3_LAB.lab-durable.1.12.13.1797766106971679430.1"}, {"data": "message-13-after-failover", "delivered": 1, "sseq": 13, "dseq": 14, "pending": 0, "reply": "$JS.ACK.P3_LAB.lab-durable.1.13.14.1797766107015703622.0"}], "consumer": {"num_pending": 0, "num_ack_pending": 0, "num_redelivered": 0, "delivered": {"consumer_seq": 14, "stream_seq": 13, "last_active": "2026-12-20T11:28:27.19199546Z"}, "ack_floor": {"consumer_seq": 14, "stream_seq": 13, "last_active": "2026-12-20T11:28:27.235931159Z"}, "name": "lab-durable"}}
+PHASE2_DONE old_leader=p3-nats-1 new_leader=p3-nats-2 election_ms=334
+phase2 exit=0
+--- phase 3: restart p3natstest-nats-1, wait rejoin to R3 + full mesh, final publish/consume ---
+docker start p3natstest-nats-1 issued; container running=true
+CHECK killed_node_rejoined_R3_all_3_current: PASS {"rejoin_ms": 2920, "stream": {"leader": "p3-nats-2", "cluster_replicas": [{"name": "p3-nats-1", "current": true, "active": 579614179, "offline": null}, {"name": "p3-nats-3", "current": true, "active": 579615095, "offline": null}], "state_replicas": [], "num_replicas_config": 3, "messages": 13, "first_seq": 1, "last_seq": 13, "consumer_count": 1}}
+CHECK routes_and_health_full_mesh_after_rejoin: PASS {"routez": {"p3-nats-1": {"num_routes": 8, "peers": ["p3-nats-2", "p3-nats-3"]}, "p3-nats-2": {"num_routes": 8, "peers": ["p3-nats-1", "p3-nats-3"]}, "p3-nats-3": {"num_routes": 8, "peers": ["p3-nats-1", "p3-nats-2"]}}}
+CHECK messages_13_preserved_after_rejoin: PASS {"messages": 13}
+CHECK leader_valid_after_rejoin: PASS {"leader": "p3-nats-2"}
+CHECK publish_and_consume_after_rejoin_message_14: PASS {"p14": {"stream": "P3_LAB", "seq": 14}, "redelivery_meta": {"delivered": 1, "sseq": 14, "dseq": 15, "pending": 0, "reply": "$JS.ACK.P3_LAB.lab-durable.1.14.15.1797766110254614358.0"}, "consumer": {"num_pending": 0, "num_ack_pending": 0, "num_redelivered": 0, "delivered": {"consumer_seq": 15, "stream_seq": 14, "last_active": "2026-12-20T11:28:30.343067942Z"}, "ack_floor": {"consumer_seq": 15, "stream_seq": 14, "last_active": "2026-12-20T11:28:30.386975507Z"}, "name": "lab-durable"}, "messages": 14}
+CHECK jetstream_meta_quorum_leader_elected: PASS {"name": "P3-DOCKER", "leader": "p3-nats-3", "peer": "w8jrRlYi", "replicas": [{"name": "p3-nats-2", "current": false, "active": 0, "peer": "ghMSzQqf"}, {"name": "p3-nats-3", "current": true, "active": 581959172, "peer": "w8jrRlYi"}], "cluster_size": 3, "quorum_needed": 2, "pending": 0, "pending_requests": 0, "pending_infos": 0, "snapshot": {"pending_entries": 0, "pending_size": 0, "last_time": "0001-01-01T00:00:00Z"}}
+CHECKS 25/25 PASS all_pass=True
+NATS_LAB_PASS
+phase3 exit=0
+--- final container state ---
+p3natstest-client|Up 9 seconds
+p3natstest-nats-3|Up 10 seconds
+p3natstest-nats-2|Up 10 seconds
+p3natstest-nats-1|Up 3 seconds
+=== isolated p3natstest NATS lab done 2026-12-20T11:28:30Z rc=0 ===

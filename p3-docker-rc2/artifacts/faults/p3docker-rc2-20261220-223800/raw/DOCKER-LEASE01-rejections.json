@@ -1,0 +1,26 @@
+[
+  {
+    "operation": "effect_commit",
+    "reason": "stale_fencing_token",
+    "token": 455,
+    "owner": "stale-agent-a",
+    "node": "stale-node-a",
+    "occurred_at": "2026-12-20T22:50:15.084226+08:00"
+  },
+  {
+    "operation": "result_commit",
+    "reason": "stale_fencing_token",
+    "token": 455,
+    "owner": "stale-agent-a",
+    "node": "stale-node-a",
+    "occurred_at": "2026-12-20T22:50:15.095659+08:00"
+  },
+  {
+    "operation": "effect_commit",
+    "reason": "task_terminal",
+    "token": 455,
+    "owner": "stale-agent-a",
+    "node": "stale-node-a",
+    "occurred_at": "2026-12-20T22:50:15.097726+08:00"
+  }
+]

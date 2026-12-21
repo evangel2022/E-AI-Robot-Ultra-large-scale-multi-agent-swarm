@@ -1,0 +1,27 @@
+=== P3 Docker security audit: p3docker-rc2-20261220-223800 ===
+  [VERIFIED   ] SEC-C01: containers=12; non-root service procs=12; runtime/nats uid via exec id -u; PG server processes run as postgres after root entrypoint; exceptions=
+  [VERIFIED   ] SEC-C02: privileged=true count=0/12
+  [VERIFIED   ] SEC-C03: cap_drop ALL missing: ; NET_ADMIN on services: 0; cap_add: p3docker-db-primary: CAP_CHOWN,CAP_DAC_OVERRIDE,CAP_FOWNER,CAP_SETGID,CAP_SETUID | p3docker-db-standby: CAP_CHOWN,CAP_DAC_OVERRIDE,CAP_FOWNER,CAP_SETGID,CAP_SETUID
+  [VERIFIED   ] SEC-C04: missing count=0/12
+  [VERIFIED   ] SEC-C05: read_only: p3docker-scheduler-1,p3docker-scheduler-2,p3docker-scheduler-3,p3docker-node-1,p3docker-node-2,p3docker-node-3,p3docker-node-4; writable (PG/NATS data + tmpfs): p3docker-db-primary,p3docker-db-standby,p3docker-nats-1,p3docker-nats-2,p3docker-nats-3
+  [VERIFIED   ] SEC-C06: memory_limit set=12/12; nano_cpus set=12/12; sample: node-1 mem=1610612736 bytes cpus=1500000000; db-primary mem=1073741824 cpus=2000000000
+  [VERIFIED   ] SEC-C07: healthy=12/12; unhealthy=
+  [VERIFIED   ] SEC-N01: published port bindings across 12 containers=0; compose has no ports: mappings for p3 services
+  [VERIFIED   ] SEC-N02: networks=p3docker-net; network=p3docker-net; driver=bridge; internal=False (no host ports; containers can still egress for build/package fetch)
+  [VERIFIED   ] SEC-N03: docker.sock mounts=0; host PID/IPC/user namespaces not shared (pid_mode/ipc_mode/userns_mode defaults)
+  [STATIC_ONLY] SEC-N04: DB ssl='off', DSN sslmode=disable, NATS tls/authorization config blocks=0, cert mounts=0; TLS/mTLS templates exist only under p3/infra/tls (not mounted). No live TLS handshake verified.
+  [FINDING] F-TLS: No TLS/mTLS on DB/NATS/admin links in this single-host RC: DB ssl=off, DSN sslmode=disable, pg_hba TCP scram-sha-256 only (password auth, no channel encryption), NATS cluster/client has no tls{} or authorization{}; traffic is confined to the private docker bridge with no host ports.
+  [FAIL       ] SEC-V01: named volumes seen=p3rc2-evidence,p3rc2-nats-1-data,p3rc2-nats-2-data,p3rc2-nats-3-data,p3rc2-pg-primary-data,p3rc2-pg-standby-data; missing=p3-pg-primary-data,p3-pg-standby-data,p3-nats-1-data,p3-nats-2-data,p3-nats-3-data,p3-evidence; bind mounts: 
+  [FAIL       ] SEC-S01: image history/config secret hits=0; repo file hits=2 [verify/tamper.py,verify/__pycache__/tamper.cpython-314.pyc]; .env is local-only (excluded from scan; present=True, keys=P3_SCHED_TICK_MS,P3_REPL_PASSWORD,P3_RENEW_INTERVAL_MS,P3_LEASE_TTL_MS,P3_DB_USER,P3_IMAGE_TAG,COMPOSE_PROJECT_NAME,P3_DB_NAME,P3_NODE_AGENTS,P3_SCHED_CLAIM_BATCH,P3_DB_PASSWORD,P3_RUNTIME_DOCKERFILE)
+  [VERIFIED   ] SEC-S02: containers scanned (tail 4000)=12; containers with secret-pattern hits=0; redacted samples saved in raw/secrets-scan.json only
+  [FINDING] F-ENV: Credentials are injected as container environment variables (P3_DSN incl. DB password on runtime/tools; POSTGRES_PASSWORD/P3_REPL_PASSWORD on PG; P3_DB_PASSWORD on tools): visible to anyone with docker inspect access on the host. Local RC design; not in image layers or logs. containers with inline secret env: p3docker-db-primary,p3docker-db-standby,p3docker-scheduler-1,p3docker-scheduler-2,p3docker-scheduler-3,p3docker-node-1,p3docker-node-2,p3docker-node-3,p3docker-node-4
+  [VERIFIED   ] SEC-S03: image users: p3-runtime:local=10001:10001; p3-postgres:local=; p3-nats:local=10002:10002; p3-netfault:local=
+  [FINDING    ] SEC-D01: app user 'p3' is_superuser=True, rolcreatedb/createrole privilege implied, owns p3 tables (tables_not_owned=0); p3/infra/tls/roles.sql present=True; limited app/ro roles found=0 (); roles.sql NOT applied to RC DB -> app runs as DB owner/superuser. Documented limitation.
+  [FINDING] F-DBROLE: Least-privilege DB roles NOT applied to RC database: app user 'p3' is_superuser=True, owns all p3 tables, and runtime DSN uses this owner role. roles.sql exists at p3/infra/tls/roles.sql (present=True) but was not applied. Only one p3swarm DB / one app role is used.
+  [VERIFIED   ] SEC-D02: hba rules=8; host rules=6; non-scram host rules=0; replication rules=3
+  [STATIC_ONLY] SEC-L01: flags present=5/5; values=--max-steps=10000; --max-step-delay-ms=60000; --max-payload-bytes=1048576; --max-checkpoint-bytes=524288; --max-output-bytes=262144; fail-closed enforcement in p3-node/p3-core (payload/checkpoint/output/steps/step-delay). Not load-tested in this audit.
+  [NOT_VERIFIED] SEC-T01: trivy image present=True; run=False; reason=skipped by -SkipTrivy
+  [VERIFIED   ] SEC-H01: containers with healthcheck status healthy=12/12; without healthcheck=
+
+=== security audit complete: p3docker-rc2-20261220-223800  overall=FAIL  VERIFIED=14 STATIC_ONLY=2 NOT_VERIFIED=1 FINDING=1 FAIL=2 ===
+summary: <workspace>\p3-docker-rc2\artifacts\security\p3docker-rc2-20261220-223800\summary.json

@@ -1,0 +1,162 @@
+{
+  "global": {
+    "captured_at": "2026-12-20T22:50:31.731435+08:00",
+    "counter": 457,
+    "tasks": {
+      "total": 405,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 405,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "workflows": {
+      "total": 12,
+      "running": 0,
+      "succeeded": 12,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": 405,
+    "effects": 405,
+    "checkpoints": 4338,
+    "leases": {
+      "total": 405,
+      "active": 0,
+      "expired": 405,
+      "released": 0
+    },
+    "outbox": {
+      "total": 417,
+      "pending": 417,
+      "published": 0
+    },
+    "rejections": 836,
+    "events": 6661,
+    "schedulers": [
+      {
+        "id": "p3-scheduler-1",
+        "status": "ACTIVE",
+        "restart_count": 4,
+        "boot_id": "1469a6c9-6fc6-4e87-bb76-fe0668f660d5",
+        "last_seen_at": "2026-12-20T22:50:31.473764+08:00"
+      },
+      {
+        "id": "p3-scheduler-2",
+        "status": "ACTIVE",
+        "restart_count": 3,
+        "boot_id": "a201388a-86ac-4d03-a2ac-845e82255313",
+        "last_seen_at": "2026-12-20T22:50:31.603895+08:00"
+      },
+      {
+        "id": "p3-scheduler-3",
+        "status": "ACTIVE",
+        "restart_count": 4,
+        "boot_id": "e8fc27ad-3bb2-4a2a-a7f2-499a940b3168",
+        "last_seen_at": "2026-12-20T22:50:31.719516+08:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "p3-node-1",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+        "last_seen_at": "2026-12-20T22:50:31.425913+08:00"
+      },
+      {
+        "node_id": "p3-node-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+        "last_seen_at": "2026-12-20T22:50:31.666615+08:00"
+      },
+      {
+        "node_id": "p3-node-3",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+        "last_seen_at": "2026-12-20T22:50:31.668019+08:00"
+      },
+      {
+        "node_id": "p3-node-4",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+        "last_seen_at": "2026-12-20T22:50:31.667175+08:00"
+      }
+    ]
+  },
+  "workflow": {
+    "captured_at": "2026-12-20T22:50:31.84088+08:00",
+    "workflow_id": "fault-race-rc2df-2249-lease02",
+    "workflow": {
+      "status": "SUCCEEDED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:50:25.333224+08:00",
+      "created_at": "2026-12-20T22:50:25.285345+08:00"
+    },
+    "counts": {
+      "total": 1,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 1,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "tasks": [
+      {
+        "task_id": "rc2df-2249-lease02",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 457,
+        "lease_generation": 1,
+        "checkpoint_version": 0,
+        "result_ref": "rc2df-2249-lease02",
+        "last_error": ""
+      }
+    ],
+    "leases": [
+      {
+        "task_id": "rc2df-2249-lease02",
+        "owner": "race-agent-00",
+        "node": "race-node-00",
+        "token": 457,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      }
+    ],
+    "results": {
+      "count": 1,
+      "distinct_tasks": 1,
+      "min_token": 457,
+      "max_token": 457
+    },
+    "effects": {
+      "count": 1,
+      "distinct_tasks": 1
+    },
+    "checkpoints": {
+      "count": 0,
+      "tasks_with_checkpoint": 0,
+      "max_version": 0
+    },
+    "outbox": {
+      "count": 2,
+      "pending": 2,
+      "published": 0
+    },
+    "rejections": 23,
+    "events": 5,
+    "event_types": {
+      "ACQUIRED": 1,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 1,
+      "WORKFLOW_CREATED": 1,
+      "WORKFLOW_FINALIZED": 1
+    }
+  }
+}

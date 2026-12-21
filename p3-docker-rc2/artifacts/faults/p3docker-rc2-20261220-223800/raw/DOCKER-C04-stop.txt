@@ -1,0 +1,1 @@
+docker stop -t 1 p3docker-node-2 exit=0 err=; old_pid=11798; state_after_stop=exited; stop_ms=1225; restart_policy=unless-stopped (manual stop; unless-stopped does NOT auto-restart); old_active_leases=25

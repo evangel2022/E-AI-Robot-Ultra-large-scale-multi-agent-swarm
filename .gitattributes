@@ -1,0 +1,3 @@
+# Preserve exact file bytes so PUBLIC_SHA256SUMS.txt validates on every platform.
+# No EOL conversion or filters: checksums cover the exact checkout bytes.
+* -text

@@ -1,0 +1,235 @@
+{
+  "id": "DOCKER-C03",
+  "name": "node-1 hard kill (auto-restart disabled) mid-workload; node held DOWN until lease expiry + takeover + checkpoint resume + workflow completion; then restart -> no old-token effective rows, unique results",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "DOCKER_CONTAINER",
+  "status": "PASS",
+  "passed": true,
+  "injected_at": "2026-12-20T14:49:37.901Z",
+  "recovered_at": "2026-12-20T14:49:43.718Z",
+  "recovery_ms": 5817,
+  "command": "docker update --restart=no p3docker-node-1; docker kill p3docker-node-1; hold DOWN until TAKEOVER + workflow SUCCEEDED; docker update --restart=unless-stopped + docker start p3docker-node-1; verify takeovers/checkpoints/old-token effective rows 0/unique results; validate",
+  "before": {
+    "workflow_id": "rc2df-2249-c03",
+    "workflow": {
+      "status": "RUNNING",
+      "state_version": 1,
+      "finished_at": null,
+      "created_at": "2026-12-20T22:49:36.83453+08:00"
+    },
+    "counts": {
+      "total": 24,
+      "pending": 0,
+      "leased": 0,
+      "running": 24,
+      "succeeded": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 0,
+      "distinct_tasks": 0,
+      "min_token": null,
+      "max_token": null
+    },
+    "effects": {
+      "count": 0,
+      "distinct_tasks": 0
+    },
+    "checkpoints": {
+      "count": 102,
+      "tasks_with_checkpoint": 24,
+      "max_version": 5
+    },
+    "outbox": {
+      "count": 0,
+      "pending": 0,
+      "published": 0
+    },
+    "rejections": 42,
+    "events": 175,
+    "event_types": {
+      "ACQUIRED": 24,
+      "CHECKPOINT_SAVED": 102,
+      "RENEWED": 24,
+      "STARTED": 24,
+      "WORKFLOW_CREATED": 1
+    }
+  },
+  "after": {
+    "workflow_id": "rc2df-2249-c03",
+    "workflow": {
+      "status": "SUCCEEDED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:49:43.382021+08:00",
+      "created_at": "2026-12-20T22:49:36.83453+08:00"
+    },
+    "counts": {
+      "total": 24,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 24,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 24,
+      "distinct_tasks": 24,
+      "min_token": 326,
+      "max_token": 349
+    },
+    "effects": {
+      "count": 24,
+      "distinct_tasks": 24
+    },
+    "checkpoints": {
+      "count": 480,
+      "tasks_with_checkpoint": 24,
+      "max_version": 20
+    },
+    "outbox": {
+      "count": 25,
+      "pending": 25,
+      "published": 0
+    },
+    "rejections": 88,
+    "events": 698,
+    "event_types": {
+      "ACQUIRED": 24,
+      "CHECKPOINT_SAVED": 480,
+      "RENEWED": 96,
+      "RESULT_COMMITTED": 24,
+      "STARTED": 48,
+      "TAKEOVER": 24,
+      "WORKFLOW_CREATED": 1,
+      "WORKFLOW_FINALIZED": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "seed_ok",
+      "pass": true,
+      "detail": "workflow=rc2df-2249-c03"
+    },
+    {
+      "name": "node1_holds_active_leases_before_kill",
+      "pass": true,
+      "detail": "active leases on p3-node-1=24 after 101 ms (of 24 seeded tasks; least-loaded/tie-by-agent-id scheduling puts the first 25 on node-1)"
+    },
+    {
+      "name": "old_active_leases_captured",
+      "pass": true,
+      "detail": "old_active_leases=24; old_fencing_tokens=302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325"
+    },
+    {
+      "name": "node_hard_killed_restart_policy_disabled",
+      "pass": true,
+      "detail": "update_exit=0; kill_exit=0; state_after_kill=exited; state_after_kill_pid=0; restart_policy=no during hold-down"
+    },
+    {
+      "name": "node_held_down_until_workflow_terminal",
+      "pass": true,
+      "detail": "node_state=exited; node_stayed_exited_throughout=True; workflow_while_node_down=SUCCEEDED; held_ms=5402; old_leases=24->0"
+    },
+    {
+      "name": "lease_expiry_takeover_observed_while_node_down",
+      "pass": true,
+      "detail": "TAKEOVER_events_for_old_leases=24; LEASE_EXPIRED_events=0; old_active_leases_at_kill=24; old_active_left=0; takeover_noticed=True"
+    },
+    {
+      "name": "node_restarted_new_pid_after_takeover",
+      "pass": true,
+      "detail": "pid 11492->21660; restart_policy_restored=True; start_exit=0; healthy=True; healthy_after_ms=11327"
+    },
+    {
+      "name": "workflow_succeeded",
+      "pass": true,
+      "detail": "status_while_down=SUCCEEDED; status_after_restart=SUCCEEDED; (workflow completed with the old node held DOWN; recovery_ms measures kill -> workflow terminal while node down)"
+    },
+    {
+      "name": "all_tasks_succeeded_no_failed",
+      "pass": true,
+      "detail": "succeeded=24/24 failed=0 pending=0 running=0 leased=0"
+    },
+    {
+      "name": "one_result_per_task_unique",
+      "pass": true,
+      "detail": "results=24 distinct_result_tasks=24"
+    },
+    {
+      "name": "one_effect_per_task_unique",
+      "pass": true,
+      "detail": "effects=24 distinct_effect_tasks=24"
+    },
+    {
+      "name": "tools_validate_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True checks=19/19"
+    },
+    {
+      "name": "lease_expiry_and_takeover_events",
+      "pass": true,
+      "detail": "TAKEOVER=24 (old_active_leases=24); LEASE_EXPIRED=; ACQUIRED=24; RENEWED=96; CHECKPOINT_SAVED=480"
+    },
+    {
+      "name": "old_active_tasks_all_completed_once",
+      "pass": true,
+      "detail": "old_active_leases=24; completed_with_one_result_one_effect=24; completed_before_kill_under_old_token=0"
+    },
+    {
+      "name": "affected_tasks_taken_over_with_higher_fence",
+      "pass": true,
+      "detail": "old_active_leases=24; takeover_events=24; higher_fence_one_result=24; higher_fence_any=24; completed_before_kill=0"
+    },
+    {
+      "name": "old_node_old_token_effective_rows_zero",
+      "pass": true,
+      "detail": "results_by_old_node=0; effects_by_old_node=0; old_token_results=0; old_token_effects=0; result_owners={\"node\":\"p3-node-2\",\"results\":24}"
+    },
+    {
+      "name": "checkpoint_resume_on_takeover",
+      "pass": true,
+      "detail": "taken_over_tasks_with_checkpoint_version>=1_and_result=24/24; checkpoints_written_by_other_nodes=339; checkpoint_tasks=24 (a task killed before its first checkpoint legitimately restarts from initial state)"
+    },
+    {
+      "name": "node_restart_count_in_db",
+      "pass": true,
+      "detail": "p3_nodes node=p3-node-1 restart_count=1 (before=0)"
+    }
+  ],
+  "evidence_files": [
+    "raw/DOCKER-C03-seed.json",
+    "raw/DOCKER-C03-old-leases.json",
+    "raw/DOCKER-C03-kill.txt",
+    "raw/DOCKER-C03-hold-down.json",
+    "raw/DOCKER-C03-manual-start.txt",
+    "raw/DOCKER-C03-validate.json",
+    "db/DOCKER-C03-after.json",
+    "raw/DOCKER-C03-inspect-p3docker-node-1.json",
+    "raw/DOCKER-C03-p3docker-node-1.log",
+    "raw/DOCKER-C03-p3docker-node-2.log",
+    "raw/DOCKER-C03-p3docker-node-3.log",
+    "raw/DOCKER-C03-p3docker-node-4.log",
+    "raw/DOCKER-C03-p3docker-scheduler-1.log",
+    "raw/DOCKER-C03-p3docker-scheduler-2.log",
+    "raw/DOCKER-C03-p3docker-scheduler-3.log",
+    "raw/DOCKER-C03-task-diagnostics.json",
+    "raw/DOCKER-C03-affected-tasks.json",
+    "raw/DOCKER-C03-old-token-effective-rows.json"
+  ],
+  "limitations": [
+    "Single-host Docker Desktop: node container hard kill (SIGKILL after docker update --restart=no), not host power-off. Node was held DOWN until its old leases expired, other local containers completed all taken-over tasks (checkpoint resume), and the workflow reached SUCCEEDED; only then restarted. Lease expiry/takeover uses DB-clock TTL (3000 ms). Same-host only; no multi-host claim."
+  ],
+  "recheck": {
+    "performed_at": "2026-12-20T14:56:27.8104339Z",
+    "reason": "Harness timestamp recording bug: recovered_at was sampled after the node restart+health+validate phase (~5.6 s after recovery) while recovery_ms correctly measures kill/stop -> workflow terminal with the node held DOWN (as stated in the check detail and limitations). recovered_at corrected to injected_at + recovery_ms; recovery_ms unchanged; all checks, before/after counts and DB rows unchanged.",
+    "recovered_at_before": "2026-12-20T14:49:49.284Z",
+    "recovered_at_after": "2026-12-20T14:49:43.718Z",
+    "recovered_injected_before_ms": 11383,
+    "recovered_injected_after_ms": 5817,
+    "recovery_ms": 5817,
+    "db_write_operations": 0,
+    "note": "No product/DB state involved; metadata-only correction. scripts/fault-suite.ps1 now sets recovered_at = injected_at + recovery_ms for C03/C04."
+  }
+}

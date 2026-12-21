@@ -1,0 +1,11 @@
+[package]
+name = "p3-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "P3 reliability domain: task/checkpoint states, deterministic checkpointable chain executor, canonical digests"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true

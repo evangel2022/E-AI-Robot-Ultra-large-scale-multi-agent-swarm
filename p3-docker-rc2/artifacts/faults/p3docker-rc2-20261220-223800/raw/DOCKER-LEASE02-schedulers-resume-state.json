@@ -1,0 +1,48 @@
+{
+  "all_healthy": true,
+  "exit_code": 0,
+  "states": [
+    {
+      "Name": "p3docker-scheduler-1",
+      "Exists": true,
+      "Status": "running",
+      "Health": "healthy",
+      "Pid": 27440,
+      "RestartCount": 0,
+      "Policy": "unless-stopped",
+      "StartedAt": "2026-12-20T14:50:25.606309698Z",
+      "FinishedAt": "2026-12-20T14:50:23.721837052Z",
+      "ExitCode": 0,
+      "BootId": null,
+      "Error": null
+    },
+    {
+      "Name": "p3docker-scheduler-2",
+      "Exists": true,
+      "Status": "running",
+      "Health": "healthy",
+      "Pid": 27520,
+      "RestartCount": 0,
+      "Policy": "unless-stopped",
+      "StartedAt": "2026-12-20T14:50:25.733620903Z",
+      "FinishedAt": "2026-12-20T14:50:23.713246508Z",
+      "ExitCode": 0,
+      "BootId": null,
+      "Error": null
+    },
+    {
+      "Name": "p3docker-scheduler-3",
+      "Exists": true,
+      "Status": "running",
+      "Health": "healthy",
+      "Pid": 27578,
+      "RestartCount": 0,
+      "Policy": "unless-stopped",
+      "StartedAt": "2026-12-20T14:50:25.855772982Z",
+      "FinishedAt": "2026-12-20T14:50:23.712797797Z",
+      "ExitCode": 0,
+      "BootId": null,
+      "Error": null
+    }
+  ]
+}

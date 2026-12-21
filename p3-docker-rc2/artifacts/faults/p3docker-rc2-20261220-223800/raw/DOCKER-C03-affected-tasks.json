@@ -1,0 +1,458 @@
+[
+  {
+    "task_id": "rc2df-2249-c03-task-001",
+    "old_token": 302,
+    "new_token": 326,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-002",
+    "old_token": 303,
+    "new_token": 327,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-003",
+    "old_token": 304,
+    "new_token": 328,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-004",
+    "old_token": 305,
+    "new_token": 329,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-005",
+    "old_token": 306,
+    "new_token": 330,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-006",
+    "old_token": 307,
+    "new_token": 331,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-007",
+    "old_token": 308,
+    "new_token": 332,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-008",
+    "old_token": 309,
+    "new_token": 333,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-009",
+    "old_token": 310,
+    "new_token": 334,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-010",
+    "old_token": 311,
+    "new_token": 335,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-011",
+    "old_token": 312,
+    "new_token": 336,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-012",
+    "old_token": 313,
+    "new_token": 337,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-013",
+    "old_token": 314,
+    "new_token": 338,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-014",
+    "old_token": 315,
+    "new_token": 339,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-015",
+    "old_token": 316,
+    "new_token": 340,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-016",
+    "old_token": 317,
+    "new_token": 341,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-017",
+    "old_token": 318,
+    "new_token": 342,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-018",
+    "old_token": 319,
+    "new_token": 343,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-019",
+    "old_token": 320,
+    "new_token": 344,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-020",
+    "old_token": 321,
+    "new_token": 345,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-021",
+    "old_token": 322,
+    "new_token": 346,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-022",
+    "old_token": 323,
+    "new_token": 347,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-023",
+    "old_token": 324,
+    "new_token": 348,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-024",
+    "old_token": 325,
+    "new_token": 349,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  }
+]

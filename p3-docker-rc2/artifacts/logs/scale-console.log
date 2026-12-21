@@ -1,0 +1,14 @@
+[22:51:36] phase=scale start
+[22:51:36] scale: stopping scheduler-2/3 (single-scheduler scale mode; multi-scheduler already proven in core)
+[22:51:37] scale 100: recreating node containers with P3_NODE_AGENTS=25 batch=100 (single scheduler)
+[22:52:23] scale 100: active_agents=100 node_healthy_count=4 scheduler=healthy batch=100
+[22:52:28] scale 100 done: agents_with_results=100/100 succeeded=100/100 failed=0 duration=2079ms pass=True
+[22:52:28] scale 300: recreating node containers with P3_NODE_AGENTS=75 batch=300 (single scheduler)
+[22:53:13] scale 300: active_agents=300 node_healthy_count=4 scheduler=healthy batch=300
+[22:53:20] scale 300 done: agents_with_results=300/300 succeeded=300/300 failed=0 duration=3661ms pass=True
+[22:53:20] scale 1000: recreating node containers with P3_NODE_AGENTS=250 batch=1000 (single scheduler)
+[22:54:06] scale 1000: active_agents=1000 node_healthy_count=4 scheduler=healthy batch=1000
+[22:54:20] scale 1000 done: agents_with_results=1000/1000 succeeded=1000/1000 failed=0 duration=10605ms pass=True
+[22:54:20] scale: restarting scheduler-2/3
+[22:54:41] short soak evidence from DB: batches=0 tasks=0/0 failed=0 all_pass=False
+[22:54:42] phase=scale finished all_pass=False checks=8 failures=1

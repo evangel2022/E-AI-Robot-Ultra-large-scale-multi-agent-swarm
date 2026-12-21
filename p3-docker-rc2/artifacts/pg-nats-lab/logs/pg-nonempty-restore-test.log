@@ -1,0 +1,41 @@
+=== non-empty backup/restore round-trip 2026-12-20T11:28:46Z ===
+--- 1) seed scratch DB from schema backup --db p3swarm_restore_seed ---
+INSERT 0 2
+UPDATE 1
+INSERT 0 2
+INSERT 0 2
+seeded rows: p3_run_meta=2 p3_workflows=2 p3_tasks=2 fencing_counter=7
+--- 2) pg_backup.sh on the seeded scratch DB (non-empty source) ---
+[pg_backup] dumping database 'p3swarm_restore_seed' from container 'p3pgtest-restore'
+[pg_backup] target: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-seeded.dump
+[pg_backup] OK sha256=2e65941828720b01fa247fe83f347c2dee802894014bf267e75d5cabb64d8f62 bytes=49656 tables=16
+[pg_backup] dump: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-seeded.dump
+[pg_backup] meta: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-seeded.dump.meta
+[pg_backup] sha256 file: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-seeded.dump.sha256
+seeded dump sha256: 2e65941828720b01fa247fe83f347c2dee802894014bf267e75d5cabb64d8f62
+--- 3) pg_restore.sh seeded dump into fresh p3swarm_restore_verify (verified against .meta) ---
+=== pg_restore 2026-12-20T11:28:51Z ===
+backup: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-seeded.dump
+target container: p3pgtest-restore  scratch db: p3swarm_restore_verify
+pgrestore-seeded.dump: OK
+--- dropping/creating fresh scratch database 'p3swarm_restore_verify' ---
+NOTICE:  database "p3swarm_restore_verify" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+--- restoring archive (custom format, --no-owner --no-privileges --exit-on-error) ---
+pg_restore exit=0
+--- verifying restored catalog/counts against pgrestore-seeded.dump.meta ---
+tables expected=16 restored=16 mismatches=0
+RESTORE VERIFY: PASS (all table names and row counts match backup metadata)
+scratch database 'p3swarm_restore_verify' KEPT in container 'p3pgtest-restore' (drop manually when done)
+report: <workspace>/p3-docker/artifacts/pg-nats-lab/logs/pg-restore-nonempty-verify.log
+pg_restore.sh exit=0
+--- 4) independent spot checks on restored non-empty DB ---
+run_meta: lab.restore.nonempty.1=ok-1,lab.restore.nonempty.2=ok-2
+workflows: lab-wf-1:RUNNING,lab-wf-2:RUNNING
+tasks: lab-task-1:PENDING,lab-task-2:PENDING
+fencing_counter: 7
+trigger count: 12
+--- 5) official DB untouched by this lab ---
+official p3_tasks rows now: 40
+=== non-empty round-trip done 2026-12-20T11:28:53Z, exit=0 ===

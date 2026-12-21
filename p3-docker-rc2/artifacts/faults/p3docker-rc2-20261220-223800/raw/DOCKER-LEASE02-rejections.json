@@ -1,0 +1,186 @@
+[
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-03",
+    "node": "race-node-03",
+    "occurred_at": "2026-12-20T22:50:25.311693+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-01",
+    "node": "race-node-01",
+    "occurred_at": "2026-12-20T22:50:25.312271+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-08",
+    "node": "race-node-08",
+    "occurred_at": "2026-12-20T22:50:25.312697+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-05",
+    "node": "race-node-05",
+    "occurred_at": "2026-12-20T22:50:25.313252+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-04",
+    "node": "race-node-04",
+    "occurred_at": "2026-12-20T22:50:25.313412+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-16",
+    "node": "race-node-16",
+    "occurred_at": "2026-12-20T22:50:25.313693+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-17",
+    "node": "race-node-17",
+    "occurred_at": "2026-12-20T22:50:25.314244+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-02",
+    "node": "race-node-02",
+    "occurred_at": "2026-12-20T22:50:25.314294+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-09",
+    "node": "race-node-09",
+    "occurred_at": "2026-12-20T22:50:25.314602+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-18",
+    "node": "race-node-18",
+    "occurred_at": "2026-12-20T22:50:25.314859+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-07",
+    "node": "race-node-07",
+    "occurred_at": "2026-12-20T22:50:25.315451+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-19",
+    "node": "race-node-19",
+    "occurred_at": "2026-12-20T22:50:25.315698+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-06",
+    "node": "race-node-06",
+    "occurred_at": "2026-12-20T22:50:25.315803+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-20",
+    "node": "race-node-20",
+    "occurred_at": "2026-12-20T22:50:25.315909+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-12",
+    "node": "race-node-12",
+    "occurred_at": "2026-12-20T22:50:25.316187+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-21",
+    "node": "race-node-21",
+    "occurred_at": "2026-12-20T22:50:25.316448+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-11",
+    "node": "race-node-11",
+    "occurred_at": "2026-12-20T22:50:25.317086+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-22",
+    "node": "race-node-22",
+    "occurred_at": "2026-12-20T22:50:25.317105+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-23",
+    "node": "race-node-23",
+    "occurred_at": "2026-12-20T22:50:25.317787+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-14",
+    "node": "race-node-14",
+    "occurred_at": "2026-12-20T22:50:25.318581+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-15",
+    "node": "race-node-15",
+    "occurred_at": "2026-12-20T22:50:25.319152+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-10",
+    "node": "race-node-10",
+    "occurred_at": "2026-12-20T22:50:25.31988+08:00"
+  },
+  {
+    "operation": "acquire",
+    "reason": "lease_held",
+    "token": null,
+    "owner": "race-agent-13",
+    "node": "race-node-13",
+    "occurred_at": "2026-12-20T22:50:25.320625+08:00"
+  }
+]

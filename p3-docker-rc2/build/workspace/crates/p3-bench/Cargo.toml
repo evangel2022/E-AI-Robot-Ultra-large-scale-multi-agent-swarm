@@ -1,0 +1,19 @@
+[package]
+name = "p3-bench"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "p3-bench"
+path = "src/main.rs"
+
+[dependencies]
+p3-core = { path = "../p3-core" }
+clap = { workspace = true }
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }
+tokio-postgres = { workspace = true, features = ["with-serde_json-1"] }
+uuid = { workspace = true }

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# P3 runtime role entrypoint. Builds the command line from non-secret env and
+# the DSN from P3_DSN (injected by compose env). Never logs P3_DSN/password.
+#   P3_ROLE=node|scheduler  -> exec p3-node / p3-scheduler with role args
+#   otherwise               -> exec "$@" (tools / explicit command)
+set -euo pipefail
+dsn="${P3_DSN:-}"
+if [[ -z "${dsn}" && "${P3_ROLE:-}" != "tools" && -n "${P3_ROLE:-}" ]]; then
+  echo "P3_DSN is required for role=${P3_ROLE}" >&2
+  exit 2
+fi
+case "${P3_ROLE:-}" in
+  node)
+    mkdir -p "${P3_FAULT_MARKER_DIR:-/evidence/fault-markers}"
+    exec /usr/local/bin/p3-node \
+      --node-id "${P3_NODE_ID:?P3_NODE_ID required}" \
+      --host-label "${P3_HOST_LABEL:-${P3_NODE_ID}}" \
+      --dsn "${dsn}" \
+      --agents "${P3_AGENTS:-25}" \
+      --agent-prefix "${P3_AGENT_PREFIX:-agent}" \
+      --lease-ttl-ms "${P3_LEASE_TTL_MS:-3000}" \
+      --renew-interval-ms "${P3_RENEW_INTERVAL_MS:-700}" \
+      --heartbeat-ms "${P3_HEARTBEAT_MS:-300}" \
+      --poll-ms "${P3_POLL_MS:-100}" \
+      --admin-bind "0.0.0.0:${P3_ADMIN_PORT:-19201}" \
+      --executor-version "${P3_EXECUTOR_VERSION:-1.0}" \
+      --fault-marker-dir "${P3_FAULT_MARKER_DIR:-/evidence/fault-markers}"
+    ;;
+  scheduler)
+    exec /usr/local/bin/p3-scheduler \
+      --scheduler-id "${P3_SCHEDULER_ID:?P3_SCHEDULER_ID required}" \
+      --dsn "${dsn}" \
+      --tick-ms "${P3_SCHED_TICK_MS:-60}" \
+      --lease-ttl-ms "${P3_LEASE_TTL_MS:-3000}" \
+      --claim-batch "${P3_SCHED_CLAIM_BATCH:-64}" \
+      --admin-bind "0.0.0.0:${P3_ADMIN_PORT:-19301}"
+    ;;
+  *)
+    if [[ $# -eq 0 ]]; then
+      exec /usr/local/bin/p3-verify --help
+    fi
+    exec "$@"
+    ;;
+esac

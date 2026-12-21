@@ -1,0 +1,134 @@
+[
+    {
+        "Name": "p3docker-net",
+        "Id": "791af9638c2104c671c60d3d9fa39174f6f68f11a45af54317e07bd04da3ceaf",
+        "Created": "2026-12-20T11:29:21.415924609Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.31.0.0/16",
+                    "Gateway": "172.31.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "9d2b23fcc40a2e17909f7e24247d1446590615d6e4539717660cdda975d30027",
+            "com.docker.compose.network": "p3docker-net",
+            "com.docker.compose.project": "p3docker",
+            "com.docker.compose.version": "5.5.1"
+        },
+        "Containers": {
+            "02515ea5dc0b030f924868a474c85fd6c810a22772136858eb211e1568d3481f": {
+                "Name": "p3docker-scheduler-1",
+                "EndpointID": "ca490b17f957324fbd0fd86c16cd6afff0a93bf6edce77e9e924f40ac5e3a0fa",
+                "MacAddress": "6a:0c:60:2f:7d:eb",
+                "IPv4Address": "172.31.0.8/16",
+                "IPv6Address": ""
+            },
+            "4b8b37dfc401878a2f8ad52f6047cc372c577c74d2d487a000e025020a12bf98": {
+                "Name": "p3docker-nats-2",
+                "EndpointID": "5d8644795031305ed174d12a63b2b2d7b9d9acfb4dc646bad320ea1928bf9a1f",
+                "MacAddress": "c6:6b:bc:b0:2b:99",
+                "IPv4Address": "172.31.0.3/16",
+                "IPv6Address": ""
+            },
+            "5cb345623c44b92ce20e04e02feab1e36df63dc73eae76eae2c33e9d0e286cfb": {
+                "Name": "p3docker-nats-1",
+                "EndpointID": "f066b30c6186f0cd382e875d90ec92c2e924f70eb41f9a4508fbeeabb58568f0",
+                "MacAddress": "62:4f:74:cc:65:54",
+                "IPv4Address": "172.31.0.5/16",
+                "IPv6Address": ""
+            },
+            "6b2335a720ebbace969936f841c4e487793cb8a58686acfe41e5a50f62013913": {
+                "Name": "p3docker-node-1",
+                "EndpointID": "355ef123517c1609640992cdafdbb77c5f7c010d07e8ee7ff08a397a9f6013e7",
+                "MacAddress": "ce:a1:f1:f7:de:38",
+                "IPv4Address": "172.31.0.11/16",
+                "IPv6Address": ""
+            },
+            "824e873de969945445e0023b2753d8633c8fd0ffd86da69bfae80dd0dfcacae4": {
+                "Name": "p3docker-node-3",
+                "EndpointID": "cffe2db0cc9ed148c85d6cdb869b8f1ea9cba01cb86b5fa429e7e300af0179f7",
+                "MacAddress": "b6:07:9d:5e:45:58",
+                "IPv4Address": "172.31.0.6/16",
+                "IPv6Address": ""
+            },
+            "8daa68901b5923eebba256f50bb748c9b2b85a2c22a403100a56cabcfbb970f7": {
+                "Name": "p3docker-db-standby",
+                "EndpointID": "ff6b1a34b1da0cd0102b6d6d46e08cc2acdf4cff5c60c17f1559a4a2aaafe331",
+                "MacAddress": "62:76:4d:0d:64:5b",
+                "IPv4Address": "172.31.0.13/16",
+                "IPv6Address": ""
+            },
+            "9b6099e11420a2443ae6be3038e14aa06bf43499c07af3dad5a6555f698d146f": {
+                "Name": "p3docker-nats-3",
+                "EndpointID": "34a0f41fb5021e06cc76006f7f9ff3fa3aeba687c68d99356a3049eea18bd187",
+                "MacAddress": "6e:aa:f8:13:97:32",
+                "IPv4Address": "172.31.0.4/16",
+                "IPv6Address": ""
+            },
+            "afef70cb0853ba6220eb94c9e554bf497f965064fc4fbf8015b08aaed6aee390": {
+                "Name": "p3docker-node-4",
+                "EndpointID": "e400a427add00ab655c5917fcb048a1a0cc15f6b7cbdf877b0673c44a3941728",
+                "MacAddress": "7a:87:01:1c:20:dd",
+                "IPv4Address": "172.31.0.7/16",
+                "IPv6Address": ""
+            },
+            "b601fa78e2bd0545940c4fadf836f764bb1656daa256d399b4db654977153eee": {
+                "Name": "p3docker-scheduler-3",
+                "EndpointID": "074a7b9aa7ade49c644c708892d6eb51e73ea1f6862433bf29a9a2aafd68b5f9",
+                "MacAddress": "8e:02:32:54:92:a8",
+                "IPv4Address": "172.31.0.9/16",
+                "IPv6Address": ""
+            },
+            "bb0b23ec085699e6d4bb91d30f32a5cfd8ac70790e52fe3567d402f24482a247": {
+                "Name": "p3docker-node-2",
+                "EndpointID": "0ec5934118854d6a5101fd09ff7a743c3e8d168094dd0d53de476cf6ebb8a374",
+                "MacAddress": "ea:e9:c6:62:63:b1",
+                "IPv4Address": "172.31.0.10/16",
+                "IPv6Address": ""
+            },
+            "be43a481652f6dc77d23a8a44724e055988a3777395673aecab90d983cf7a50e": {
+                "Name": "p3docker-scheduler-2",
+                "EndpointID": "6e0c333e0949de56d70cb65aa09b5144daf7e0b448091a249f45e22f4948f8fb",
+                "MacAddress": "d6:e2:3a:dc:e5:3f",
+                "IPv4Address": "172.31.0.12/16",
+                "IPv6Address": ""
+            },
+            "f2dcd051ad91ab86b7ad0a2b96aeee1d40e08f19aca533183bb34f85e66d0f0f": {
+                "Name": "p3docker-db-primary",
+                "EndpointID": "a255254a5248bffdb8afbd933044636560bd0e83e11297d4497ecb55f16ccdf6",
+                "MacAddress": "16:cf:24:61:ca:c6",
+                "IPv4Address": "172.31.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.31.0.0/16": {
+                        "IPsInUse": 15,
+                        "DynamicIPsAvailable": 65521
+                    }
+                }
+            }
+        }
+    }
+]

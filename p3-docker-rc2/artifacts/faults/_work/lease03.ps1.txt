@@ -1,0 +1,45 @@
+function Invoke-Fault-LEASE03 {
+    $id = "DOCKER-LEASE03"; $tid = "$($Ctx.Prefix)-lease03"; $wf = "fault-takeover-$tid"
+    $rec = New-Fault -Id $id -Name "lease expiry + takeover: checkpoint loaded, chain resumed and committed; old-token checkpoint save rejected (schedulers paused around the probe)" -Class "DOCKER_CONTAINER" -Command "Pause-Schedulers (docker stop -t 1, verified exited); p3-docker-tools fault-takeover --task-id $tid --ttl-ms 600; Resume-Schedulers (verified healthy); validate"
+    $rec.before = Get-GlobalSnapshot
+    $pauseFile = Pause-Schedulers -RunDir $Ctx.RunDir -Id $id
+    Add-Ev $rec $pauseFile
+    $schedPausedOk = [bool]$script:LastPauseSchedulersOk
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-schedulers-before-probe.json" -Object @($script:SchedulerContainers | ForEach-Object { Get-ContainerState -Name $_ }))
+    $injectMs = Get-UtcNowMs; $rec.injected_at = Format-UtcMs $injectMs
+    $r = Invoke-Tools -ToolArgs @("fault-takeover", "--task-id", $tid, "--ttl-ms", "600", "--workflow", $wf)
+    $endMs = Get-UtcNowMs; $rec.recovered_at = Format-UtcMs $endMs; $rec.recovery_ms = [int]($endMs - $injectMs)
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-fault-takeover.json" -Text ([string]$r.Out))
+    if ($r.Err) { Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-fault-takeover.stderr.txt" -Text ([string]$r.Err)) }
+    $resumeFiles = Resume-Schedulers -RunDir $Ctx.RunDir -Id $id
+    Add-Ev $rec @($resumeFiles)
+    $schedResumedOk = [bool]$script:LastResumeSchedulersOk
+    $j = $r.Json
+    $diag = Get-TaskDiagnostics -TaskId $tid
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-diagnostics.json" -Object $diag)
+    $rejs = @(Get-RejectionRows -TaskId $tid)
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-rejections.json" -Object $rejs)
+    $rec.after = Get-GlobalSnapshot
+    Add-Ev $rec (Save-DbSnapshot -RunDir $Ctx.RunDir -Name "$id-after" -Workflow $wf)
+    $val = Invoke-Tools -ToolArgs @("validate", "--workflow", $wf)
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-validate.json" -Text ([string]$val.Out))
+    $cpRejs = @($rejs | Where-Object { $_.operation -eq "checkpoint_save" -and $_.reason -match "stale|fenc|token" })
+    $cp = if ($null -ne $j) { $j.checkpoint } else { $null }
+    $oldCp = if ($null -ne $j) { $j.old_token_checkpoint_save } else { $null }
+    $oldCpOutcome = if ($null -ne $oldCp) { [string]$oldCp.outcome } else { "" }
+    $toolChecks = if ($null -ne $j -and $null -ne $j.checks) { @($j.checks) } else { @() }
+    $toolChecksPassed = @($toolChecks | Where-Object { $_.pass -eq $true }).Count
+    Add-Chk $rec "schedulers_paused_before_probe" ($schedPausedOk -and $pauseFile) ("Pause-Schedulers: docker stop -t 1 all 3 schedulers; all exited and stayed exited={0}" -f $schedPausedOk)
+    Add-Chk $rec "tools_fault_takeover_ok" ($r.Ok -and $null -ne $j -and $j.ok -eq $true) ("exit={0} ok={1}; tool checks passed={2}/{3}" -f $r.ExitCode, $(if ($null -ne $j) { $j.ok } else { "no-json" }), $toolChecksPassed, $toolChecks.Count)
+    Add-Chk $rec "checkpoint_resumed_and_output_matches_pure" ($null -ne $cp -and $cp.resumed -eq $true -and $cp.output_matches_pure -eq $true) ("resumed={0}; output_matches_pure={1}; version={2}; step={3}" -f $(if ($cp) { $cp.resumed } else { "" }), $(if ($cp) { $cp.output_matches_pure } else { "" }), $(if ($cp) { $cp.version } else { "" }), $(if ($cp) { $cp.step } else { "" }))
+    Add-Chk $rec "old_token_checkpoint_save_rejected" ($oldCpOutcome -eq "rejected") ("outcome={0}; reason={1}; error_kind={2}" -f $oldCpOutcome, $(if ($oldCp) { $oldCp.reason } else { "" }), $(if ($oldCp) { $oldCp.error_kind } else { "" }))
+    Add-Chk $rec "old_token_checkpoint_rejection_recorded" ($cpRejs.Count -ge 1) ("checkpoint_save/stale rejection rows={0}; all={1}" -f $cpRejs.Count, $rejs.Count)
+    Add-Chk $rec "db_checkpoint_chain_multiversion" (@($diag.checkpoints).Count -ge 2 -and @($diag.lease_rows | Where-Object { $_.generation -ge 2 }).Count -ge 1) ("checkpoint_versions={0}; lease_generations={1}; lease_status={2}; results={3}; effects={4}" -f @($diag.checkpoints).Count, (@($diag.lease_rows | ForEach-Object { $_.generation }) -join ","), (@($diag.lease_rows | ForEach-Object { $_.status }) -join ","), $diag.results, $diag.effects)
+    Add-Chk $rec "one_result_one_effect" ([int]$diag.results -eq 1 -and [int]$diag.effects -eq 1) ("results={0}; effects={1}" -f $diag.results, $diag.effects)
+    Add-Chk $rec "tools_validate_ok" ($val.Ok -and $val.Json.ok -eq $true) ("exit={0} ok={1} checks={2}/{3}" -f $val.ExitCode, $val.Json.ok, $val.Json.checks_passed, $val.Json.checks_total)
+    Add-Chk $rec "schedulers_resumed_after_probe" $schedResumedOk ("all 3 schedulers restarted and healthy={0}" -f $schedResumedOk)
+    Add-Chk $rec "task_not_stolen_by_real_scheduler" ($diag.task.status -eq "SUCCEEDED" -and [int]$diag.task.fencing_token -eq [long]$j.new.fencing_token -and [int]$diag.task.attempt -eq 2 -and @($diag.checkpoints).Count -eq 2) ("status={0}; token={1}==tool new token {2}; attempt={3}; checkpoints={4}; lease_rows={5}" -f $diag.task.status, $diag.task.fencing_token, $(if ($j) { $j.new.fencing_token } else { "" }), $diag.task.attempt, @($diag.checkpoints).Count, @($diag.lease_rows).Count)
+    $rec.limitations = @("Same-host DB-authoritative takeover probe; all 3 real schedulers paused (docker stop -t 1, verified exited) for the probe window so they cannot claim the probe task; resumed and verified healthy afterwards. No multi-host claim.")
+    return Complete-Fault -Rec $rec
+}
+

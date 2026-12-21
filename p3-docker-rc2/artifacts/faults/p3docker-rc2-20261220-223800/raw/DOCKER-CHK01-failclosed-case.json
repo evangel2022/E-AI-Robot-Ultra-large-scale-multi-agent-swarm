@@ -1,0 +1,51 @@
+{
+  "fault_id": "DOCKER-CHK01",
+  "target_task_id": "rc2df-2249-chk01-task-001",
+  "target_workflow_id": "rc2df-2249-chk01",
+  "followup_workflow_id": "rc2df-2249-chk01-followup",
+  "task_status": "FAILED",
+  "task_last_error": "checkpoint_corrupt",
+  "task_attempt": 2,
+  "task_fencing_token": 461,
+  "failed_task_ids_after": [
+    "rc2df-2249-chk01-task-001"
+  ],
+  "failed_tasks_before": 0,
+  "failed_tasks_after": 1,
+  "checkpoint": {
+    "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+    "checkpoint_version": 17,
+    "state_digest_sha256": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+    "old_sha256": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+    "new_sha256": "5bfcbc65ec57983ec8a46076645d71c52a7dcb93d52bb271e3f9a581c54e9c84"
+  },
+  "rejection": [
+    {
+      "operation": "checkpoint_load",
+      "reason": "checkpoint_corrupt",
+      "token": 461,
+      "owner": "agent-p3-node-2-000",
+      "node": "p3-node-2",
+      "occurred_at": "2026-12-20T22:50:52.701783+08:00"
+    }
+  ],
+  "results": 0,
+  "effects": 0,
+  "workflow_status": "FAILED",
+  "isolated_to_failed_task": true,
+  "corrupt_blob_preserved": true,
+  "evidence_files": [
+    "raw/DOCKER-CHK01-diagnostics.json",
+    "raw/DOCKER-CHK01-rejections.json",
+    "raw/DOCKER-CHK01-corrupt-checkpoint.json",
+    "raw/DOCKER-CHK01-corrupt-isolation.json",
+    "raw/DOCKER-CHK01-checkpoint-before.json",
+    "raw/DOCKER-CHK01-checkpoint-after.json",
+    "raw/DOCKER-CHK01-owner-stopped.txt",
+    "raw/DOCKER-CHK01-validate.json",
+    "db/DOCKER-CHK01-after.json",
+    "raw/DOCKER-CHK01-isolation-recheck.json",
+    "raw/DOCKER-CHK01-failclosed-case.json"
+  ],
+  "recheck_note": "isolated_to_failed_task / corrupt_blob_preserved were false in the as-run case object because the isolation SQL returned null; both are true per the corrected read-only isolation query (raw/DOCKER-CHK01-corrupt-isolation.json + raw/DOCKER-CHK01-isolation-recheck.json). Original record: raw/before-recheck-DOCKER-CHK01.json."
+}

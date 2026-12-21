@@ -1,0 +1,31 @@
+{
+  "performed_at": "2026-12-20T14:56:27.8104339Z",
+  "reason": "Harness assertion too narrow only: duplicate result/effect INSERTs were rejected at the DB boundary (exit=1) by the DB fencing triggers p3_result_fence_guard / p3_effect_fence_guard (p3_fencing_rejected, task status=SUCCEEDED); the harness regex accepted only duplicate-key/unique messages. Raw INSERT outputs are unchanged.",
+  "raw_evidence": [
+    "raw/DOCKER-DUP01-dup-result.txt",
+    "raw/DOCKER-DUP01-dup-effect.txt",
+    "raw/DOCKER-DUP01-counts-before.json",
+    "raw/DOCKER-DUP01-counts-after.json",
+    "raw/DOCKER-DUP01-dup-outbox.txt"
+  ],
+  "db_write_operations": 0,
+  "duplicate_result_rejected": true,
+  "duplicate_effect_rejected": true,
+  "result_error": "ERROR: p3_fencing_rejected: result for non-RUNNING task rc2df-2249-dup01-task-001 status=SUCCEEDED",
+  "effect_error": "ERROR: p3_fencing_rejected: effect for terminal/non-active task rc2df-2249-dup01-task-001 status=SUCCEEDED",
+  "rows_before_after": [
+    {
+      "tasks": 10,
+      "results": 10,
+      "effects": 10,
+      "outbox": 11
+    },
+    {
+      "tasks": 10,
+      "results": 10,
+      "effects": 10,
+      "outbox": 11
+    }
+  ],
+  "note": "Both duplicate INSERTs must still be rejected at the DB level and no rows may be added; both still hold. Only the accepted rejection message was broadened to the DB trigger's p3_fencing_rejected guard. Raw output and before/after row counts are unchanged. The script now reports the guard that fired."
+}

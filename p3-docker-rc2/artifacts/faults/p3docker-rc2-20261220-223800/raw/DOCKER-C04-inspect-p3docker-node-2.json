@@ -1,0 +1,300 @@
+[
+    {
+        "Id": "acc7059f3b970b4960f5858f8137f234131bf146cd9a67b87fb104ea67bae902",
+        "Created": "2026-12-20T14:48:08.142137388Z",
+        "Path": "/usr/local/bin/p3-entrypoint",
+        "Args": [
+            "/usr/local/bin/p3-verify",
+            "--help"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 24246,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-20T14:50:01.362576927Z",
+            "FinishedAt": "2026-12-20T14:49:56.352086086Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-20T14:49:40.513591187Z",
+                        "End": "2026-12-20T14:49:40.544668777Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-20T14:49:45.54523975Z",
+                        "End": "2026-12-20T14:49:45.568693852Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-20T14:49:50.569284446Z",
+                        "End": "2026-12-20T14:49:50.595088294Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-20T14:49:55.596063452Z",
+                        "End": "2026-12-20T14:49:55.62508344Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-20T14:50:06.480381149Z",
+                        "End": "2026-12-20T14:50:06.505713862Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:64583341b5f933ee8f69b30ace730bd013bd057627d8472c3c9c7399b15516c7",
+        "ResolvConfPath": "/var/lib/docker/containers/acc7059f3b970b4960f5858f8137f234131bf146cd9a67b87fb104ea67bae902/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/acc7059f3b970b4960f5858f8137f234131bf146cd9a67b87fb104ea67bae902/hostname",
+        "HostsPath": "/var/lib/docker/containers/acc7059f3b970b4960f5858f8137f234131bf146cd9a67b87fb104ea67bae902/hosts",
+        "LogPath": "/var/lib/docker/containers/acc7059f3b970b4960f5858f8137f234131bf146cd9a67b87fb104ea67bae902/acc7059f3b970b4960f5858f8137f234131bf146cd9a67b87fb104ea67bae902-json.log",
+        "Name": "/p3docker-node-2",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "p3rc2-evidence:/evidence:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {
+                    "max-file": "3",
+                    "max-size": "10m"
+                }
+            },
+            "NetworkMode": "p3docker-net",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": [
+                "ALL"
+            ],
+            "CgroupnsMode": "private",
+            "Dns": null,
+            "DnsOptions": null,
+            "DnsSearch": null,
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": true,
+            "SecurityOpt": [
+                "no-new-privileges:true"
+            ],
+            "Tmpfs": {
+                "/tmp": ""
+            },
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 1610612736,
+            "NanoCpus": 1500000000,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 3221225472,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "p3rc2-evidence",
+                "Source": "p3rc2-evidence",
+                "Destination": "/evidence",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "p3-node-2",
+            "Domainname": "",
+            "User": "10001:10001",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "P3_AGENTS=25",
+                "P3_DSN=postgres://p3:***REDACTED***@p3-postgres-primary:5432/p3swarm?sslmode=disable",
+                "P3_LEASE_TTL_MS=3000",
+                "P3_ADMIN_PORT=19202",
+                "P3_ROLE=node",
+                "P3_FAULT_MARKER_DIR=/evidence/fault-markers",
+                "P3_AGENT_PREFIX=agent",
+                "P3_SCHED_TICK_MS=60",
+                "P3_NODE_ID=p3-node-2",
+                "P3_RENEW_INTERVAL_MS=700",
+                "P3_SCHED_CLAIM_BATCH=64",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "/usr/local/bin/p3-verify",
+                "--help"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "/usr/local/bin/p3-healthcheck 127.0.0.1 19202 /health"
+                ],
+                "Interval": 5000000000,
+                "Timeout": 3000000000,
+                "StartPeriod": 10000000000,
+                "Retries": 20
+            },
+            "Image": "p3-runtime:local",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "/usr/local/bin/p3-entrypoint"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "e3dac9de3ed21702c9007ec1abf7ef513ce1bd6d4c0ec3055daa8742436d8f0c",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "p3-postgres-primary:service_healthy:false",
+                "com.docker.compose.image": "sha256:45ab18c52e5526615af9f43689f1c99f0c93c7e6795747ada1ac9354ddc9fde8",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "p3docker",
+                "com.docker.compose.project.config_files": "<workspace>\\p3-docker-rc2\\compose.yaml",
+                "com.docker.compose.project.environment_file": "<workspace>\\p3-docker-rc2\\.env",
+                "com.docker.compose.project.working_dir": "<workspace>\\p3-docker-rc2",
+                "com.docker.compose.replace": "p3docker-node-2",
+                "com.docker.compose.service": "p3-node-2",
+                "com.docker.compose.version": "5.5.1",
+                "org.opencontainers.image.description": "P3 runtime (prebuilt Linux binaries, non-root uid 10001; fallback image)",
+                "org.opencontainers.image.title": "p3-runtime",
+                "org.opencontainers.image.version": "0.3.0-docker-rc.1"
+            },
+            "StopTimeout": 20
+        },
+        "NetworkSettings": {
+            "SandboxID": "70b56fc9766be7d34575843e30f9d2de120e467e88f68728de9513e09d72075c",
+            "SandboxKey": "/var/run/docker/netns/70b56fc9766b",
+            "Ports": {},
+            "Networks": {
+                "p3docker-net": {
+                    "IPAMConfig": null,
+                    "Links": null,
+                    "Aliases": [
+                        "p3docker-node-2",
+                        "p3-node-2"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "791af9638c2104c671c60d3d9fa39174f6f68f11a45af54317e07bd04da3ceaf",
+                    "EndpointID": "25bc9b61b5c16c9f830395c7d714f6aa74273ff0d373a30ae4a0030ab663831b",
+                    "Gateway": "172.31.0.1",
+                    "IPAddress": "172.31.0.11",
+                    "MacAddress": "d2:19:06:72:7c:9e",
+                    "IPPrefixLen": 16,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "p3docker-node-2",
+                        "p3-node-2",
+                        "acc7059f3b97"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:45ab18c52e5526615af9f43689f1c99f0c93c7e6795747ada1ac9354ddc9fde8",
+            "size": 2384,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

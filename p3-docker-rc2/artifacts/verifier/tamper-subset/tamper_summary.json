@@ -1,0 +1,105 @@
+{
+  "schema_version": "p3-docker-rc2-tamper-1.0",
+  "generated_at": "2026-12-20T16:11:50Z",
+  "started_at": "2026-12-20T16:01:56Z",
+  "run_dir": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "evidence_root": "<workspace>/p3-docker-rc2/artifacts",
+  "rc2_candidate_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2",
+  "rc2_tar": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+  "rc2_tar_sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+  "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2",
+  "case_count": 3,
+  "cases_detected": 3,
+  "all_cases_rejected_as_expected": true,
+  "control_clean_pass": true,
+  "control": {
+    "local_verdict": "PASS",
+    "rc_verdict": "PASS_WITH_RESERVATIONS",
+    "commit_review_verdict": "READY_WITH_RESERVATIONS",
+    "checks_total": 54,
+    "checks_passed": 54,
+    "critical_failed": [],
+    "passed": true
+  },
+  "source_unchanged": true,
+  "source_changed_paths": [],
+  "source_hashes": {
+    "run_dir_manifest_sha256": "c1b20363ceadfe43f9ac26b2e5259b31028bde63e372d6e57ca0d02a41f970f1",
+    "verify_py_sha256": "208a30c24320aabd0b6f9d676b3f8cc73ecd6e65a1bd424b52b4ff2095075806",
+    "tamper_py_sha256": "f270b5990fe7a2d4067d72a5941654308bb7cb41bc5e6cde8ab3ddde6bc21311",
+    "rc2_manifest_json_sha256": "e3f03211023a63744738f93bca3a36a4860a8cfe024dde36758f78ac48bce902",
+    "rc2_sha256sums_sha256": "47aba17fd98c968e1d78f6843541097b41288e1eb155c7271e1fcf43eb51eea3",
+    "rc1_sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+    "rc2_tar_sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+    "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2"
+  },
+  "all_passed": true,
+  "cases": [
+    {
+      "name": "rc2_manifest_tamper",
+      "description": "tamper VERSION in a hard-link copy of the RC.2 candidate (SHA256SUMS must mismatch)",
+      "expected_check_ids": [
+        "baseline.rc2_manifest_and_manifest_json"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "baseline.rc2_manifest_and_manifest_json"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.rc2_manifest_and_manifest_json"
+      ],
+      "failure_details": {
+        "baseline.rc2_manifest_and_manifest_json": "RC.2 manifest: 9046/9047 checksums verified, MANIFEST.json version=0.3.0-docker-rc.2 run_id=p3docker-rc2-20261220-223800, coverage 9047 files, 437192742 bytes; issues: mismatch: VERSION; checksum verification failed; MANIFEST.total_bytes=437192733 != actual 437192742"
+      },
+      "passed": true
+    },
+    {
+      "name": "rc1_retention_tamper",
+      "description": "flip one hash in a copy of RC.1 SHA256SUMS.txt (retention must fail)",
+      "expected_check_ids": [
+        "baseline.rc1_retention_sha256sums_8916_and_tar"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "baseline.rc1_retention_sha256sums_8916_and_tar"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.rc1_retention_sha256sums_8916_and_tar"
+      ],
+      "failure_details": {
+        "baseline.rc1_retention_sha256sums_8916_and_tar": "RC.1 retained: 8915/8916 checksums, SHA256SUMS sha=777ddab01efa699f, tar sha=014d37384149bd91, 8918 files; issues: RC.1 SHA256SUMS.txt sha256 777ddab01efa699f != reference 14da30e8d82d5174; RC.1 checksums: 8915/8916 verified, 0 missing, 1 mismatched; RC.1 MANIFEST.sha256sums_sha256 != actual SHA256SUMS.txt sha256"
+      },
+      "passed": true
+    },
+    {
+      "name": "env_example_secret_tamper",
+      "description": "put a real RC.1 local password into a temp .env.example (placeholder-only must fail)",
+      "expected_check_ids": [
+        "baseline.rc2_workspace_hygiene_env_and_version"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "baseline.rc2_workspace_hygiene_env_and_version"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.rc2_workspace_hygiene_env_and_version",
+        "security.secret_scan_rc2_and_evidence",
+        "build.source_multistage_evidence"
+      ],
+      "failure_details": {
+        "baseline.rc2_workspace_hygiene_env_and_version": "RC.2 hygiene: VERSION=0.3.0-docker-rc.2, .env absent (0 outside .env.example), .env.example 12 keys placeholder-only; issues: .env.example P3_DB_PASSWORD is not a placeholder value; .env.example P3_DB_PASSWORD matches a real RC.1 local secret; .env.example P3_DB_PASSWORD is not a placeholder string; .env.example contains a real RC.1 local secret value"
+      },
+      "passed": true
+    }
+  ]
+}

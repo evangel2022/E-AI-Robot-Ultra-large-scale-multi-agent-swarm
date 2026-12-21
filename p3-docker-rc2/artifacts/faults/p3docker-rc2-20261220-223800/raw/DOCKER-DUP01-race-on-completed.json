@@ -1,0 +1,4 @@
+stdout: 
+stderr:  Container p3docker-p3-tools-run-16a5b7397c89 Creating 
+ Container p3docker-p3-tools-run-16a5b7397c89 Created 
+{"dsn":"postgres://p3:***REDACTED***@p3-postgres-primary:5432/p3swarm?sslmode=disable","error":"task rc2df-2249-dup01-task-001 exists but is not a fresh PENDING task (status=SUCCEEDED, lease=true, result=true, checkpoints=3, effects=1); fault probes need a fresh --task-id","ok":false}

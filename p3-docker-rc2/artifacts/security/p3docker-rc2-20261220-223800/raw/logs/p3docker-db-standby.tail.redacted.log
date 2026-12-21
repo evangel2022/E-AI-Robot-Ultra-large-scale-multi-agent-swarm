@@ -1,0 +1,38 @@
+
+PostgreSQL Database directory appears to contain a database; Skipping initialization
+[pg-entrypoint] waiting for primary p3-postgres-primary:5432 to accept replication connections (timeout 180s)
+[pg-entrypoint] primary is ready
+[pg-entrypoint] pg_basebackup attempt 1 from p3-postgres-primary:5432 as replicator
+waiting for checkpoint
+31559/31559 kB (100%), 0/1 tablespace
+31559/31559 kB (100%), 1/1 tablespace
+[pg-entrypoint] pg_basebackup complete; standby.signal and primary_conninfo written by -R
+[pg-entrypoint] role=standby starting postgres in hot standby mode (follows primary via primary_conninfo from -R)
+2026-12-20 14:48:15.640 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 14:48:15.642 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 14:48:15.643 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 14:48:15.647 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 14:48:15.651 UTC [40] LOG:  database system was interrupted; last known up at 2026-12-20 14:48:15 UTC
+2026-12-20 14:48:15.781 UTC [40] LOG:  entering standby mode
+2026-12-20 14:48:15.781 UTC [40] LOG:  starting backup recovery with redo LSN 0/2000028, checkpoint LSN 0/2000078, on timeline ID 1
+2026-12-20 14:48:15.784 UTC [40] LOG:  redo starts at 0/2000028
+2026-12-20 14:48:15.785 UTC [40] LOG:  completed backup recovery with redo LSN 0/2000028 and end LSN 0/20088D0
+2026-12-20 14:48:15.785 UTC [40] LOG:  consistent recovery state reached at 0/20088D0
+2026-12-20 14:48:15.785 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-20 14:48:15.792 UTC [41] LOG:  started streaming WAL from primary at 0/3000000 on timeline 1
+2026-12-20 14:57:45.912 UTC [38] LOG:  restartpoint starting: time
+2026-12-20 15:02:15.050 UTC [38] LOG:  restartpoint complete: wrote 5605 buffers (34.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=269.103 s, sync=0.032 s, total=269.139 s; sync files=104, longest=0.002 s, average=0.001 s; distance=55919 kB, estimate=55919 kB; lsn=0/BE7C1C8, redo lsn=0/569BD60
+2026-12-20 15:02:15.050 UTC [38] LOG:  recovery restart point at 0/569BD60
+2026-12-20 15:02:15.050 UTC [38] DETAIL:  Last completed transaction was at log time 2026-12-20 15:02:15.042911+00.
+2026-12-20 15:03:00.094 UTC [38] LOG:  restartpoint starting: time
+2026-12-20 15:05:06.507 UTC [38] LOG:  restartpoint complete: wrote 1263 buffers (7.7%); 0 WAL file(s) added, 0 removed, 2 recycled; write=126.333 s, sync=0.068 s, total=126.414 s; sync files=84, longest=0.009 s, average=0.001 s; distance=116901 kB, estimate=116901 kB; lsn=0/11CD5640, redo lsn=0/C8C53A0
+2026-12-20 15:05:06.507 UTC [38] LOG:  recovery restart point at 0/C8C53A0
+2026-12-20 15:05:06.507 UTC [38] DETAIL:  Last completed transaction was at log time 2026-12-20 15:05:06.492723+00.
+2026-12-20 15:08:00.598 UTC [38] LOG:  restartpoint starting: time
+2026-12-20 15:09:56.970 UTC [38] LOG:  restartpoint complete: wrote 1167 buffers (7.1%); 0 WAL file(s) added, 0 removed, 5 recycled; write=116.302 s, sync=0.024 s, total=116.373 s; sync files=82, longest=0.004 s, average=0.001 s; distance=95142 kB, estimate=114725 kB; lsn=0/1579DE48, redo lsn=0/125AECD0
+2026-12-20 15:09:56.971 UTC [38] LOG:  recovery restart point at 0/125AECD0
+2026-12-20 15:09:56.971 UTC [38] DETAIL:  Last completed transaction was at log time 2026-12-20 15:09:56.960584+00.
+2026-12-20 15:13:00.964 UTC [38] LOG:  restartpoint starting: time
+2026-12-20 15:13:16.975 UTC [38] LOG:  restartpoint complete: wrote 162 buffers (1.0%); 0 WAL file(s) added, 0 removed, 3 recycled; write=15.957 s, sync=0.029 s, total=16.011 s; sync files=26, longest=0.008 s, average=0.002 s; distance=89262 kB, estimate=112179 kB; lsn=0/19C74950, redo lsn=0/17CDA750
+2026-12-20 15:13:16.975 UTC [38] LOG:  recovery restart point at 0/17CDA750
+2026-12-20 15:13:16.975 UTC [38] DETAIL:  Last completed transaction was at log time 2026-12-20 15:13:16.941552+00.

@@ -1,0 +1,424 @@
+# P3 Docker Release Candidate — single-host multi-container deployment.
+# Scope: single Windows host + Docker Desktop Linux engine. NOT real multi-host.
+# No DB/NATS/node/scheduler ports are published to the host; everything runs on
+# the private `p3docker-net` network. Credentials come from .env (local only),
+# never from image layers. Host-side fault scripts act as fault controller.
+name: p3docker
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-runtime-build: &runtime-build
+  context: .
+  dockerfile: ${P3_RUNTIME_DOCKERFILE:-Dockerfile}
+
+x-p3-env: &p3-env
+  P3_DSN: postgres://${P3_DB_USER:-p3}:${P3_DB_PASSWORD:?set P3_DB_PASSWORD in .env}@p3-postgres-primary:5432/${P3_DB_NAME:-p3swarm}?sslmode=disable
+  P3_LEASE_TTL_MS: ${P3_LEASE_TTL_MS:-3000}
+  P3_RENEW_INTERVAL_MS: ${P3_RENEW_INTERVAL_MS:-700}
+  P3_SCHED_TICK_MS: ${P3_SCHED_TICK_MS:-60}
+  P3_SCHED_CLAIM_BATCH: ${P3_SCHED_CLAIM_BATCH:-64}
+
+services:
+  p3-postgres-primary:
+    build:
+      context: ./deploy/postgres
+      dockerfile: Dockerfile
+    image: p3-postgres:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-db-primary
+    hostname: p3-postgres-primary
+    environment:
+      POSTGRES_USER: ${P3_DB_USER:-p3}
+      POSTGRES_PASSWORD: ${P3_DB_PASSWORD:?set P3_DB_PASSWORD in .env}
+      POSTGRES_DB: ${P3_DB_NAME:-p3swarm}
+      P3_REPL_PASSWORD: ${P3_REPL_PASSWORD:?set P3_REPL_PASSWORD in .env}
+      P3_ROLE: primary
+    volumes:
+      - p3rc2-pg-primary-data:/var/lib/postgresql/data
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/pg-healthcheck-primary.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging: *default-logging
+    cap_drop: [ALL]
+    # postgres official entrypoint needs these to chown PGDATA and drop to postgres.
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 2.0
+    mem_limit: 1024m
+
+  p3-postgres-standby:
+    image: p3-postgres:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-db-standby
+    hostname: p3-postgres-standby
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      POSTGRES_USER: ${P3_DB_USER:-p3}
+      POSTGRES_PASSWORD: ${P3_DB_PASSWORD:?set P3_DB_PASSWORD in .env}
+      POSTGRES_DB: ${P3_DB_NAME:-p3swarm}
+      P3_REPL_PASSWORD: ${P3_REPL_PASSWORD:?set P3_REPL_PASSWORD in .env}
+      P3_ROLE: standby
+      P3_PRIMARY_HOST: p3-postgres-primary
+    volumes:
+      - p3rc2-pg-standby-data:/var/lib/postgresql/data
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/pg-healthcheck-standby.sh"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 30s
+    restart: unless-stopped
+    stop_grace_period: 30s
+    logging: *default-logging
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETGID, SETUID]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.0
+    mem_limit: 768m
+
+  p3-nats-1:
+    build:
+      context: ./deploy/nats
+      dockerfile: Dockerfile
+    image: p3-nats:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-nats-1
+    hostname: p3-nats-1
+    command: ["-c", "/etc/nats/nats-1.conf"]
+    volumes:
+      - p3rc2-nats-1-data:/data
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8222/healthz | grep -q ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    logging: *default-logging
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 256m
+
+  p3-nats-2:
+    image: p3-nats:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-nats-2
+    hostname: p3-nats-2
+    command: ["-c", "/etc/nats/nats-2.conf"]
+    volumes:
+      - p3rc2-nats-2-data:/data
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8222/healthz | grep -q ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    logging: *default-logging
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 256m
+
+  p3-nats-3:
+    image: p3-nats:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-nats-3
+    hostname: p3-nats-3
+    command: ["-c", "/etc/nats/nats-3.conf"]
+    volumes:
+      - p3rc2-nats-3-data:/data
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:8222/healthz | grep -q ok"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    logging: *default-logging
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.5
+    mem_limit: 256m
+
+  p3-scheduler-1:
+    build: *runtime-build
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-scheduler-1
+    hostname: p3-scheduler-1
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      <<: *p3-env
+      P3_ROLE: scheduler
+      P3_SCHEDULER_ID: p3-scheduler-1
+      P3_ADMIN_PORT: "19301"
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/p3-healthcheck 127.0.0.1 19301 /health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.75
+    mem_limit: 320m
+
+  p3-scheduler-2:
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-scheduler-2
+    hostname: p3-scheduler-2
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      <<: *p3-env
+      P3_ROLE: scheduler
+      P3_SCHEDULER_ID: p3-scheduler-2
+      P3_ADMIN_PORT: "19302"
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/p3-healthcheck 127.0.0.1 19302 /health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.75
+    mem_limit: 320m
+
+  p3-scheduler-3:
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-scheduler-3
+    hostname: p3-scheduler-3
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      <<: *p3-env
+      P3_ROLE: scheduler
+      P3_SCHEDULER_ID: p3-scheduler-3
+      P3_ADMIN_PORT: "19303"
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/p3-healthcheck 127.0.0.1 19303 /health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 15s
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 0.75
+    mem_limit: 320m
+
+  p3-node-1:
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-node-1
+    hostname: p3-node-1
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      <<: *p3-env
+      P3_ROLE: node
+      P3_NODE_ID: p3-node-1
+      P3_AGENTS: ${P3_NODE_AGENTS:-25}
+      P3_AGENT_PREFIX: agent
+      P3_ADMIN_PORT: "19201"
+      P3_FAULT_MARKER_DIR: /evidence/fault-markers
+    volumes:
+      - p3rc2-evidence:/evidence
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/p3-healthcheck 127.0.0.1 19201 /health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.5
+    mem_limit: 1536m
+
+  p3-node-2:
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-node-2
+    hostname: p3-node-2
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      <<: *p3-env
+      P3_ROLE: node
+      P3_NODE_ID: p3-node-2
+      P3_AGENTS: ${P3_NODE_AGENTS:-25}
+      P3_AGENT_PREFIX: agent
+      P3_ADMIN_PORT: "19202"
+      P3_FAULT_MARKER_DIR: /evidence/fault-markers
+    volumes:
+      - p3rc2-evidence:/evidence
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/p3-healthcheck 127.0.0.1 19202 /health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.5
+    mem_limit: 1536m
+
+  p3-node-3:
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-node-3
+    hostname: p3-node-3
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      <<: *p3-env
+      P3_ROLE: node
+      P3_NODE_ID: p3-node-3
+      P3_AGENTS: ${P3_NODE_AGENTS:-25}
+      P3_AGENT_PREFIX: agent
+      P3_ADMIN_PORT: "19203"
+      P3_FAULT_MARKER_DIR: /evidence/fault-markers
+    volumes:
+      - p3rc2-evidence:/evidence
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/p3-healthcheck 127.0.0.1 19203 /health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.5
+    mem_limit: 1536m
+
+  p3-node-4:
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    container_name: p3docker-node-4
+    hostname: p3-node-4
+    depends_on:
+      p3-postgres-primary:
+        condition: service_healthy
+    environment:
+      <<: *p3-env
+      P3_ROLE: node
+      P3_NODE_ID: p3-node-4
+      P3_AGENTS: ${P3_NODE_AGENTS:-25}
+      P3_AGENT_PREFIX: agent
+      P3_ADMIN_PORT: "19204"
+      P3_FAULT_MARKER_DIR: /evidence/fault-markers
+    volumes:
+      - p3rc2-evidence:/evidence
+    networks: [p3docker-net]
+    healthcheck:
+      test: ["CMD-SHELL", "/usr/local/bin/p3-healthcheck 127.0.0.1 19204 /health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+    stop_grace_period: 20s
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.5
+    mem_limit: 1536m
+
+  # One-shot workload/validation tool container; not started by `up`.
+  #   docker compose -p p3docker --profile tools run --rm --no-deps p3-tools seed ...
+  # The host-side fault suite is the fault controller (no docker.sock mounts).
+  p3-tools:
+    profiles: ["tools"]
+    image: p3-runtime:${P3_IMAGE_TAG:-local}
+    build: *runtime-build
+    container_name: p3docker-tools
+    entrypoint: ["/usr/local/bin/p3-docker-tools"]
+    command: ["counts"]
+    environment:
+      P3_DSN: postgres://${P3_DB_USER:-p3}:${P3_DB_PASSWORD:?set P3_DB_PASSWORD in .env}@p3-postgres-primary:5432/${P3_DB_NAME:-p3swarm}?sslmode=disable
+      P3_DB_PASSWORD: ${P3_DB_PASSWORD:-}
+    volumes:
+      - ./artifacts:/evidence
+    networks: [p3docker-net]
+    logging: *default-logging
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cpus: 1.0
+    mem_limit: 512m
+
+networks:
+  p3docker-net:
+    name: p3docker-net
+    driver: bridge
+
+volumes:
+  p3rc2-pg-primary-data:
+    name: p3rc2-pg-primary-data
+  p3rc2-pg-standby-data:
+    name: p3rc2-pg-standby-data
+  p3rc2-nats-1-data:
+    name: p3rc2-nats-1-data
+  p3rc2-nats-2-data:
+    name: p3rc2-nats-2-data
+  p3rc2-nats-3-data:
+    name: p3rc2-nats-3-data
+  p3rc2-evidence:
+    name: p3rc2-evidence

@@ -1,0 +1,35 @@
+P3 Docker RC.2 tamper suite — 2026-12-20T15:59:51Z
+run_dir: <workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800
+rc_dir: <workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2
+control_clean_pass: True; source_unchanged: True
+cases: 30; detected as expected: 27
+[PASS] lease_owner_change           expected=['fencing.final_owner_matches_grant_task_lease'] matched=['fencing.final_owner_matches_grant_task_lease'] detected=True
+[PASS] fencing_token_rollback       expected=['fencing.final_owner_matches_grant_task_lease'] matched=['fencing.final_owner_matches_grant_task_lease'] detected=True
+[PASS] checkpoint_blob_tamper       expected=['checkpoints.blobs_digest_content_state_chain'] matched=['checkpoints.blobs_digest_content_state_chain'] detected=True
+[PASS] checkpoint_delete            expected=['checkpoints.versions_contiguous_and_pointer'] matched=['checkpoints.versions_contiguous_and_pointer'] detected=True
+[PASS] result_delete                expected=['results.exactly_one_per_succeeded'] matched=['results.exactly_one_per_succeeded'] detected=True
+[PASS] result_digest_tamper         expected=['results.output_recomputed_and_digests', 'workflows.status_counts_aggregate_recomputed'] matched=['results.output_recomputed_and_digests', 'workflows.status_counts_aggregate_recomputed'] detected=True
+[PASS] result_output_tamper         expected=['results.output_recomputed_and_digests'] matched=['results.output_recomputed_and_digests'] detected=True
+[PASS] event_delete                 expected=['events.seq_ids_counts_and_timeline'] matched=['events.seq_ids_counts_and_timeline'] detected=True
+[PASS] event_fence_tamper           expected=['fencing.event_fence_consistency'] matched=['fencing.event_fence_consistency'] detected=True
+[PASS] workflow_state_change        expected=['workflows.status_counts_aggregate_recomputed'] matched=['workflows.status_counts_aggregate_recomputed'] detected=True
+[PASS] outbox_delete                expected=['outbox.records_envelope_and_published'] matched=['outbox.records_envelope_and_published'] detected=True
+[PASS] rejection_removal            expected=['fencing.old_token_rejections_recorded', 'artifacts.stats_consistency', 'events.seq_ids_counts_and_timeline'] matched=['fencing.old_token_rejections_recorded', 'artifacts.stats_consistency'] detected=True
+[PASS] old_token_forged_result      expected=['fencing.old_tokens_no_effective_result_or_effect', 'results.exactly_one_per_succeeded'] matched=['fencing.old_tokens_no_effective_result_or_effect', 'results.exactly_one_per_succeeded'] detected=True
+[PASS] fault_status_overclaim       expected=['faults.summary_present_and_honest', 'faults.summary_counts_consistent', 'labels.honest_no_overclaim_24h_multihost'] matched=['faults.summary_present_and_honest', 'faults.summary_counts_consistent'] detected=True
+[PASS] fault_pass_to_fail           expected=['faults.no_failed_local_faults', 'faults.summary_counts_consistent'] matched=['faults.no_failed_local_faults', 'faults.summary_counts_consistent'] detected=True
+[PASS] scale_count_tamper           expected=['scale.100_300_1000_agents_with_results'] matched=['scale.100_300_1000_agents_with_results'] detected=True
+[PASS] perf_tamper                  expected=['perf.recomputed_from_db'] matched=['perf.recomputed_from_db'] detected=True
+[PASS] baseline_manifest_tamper     expected=['baseline.p3_manifest_512_unchanged'] matched=['baseline.p3_manifest_512_unchanged'] detected=True
+[PASS] verdict_tamper               expected=['labels.honest_no_overclaim_24h_multihost'] matched=['labels.honest_no_overclaim_24h_multihost'] detected=True
+[PASS] stats_count_tamper           expected=['artifacts.stats_consistency'] matched=['artifacts.stats_consistency'] detected=True
+[PASS] duplicate_effect_insert      expected=['effects.one_final_effect_per_result'] matched=['effects.one_final_effect_per_result'] detected=True
+[FAIL] rc2_manifest_tamper          expected=['baseline.rc2_manifest_and_manifest_json'] matched=[] detected=False
+[PASS] rc2_tar_tamper               expected=['baseline.rc2_tar_sha256_and_structure'] matched=['baseline.rc2_tar_sha256_and_structure'] detected=True
+[FAIL] rc1_retention_tamper         expected=['baseline.rc1_retention_sha256sums_8916_and_tar'] matched=[] detected=False
+[PASS] rc1_tar_tamper               expected=['baseline.rc1_retention_sha256sums_8916_and_tar'] matched=['baseline.rc1_retention_sha256sums_8916_and_tar'] detected=True
+[PASS] env_present_tamper           expected=['baseline.rc2_workspace_hygiene_env_and_version'] matched=['baseline.rc2_workspace_hygiene_env_and_version'] detected=True
+[FAIL] env_example_secret_tamper    expected=['baseline.rc2_workspace_hygiene_env_and_version'] matched=[] detected=False
+[PASS] secret_leak_tamper           expected=['security.secret_scan_rc2_and_evidence'] matched=['security.secret_scan_rc2_and_evidence'] detected=True
+[PASS] trivy_high_tamper            expected=['security.trivy_vuln_scan_high_critical'] matched=['security.trivy_vuln_scan_high_critical'] detected=True
+[PASS] soak_duration_tamper         expected=['soak.short_soak_10_30min_db_samples_restarts'] matched=['soak.short_soak_10_30min_db_samples_restarts'] detected=True

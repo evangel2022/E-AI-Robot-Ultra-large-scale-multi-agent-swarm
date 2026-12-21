@@ -1,0 +1,387 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "detail": "{\"p3-nats-1\": {\"num_routes\": 8, \"peers\": [\"p3-nats-2\", \"p3-nats-3\"]}, \"p3-nats-2\": {\"num_routes\": 8, \"peers\": [\"p3-nats-1\", \"p3-nats-3\"]}, \"p3-nats-3\": {\"num_routes\": 8, \"peers\": [\"p3-nats-1\", \"p3-nats-2\"]}}",
+      "name": "cluster_routes_full_mesh",
+      "pass": true
+    },
+    {
+      "detail": "{\"p3-nats-1\": {\"server_name\": \"p3-nats-1\", \"version\": \"2.15.4\", \"port\": 4222, \"http_port\": 8222, \"cluster\": \"P3-DOCKER\", \"cluster_urls\": [\"p3-nats-2:6222\", \"p3-nats-3:6222\"], \"route_pool_size\": 3, \"jetstream_enabled\": true, \"connections\": 0}, \"p3-nats-2\": {\"server_name\": \"p3-nats-2\", \"version\": \"2.15.4\", \"port\": 4222, \"http_port\": 8222, \"cluster\": \"P3-DOCKER\", \"cluster_urls\": [\"p3-nats-1:6222\", \"p3-nats-3:6222\"], \"route_pool_size\": 3, \"jetstream_enabled\": true, \"connections\": 0}, \"p3-nats-3\": {\"server_name\": \"p3-nats-3\", \"version\": \"2.15.4\", \"port\": 4222, \"http_port\": 8222, \"cluster\": \"P3-DOCKER\", \"cluster_urls\": [\"p3-nats-1:6222\", \"p3-nats-2:6222\"], \"route_pool_size\": 3, \"jetstream_enabled\": true, \"connections\": 0}}",
+      "name": "varz_3_nodes_P3-DOCKER_jetstream",
+      "pass": true
+    },
+    {
+      "detail": "{\"p3-nats-1\": \"2.15.4\", \"p3-nats-2\": \"2.15.4\", \"p3-nats-3\": \"2.15.4\"}",
+      "name": "nats_server_version_2.15.4",
+      "pass": true
+    },
+    {
+      "detail": "{\"p3-nats-1\": {\"status\": \"ok\"}, \"p3-nats-2\": {\"status\": \"ok\"}, \"p3-nats-3\": {\"status\": \"ok\"}}",
+      "name": "all_3_healthz_ok",
+      "pass": true
+    },
+    {
+      "detail": "3",
+      "name": "stream_create_num_replicas_3",
+      "pass": true
+    },
+    {
+      "detail": "{\"leader\": \"p3-nats-1\", \"cluster_replicas\": [{\"name\": \"p3-nats-2\", \"current\": true, \"active\": 523424, \"offline\": null}, {\"name\": \"p3-nats-3\", \"current\": true, \"active\": 528083, \"offline\": null}], \"state_replicas\": [], \"num_replicas_config\": 3, \"messages\": 0, \"first_seq\": 0, \"last_seq\": 0, \"consumer_count\": 0}",
+      "name": "jetstream_R3_leader_and_3_current_replicas",
+      "pass": true
+    },
+    {
+      "detail": "[{\"stream\": \"P3_LAB\", \"seq\": 1}, {\"stream\": \"P3_LAB\", \"seq\": 2}, {\"stream\": \"P3_LAB\", \"seq\": 3}, {\"stream\": \"P3_LAB\", \"seq\": 4}, {\"stream\": \"P3_LAB\", \"seq\": 5}, {\"stream\": \"P3_LAB\", \"seq\": 6}]",
+      "name": "publish_6_unique_seq_1_6",
+      "pass": true
+    },
+    {
+      "detail": "{\"duplicate_response\": {\"stream\": \"P3_LAB\", \"seq\": 1, \"duplicate\": true}, \"messages\": 6}",
+      "name": "duplicate_Nats-Msg-Id_deduped",
+      "pass": true
+    },
+    {
+      "detail": "{\"messages\": 10, \"first\": 1, \"last\": 10}",
+      "name": "stream_messages_10_after_unique_publishes",
+      "pass": true
+    },
+    {
+      "detail": "{\"received\": 10, \"consumer\": {\"num_pending\": 0, \"num_ack_pending\": 0, \"num_redelivered\": 0, \"delivered\": {\"consumer_seq\": 10, \"stream_seq\": 10, \"last_active\": \"2026-12-20T11:28:22.960031347Z\"}, \"ack_floor\": {\"consumer_seq\": 10, \"stream_seq\": 10, \"last_active\": \"2026-12-20T11:28:23.008134651Z\"}, \"name\": \"lab-durable\"}}",
+      "name": "durable_consumer_received_and_acked_10",
+      "pass": true
+    },
+    {
+      "detail": "{\"meta\": {\"delivered\": 1, \"sseq\": 11, \"dseq\": 11, \"pending\": 0, \"reply\": \"$JS.ACK.P3_LAB.lab-durable.1.11.11.1797766103099708170.0\"}, \"num_ack_pending\": 1}",
+      "name": "delivered_unacked_pending_ack",
+      "pass": true
+    },
+    {
+      "detail": "{\"first\": {\"delivered\": 1, \"sseq\": 11, \"dseq\": 11, \"pending\": 0, \"reply\": \"$JS.ACK.P3_LAB.lab-durable.1.11.11.1797766103099708170.0\"}, \"second\": {\"delivered\": 2, \"sseq\": 11, \"dseq\": 12, \"pending\": 0, \"reply\": \"$JS.ACK.P3_LAB.lab-durable.2.11.12.1797766103099708170.0\"}}",
+      "name": "redelivery_after_ack_wait_delivered_count_2",
+      "pass": true
+    },
+    {
+      "detail": "{\"num_pending\": 0, \"num_ack_pending\": 0, \"num_redelivered\": 0, \"delivered\": {\"consumer_seq\": 12, \"stream_seq\": 11, \"last_active\": \"2026-12-20T11:28:26.38903113Z\"}, \"ack_floor\": {\"consumer_seq\": 12, \"stream_seq\": 11, \"last_active\": \"2026-12-20T11:28:26.436206899Z\"}, \"name\": \"lab-durable\"}",
+      "name": "redelivered_message_acked_pending_drained",
+      "pass": true
+    },
+    {
+      "detail": "{\"messages\": 11}",
+      "name": "stream_has_11_messages_before_failover",
+      "pass": true
+    },
+    {
+      "detail": "{\"old_leader\": \"p3-nats-1\", \"new_leader\": \"p3-nats-2\", \"election_ms\": 334, \"last_err\": null}",
+      "name": "new_stream_leader_elected_after_kill",
+      "pass": true
+    },
+    {
+      "detail": "{\"messages\": 11, \"state_replicas\": []}",
+      "name": "stream_messages_11_preserved_after_leader_kill",
+      "pass": true
+    },
+    {
+      "detail": "{\"current_replicas\": [\"p3-nats-2\", \"p3-nats-3\"]}",
+      "name": "quorum_2_of_3_replicas_current_during_failover",
+      "pass": true
+    },
+    {
+      "detail": "{\"p12\": {\"stream\": \"P3_LAB\", \"seq\": 12}, \"p13\": {\"stream\": \"P3_LAB\", \"seq\": 13}, \"messages\": 13}",
+      "name": "publish_after_failover_seq_12_13",
+      "pass": true
+    },
+    {
+      "detail": "{\"got\": [{\"data\": \"message-12-after-failover\", \"delivered\": 1, \"sseq\": 12, \"dseq\": 13, \"pending\": 1, \"reply\": \"$JS.ACK.P3_LAB.lab-durable.1.12.13.1797766106971679430.1\"}, {\"data\": \"message-13-after-failover\", \"delivered\": 1, \"sseq\": 13, \"dseq\": 14, \"pending\": 0, \"reply\": \"$JS.ACK.P3_LAB.lab-durable.1.13.14.1797766107015703622.0\"}], \"consumer\": {\"num_pending\": 0, \"num_ack_pending\": 0, \"num_redelivered\": 0, \"delivered\": {\"consumer_seq\": 14, \"stream_seq\": 13, \"last_active\": \"2026-12-20T11:28:27.19199546Z\"}, \"ack_floor\": {\"consumer_seq\": 14, \"stream_seq\": 13, \"last_active\": \"2026-12-20T11:28:27.235931159Z\"}, \"name\": \"lab-durable\"}}",
+      "name": "durable_consumer_resumed_after_leader_change",
+      "pass": true
+    },
+    {
+      "detail": "{\"rejoin_ms\": 2920, \"stream\": {\"leader\": \"p3-nats-2\", \"cluster_replicas\": [{\"name\": \"p3-nats-1\", \"current\": true, \"active\": 579614179, \"offline\": null}, {\"name\": \"p3-nats-3\", \"current\": true, \"active\": 579615095, \"offline\": null}], \"state_replicas\": [], \"num_replicas_config\": 3, \"messages\": 13, \"first_seq\": 1, \"last_seq\": 13, \"consumer_count\": 1}}",
+      "name": "killed_node_rejoined_R3_all_3_current",
+      "pass": true
+    },
+    {
+      "detail": "{\"routez\": {\"p3-nats-1\": {\"num_routes\": 8, \"peers\": [\"p3-nats-2\", \"p3-nats-3\"]}, \"p3-nats-2\": {\"num_routes\": 8, \"peers\": [\"p3-nats-1\", \"p3-nats-3\"]}, \"p3-nats-3\": {\"num_routes\": 8, \"peers\": [\"p3-nats-1\", \"p3-nats-2\"]}}}",
+      "name": "routes_and_health_full_mesh_after_rejoin",
+      "pass": true
+    },
+    {
+      "detail": "{\"messages\": 13}",
+      "name": "messages_13_preserved_after_rejoin",
+      "pass": true
+    },
+    {
+      "detail": "{\"leader\": \"p3-nats-2\"}",
+      "name": "leader_valid_after_rejoin",
+      "pass": true
+    },
+    {
+      "detail": "{\"p14\": {\"stream\": \"P3_LAB\", \"seq\": 14}, \"redelivery_meta\": {\"delivered\": 1, \"sseq\": 14, \"dseq\": 15, \"pending\": 0, \"reply\": \"$JS.ACK.P3_LAB.lab-durable.1.14.15.1797766110254614358.0\"}, \"consumer\": {\"num_pending\": 0, \"num_ack_pending\": 0, \"num_redelivered\": 0, \"delivered\": {\"consumer_seq\": 15, \"stream_seq\": 14, \"last_active\": \"2026-12-20T11:28:30.343067942Z\"}, \"ack_floor\": {\"consumer_seq\": 15, \"stream_seq\": 14, \"last_active\": \"2026-12-20T11:28:30.386975507Z\"}, \"name\": \"lab-durable\"}, \"messages\": 14}",
+      "name": "publish_and_consume_after_rejoin_message_14",
+      "pass": true
+    },
+    {
+      "detail": "{\"name\": \"P3-DOCKER\", \"leader\": \"p3-nats-3\", \"peer\": \"w8jrRlYi\", \"replicas\": [{\"name\": \"p3-nats-2\", \"current\": false, \"active\": 0, \"peer\": \"ghMSzQqf\"}, {\"name\": \"p3-nats-3\", \"current\": true, \"active\": 581959172, \"peer\": \"w8jrRlYi\"}], \"cluster_size\": 3, \"quorum_needed\": 2, \"pending\": 0, \"pending_requests\": 0, \"pending_infos\": 0, \"snapshot\": {\"pending_entries\": 0, \"pending_size\": 0, \"last_time\": \"0001-01-01T00:00:00Z\"}}",
+      "name": "jetstream_meta_quorum_leader_elected",
+      "pass": true
+    }
+  ],
+  "checks_passed": 25,
+  "checks_total": 25,
+  "consumer_resumed_after_failover": true,
+  "details": {
+    "consumer_after_consume": {
+      "ack_floor": {
+        "consumer_seq": 10,
+        "last_active": "2026-12-20T11:28:23.008134651Z",
+        "stream_seq": 10
+      },
+      "delivered": {
+        "consumer_seq": 10,
+        "last_active": "2026-12-20T11:28:22.960031347Z",
+        "stream_seq": 10
+      },
+      "name": "lab-durable",
+      "num_ack_pending": 0,
+      "num_pending": 0,
+      "num_redelivered": 0
+    },
+    "consumer_after_failover": {
+      "ack_floor": {
+        "consumer_seq": 14,
+        "last_active": "2026-12-20T11:28:27.235931159Z",
+        "stream_seq": 13
+      },
+      "delivered": {
+        "consumer_seq": 14,
+        "last_active": "2026-12-20T11:28:27.19199546Z",
+        "stream_seq": 13
+      },
+      "name": "lab-durable",
+      "num_ack_pending": 0,
+      "num_pending": 0,
+      "num_redelivered": 0
+    },
+    "consumer_after_redelivery_ack": {
+      "ack_floor": {
+        "consumer_seq": 12,
+        "last_active": "2026-12-20T11:28:26.436206899Z",
+        "stream_seq": 11
+      },
+      "delivered": {
+        "consumer_seq": 12,
+        "last_active": "2026-12-20T11:28:26.38903113Z",
+        "stream_seq": 11
+      },
+      "name": "lab-durable",
+      "num_ack_pending": 0,
+      "num_pending": 0,
+      "num_redelivered": 0
+    },
+    "consumer_final": {
+      "ack_floor": {
+        "consumer_seq": 15,
+        "last_active": "2026-12-20T11:28:30.386975507Z",
+        "stream_seq": 14
+      },
+      "delivered": {
+        "consumer_seq": 15,
+        "last_active": "2026-12-20T11:28:30.343067942Z",
+        "stream_seq": 14
+      },
+      "name": "lab-durable",
+      "num_ack_pending": 0,
+      "num_pending": 0,
+      "num_redelivered": 0
+    },
+    "meta_cluster_final": {
+      "cluster_size": 3,
+      "leader": "p3-nats-3",
+      "name": "P3-DOCKER",
+      "peer": "w8jrRlYi",
+      "pending": 0,
+      "pending_infos": 0,
+      "pending_requests": 0,
+      "quorum_needed": 2,
+      "replicas": [
+        {
+          "active": 0,
+          "current": false,
+          "name": "p3-nats-2",
+          "peer": "ghMSzQqf"
+        },
+        {
+          "active": 581959172,
+          "current": true,
+          "name": "p3-nats-3",
+          "peer": "w8jrRlYi"
+        }
+      ],
+      "snapshot": {
+        "last_time": "0001-01-01T00:00:00Z",
+        "pending_entries": 0,
+        "pending_size": 0
+      }
+    },
+    "redelivery": {
+      "first": {
+        "delivered": 1,
+        "dseq": 11,
+        "pending": 0,
+        "reply": "$JS.ACK.P3_LAB.lab-durable.1.11.11.1797766103099708170.0",
+        "sseq": 11
+      },
+      "second": {
+        "delivered": 2,
+        "dseq": 12,
+        "pending": 0,
+        "reply": "$JS.ACK.P3_LAB.lab-durable.2.11.12.1797766103099708170.0",
+        "sseq": 11
+      }
+    },
+    "stream_after_failover": {
+      "cluster_replicas": [
+        {
+          "active": 0,
+          "current": false,
+          "name": "p3-nats-1",
+          "offline": true
+        },
+        {
+          "active": 286861344,
+          "current": true,
+          "name": "p3-nats-3",
+          "offline": null
+        }
+      ],
+      "consumer_count": 1,
+      "first_seq": 1,
+      "last_seq": 11,
+      "leader": "p3-nats-2",
+      "messages": 11,
+      "num_replicas_config": 3,
+      "state_replicas": []
+    },
+    "stream_after_rejoin": {
+      "cluster_replicas": [
+        {
+          "active": 579614179,
+          "current": true,
+          "name": "p3-nats-1",
+          "offline": null
+        },
+        {
+          "active": 579615095,
+          "current": true,
+          "name": "p3-nats-3",
+          "offline": null
+        }
+      ],
+      "consumer_count": 1,
+      "first_seq": 1,
+      "last_seq": 13,
+      "leader": "p3-nats-2",
+      "messages": 13,
+      "num_replicas_config": 3,
+      "state_replicas": []
+    },
+    "stream_before_failover": {
+      "cluster_replicas": [
+        {
+          "active": 105280434,
+          "current": true,
+          "name": "p3-nats-2",
+          "offline": null
+        },
+        {
+          "active": 105272099,
+          "current": true,
+          "name": "p3-nats-3",
+          "offline": null
+        }
+      ],
+      "consumer_count": 1,
+      "first_seq": 1,
+      "last_seq": 11,
+      "leader": "p3-nats-1",
+      "messages": 11,
+      "num_replicas_config": 3,
+      "state_replicas": []
+    },
+    "stream_final": {
+      "cluster_replicas": [
+        {
+          "active": 43716503,
+          "current": true,
+          "name": "p3-nats-1",
+          "offline": null
+        },
+        {
+          "active": 43711873,
+          "current": true,
+          "name": "p3-nats-3",
+          "offline": null
+        }
+      ],
+      "consumer_count": 1,
+      "first_seq": 1,
+      "last_seq": 14,
+      "leader": "p3-nats-2",
+      "messages": 14,
+      "num_replicas_config": 3,
+      "state_replicas": []
+    },
+    "stream_initial": {
+      "cluster_replicas": [
+        {
+          "active": 523424,
+          "current": true,
+          "name": "p3-nats-2",
+          "offline": null
+        },
+        {
+          "active": 528083,
+          "current": true,
+          "name": "p3-nats-3",
+          "offline": null
+        }
+      ],
+      "consumer_count": 0,
+      "first_seq": 0,
+      "last_seq": 0,
+      "leader": "p3-nats-1",
+      "messages": 0,
+      "num_replicas_config": 3,
+      "state_replicas": []
+    }
+  },
+  "duplicate_publish_deduped": true,
+  "durable_consumer": "lab-durable",
+  "generated_utc": "2026-12-20T11:28:30Z",
+  "lab": "P3 Docker RC NATS 3-node JetStream cluster (isolated p3natstest project)",
+  "leader_after_kill": "p3-nats-2",
+  "leader_election_ms": 334,
+  "leader_initial": "p3-nats-1",
+  "limitations": [
+    "Single-host Docker bridge network only; NOT real multi-host or network-partition HA.",
+    "Leader failure simulated by docker stop of the stream-leader container; failover time is a single-run observation, not an SLA.",
+    "No TLS, no auth/accounts, no NKey/JWT; plaintext internal network only (local RC).",
+    "No two-node-down / quorum-loss / split-brain test; old leader not rejoined as a different identity; no stream mirroring or multi-region.",
+    "JetStream is at-least-once; dedupe window is bounded (300s configured); business idempotency remains PostgreSQL's fenced ledger."
+  ],
+  "messages_after_failover": 13,
+  "messages_before_failover": 11,
+  "messages_final": 14,
+  "nats_version": "2.15.4",
+  "node_rejoin_ms": 2920,
+  "num_replicas": 3,
+  "redelivery_observed": true,
+  "scope": "single-host Docker bridge network; LOCAL_LAB only, not multi-host; no TLS/auth; manual leader kill via docker stop",
+  "started_utc": "2026-12-20T11:28:21Z",
+  "state_file": "/lab/nats-lab-state.json",
+  "stream": "P3_LAB",
+  "subjects": [
+    "p3.lab.>"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "operation": "acquire",
+  "reason": "lease_held",
+  "token": null,
+  "owner": "agent-p3-node-2-000",
+  "node": "p3-node-2",
+  "occurred_at": "2026-12-20T19:34:15.304541+08:00"
+}

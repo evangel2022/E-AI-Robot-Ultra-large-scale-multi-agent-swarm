@@ -1,0 +1,25 @@
+# Local-only credentials — never commit
+.env
+.env.*
+!.env.example
+*.local.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Rust build outputs
+target/
+p3-docker-rc2/build/workspace/target/
+
+# Local scratch / tuning output (accepted evidence is tracked under p3-docker-rc2/artifacts/)
+p3-docker-rc2/artifacts/tmp/
+health.json
+release-review/private/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

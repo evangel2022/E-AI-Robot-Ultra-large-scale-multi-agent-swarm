@@ -1,0 +1,133 @@
+{
+  "checks": [
+    {
+      "detail": "task p3docker-rc2-20261220-223800-race-task-1 status=PENDING (created_task=true, workflow=p3docker-rc2-20261220-223800-race-wf)",
+      "name": "fresh_task_ready",
+      "pass": true
+    },
+    {
+      "detail": "grants=1 (got 1), unique_owner=1, unique_lease=1, tokens=[37], elapsed_ms=31",
+      "name": "exactly_one_winner",
+      "pass": true
+    },
+    {
+      "detail": "contenders=24 held=23 errors=0 (expected held=23, errors=0)",
+      "name": "all_losers_lease_held",
+      "pass": true
+    },
+    {
+      "detail": "23/23 LeaseHeld errors reported the winner as lease owner",
+      "name": "held_errors_report_winner_owner",
+      "pass": true
+    },
+    {
+      "detail": "p3_rejections acquire/lease_held rows=23 == held errors=23 (expected 23)",
+      "name": "lease_held_rejections_recorded",
+      "pass": true
+    },
+    {
+      "detail": "grant events tokens=[37] (first_is_ACQUIRED=true, monotonic=true)",
+      "name": "acquisition_event_matches_winner",
+      "pass": true
+    },
+    {
+      "detail": "p3_leases: token=37 owner=race-agent-00 node=race-node-00 lease_id=08db0f90-6723-4a7d-ab35-058fa19fbd77 gen=1 status=EXPIRED; winner token=37",
+      "name": "lease_row_matches_winner",
+      "pass": true
+    },
+    {
+      "detail": "mark_running_ok=true committed=true result_row=true result_token=Some(37) effect_rows=1 commit={\"agent_id\":\"race-agent-00\",\"fencing_token\":37,\"lease_id\":\"08db0f90-6723-4a7d-ab35-058fa19fbd77\",\"outcome\":\"committed\"} error=None",
+      "name": "winner_mark_running_and_commit",
+      "pass": true
+    },
+    {
+      "detail": "committed result.output == p3_core::execute_pure(task_id, payload) and output_digest == sha256(output)",
+      "name": "committed_output_recomputed",
+      "pass": true
+    },
+    {
+      "detail": "counter=37 >= max_token_any=37; distinct_grant_tokens=37 == grant_events=37; quiescent=true counter_eq_max=true",
+      "name": "fencing_counter_authority",
+      "pass": true
+    }
+  ],
+  "command": "fault-race",
+  "commit": {
+    "agent_id": "race-agent-00",
+    "fencing_token": 37,
+    "lease_id": "08db0f90-6723-4a7d-ab35-058fa19fbd77",
+    "outcome": "committed"
+  },
+  "commit_error": null,
+  "contenders": 24,
+  "created_task": true,
+  "effect_fencing_tokens": [
+    37
+  ],
+  "effect_row_count": 1,
+  "elapsed_ms": 31,
+  "errors": [],
+  "grant_events": [
+    37
+  ],
+  "grants": 1,
+  "held": 23,
+  "held_agents": [
+    "race-agent-01",
+    "race-agent-02",
+    "race-agent-03",
+    "race-agent-04",
+    "race-agent-05",
+    "race-agent-06",
+    "race-agent-07",
+    "race-agent-08",
+    "race-agent-09",
+    "race-agent-10",
+    "race-agent-11",
+    "race-agent-12",
+    "race-agent-13",
+    "race-agent-14",
+    "race-agent-15",
+    "race-agent-16",
+    "race-agent-17",
+    "race-agent-18",
+    "race-agent-19",
+    "race-agent-20",
+    "race-agent-21",
+    "race-agent-22",
+    "race-agent-23"
+  ],
+  "ok": true,
+  "rejections": {
+    "acquire_total": 23,
+    "lease_held": 23,
+    "owners": [
+      "race-agent-00"
+    ]
+  },
+  "result_fencing_token": 37,
+  "result_row_count": 1,
+  "task_id": "p3docker-rc2-20261220-223800-race-task-1",
+  "task_status": "SUCCEEDED",
+  "token_monotonic": true,
+  "tokens": [
+    37
+  ],
+  "ttl_ms": 5000,
+  "unique_lease": 1,
+  "unique_owner": 1,
+  "winner": {
+    "acquired_at_ms": 1797778135633,
+    "agent": "race-agent-00",
+    "attempt": 1,
+    "fencing_token": 37,
+    "lease_generation": 1,
+    "lease_id": "08db0f90-6723-4a7d-ab35-058fa19fbd77",
+    "lease_until_ms": 1797778140633,
+    "node": "race-node-00",
+    "ttl_ms": 5000
+  },
+  "winner_committed": true,
+  "winner_mark_running_ok": true,
+  "workflow_id": "p3docker-rc2-20261220-223800-race-wf"
+}

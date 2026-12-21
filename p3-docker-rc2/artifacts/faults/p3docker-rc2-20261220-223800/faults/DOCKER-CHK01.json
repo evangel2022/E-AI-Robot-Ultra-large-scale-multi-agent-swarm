@@ -1,0 +1,356 @@
+{
+  "id": "DOCKER-CHK01",
+  "name": "checkpoint corruption fail-closed (deterministic): schedulers paused; task RUNNING on current checkpoint; owner restart=no + stopped; CURRENT checkpoint corrupted; takeover by another node fails closed checkpoint_corrupt -> task FAILED, 0 result/effect; owner kept DOWN through takeover; corrupt blob isolated",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "DOCKER_CONTAINER",
+  "status": "PASS",
+  "passed": true,
+  "injected_at": "2026-12-20T14:50:45.754Z",
+  "recovered_at": "2026-12-20T14:50:58.599Z",
+  "recovery_ms": 12845,
+  "command": "seed single checkpointable task (20 steps); wait RUNNING cpv>=3; docker stop -t 1 schedulers (verify exited); docker update --restart=no <owner>; docker stop -t 1 <owner>; confirm task RUNNING + current checkpoint stable; p3-docker-tools corrupt-checkpoint --task-id <tid>; wait lease expiry; docker start schedulers (owner kept stopped); wait workflow FAILED; restore owner restart policy + start owner; follow-up workflow; validate",
+  "before": {
+    "workflow_id": "rc2df-2249-chk01",
+    "workflow": {
+      "status": "RUNNING",
+      "state_version": 1,
+      "finished_at": null,
+      "created_at": "2026-12-20T22:50:44.536388+08:00"
+    },
+    "counts": {
+      "total": 1,
+      "pending": 0,
+      "leased": 0,
+      "running": 1,
+      "succeeded": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 0,
+      "distinct_tasks": 0,
+      "min_token": null,
+      "max_token": null
+    },
+    "effects": {
+      "count": 0,
+      "distinct_tasks": 0
+    },
+    "checkpoints": {
+      "count": 3,
+      "tasks_with_checkpoint": 1,
+      "max_version": 3
+    },
+    "outbox": {
+      "count": 0,
+      "pending": 0,
+      "published": 0
+    },
+    "rejections": 0,
+    "events": 7,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 3,
+      "RENEWED": 1,
+      "STARTED": 1,
+      "WORKFLOW_CREATED": 1
+    }
+  },
+  "after": {
+    "workflow_id": "rc2df-2249-chk01",
+    "workflow": {
+      "status": "FAILED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:50:52.707835+08:00",
+      "created_at": "2026-12-20T22:50:44.536388+08:00"
+    },
+    "counts": {
+      "total": 1,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 0,
+      "failed": 1,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 0,
+      "distinct_tasks": 0,
+      "min_token": null,
+      "max_token": null
+    },
+    "effects": {
+      "count": 0,
+      "distinct_tasks": 0
+    },
+    "checkpoints": {
+      "count": 17,
+      "tasks_with_checkpoint": 1,
+      "max_version": 17
+    },
+    "outbox": {
+      "count": 1,
+      "pending": 1,
+      "published": 0
+    },
+    "rejections": 1,
+    "events": 30,
+    "event_types": {
+      "WORKFLOW_CREATED": 1,
+      "RENEWED": 6,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "WORKFLOW_FINALIZED": 1,
+      "TASK_FAILED": 1,
+      "CHECKPOINT_SAVED": 17
+    }
+  },
+  "checks": [
+    {
+      "name": "seed_ok",
+      "pass": true,
+      "detail": "workflow=rc2df-2249-chk01"
+    },
+    {
+      "name": "task_checkpointed_before_corruption",
+      "pass": true,
+      "detail": "status=RUNNING; checkpoint_version=3; owner_node=p3-node-1; wait_ms=740"
+    },
+    {
+      "name": "schedulers_paused_verified_exited",
+      "pass": true,
+      "detail": "all 3 schedulers docker stop -t 1; exited and stayed exited (no auto-restart)=True; elapsed_ms=2247"
+    },
+    {
+      "name": "owner_stopped_restart_policy_disabled",
+      "pass": true,
+      "detail": "update_exit=0; stop_exit=0; state_after_stop=exited; restart_policy=no; old_pid=21660"
+    },
+    {
+      "name": "task_running_current_checkpoint_pointer_stable",
+      "pass": true,
+      "detail": "task_status=RUNNING->RUNNING; current_checkpoint_id=0b6f54b4-67cf-4230-bd22-1eaace8e5f4d==0b6f54b4-67cf-4230-bd22-1eaace8e5f4d; current_checkpoint_version=17==17; blob_sha256_unchanged=True; blob_content_unchanged=True; owner_state=exited; owner_policy=no; db_lease_status=ACTIVE"
+    },
+    {
+      "name": "corrupt_checkpoint_tool_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True; tool checks passed=6/6"
+    },
+    {
+      "name": "corrupt_target_is_the_stable_current_checkpoint",
+      "pass": true,
+      "detail": "tool checkpoint_id=0b6f54b4-67cf-4230-bd22-1eaace8e5f4d/v17 == pre-tamper current 0b6f54b4-67cf-4230-bd22-1eaace8e5f4d/v17; task current pointer unchanged=True; task_status=RUNNING; owner_state=exited"
+    },
+    {
+      "name": "blob_content_changed_metadata_sha_unchanged",
+      "pass": true,
+      "detail": "content_changed=True; blob_content_sha256_unchanged=True; metadata_state_digest=63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b==old blob sha 63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b; old_sha256->new_sha256=63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b->5bfcbc65ec57983ec8a46076645d71c52a7dcb93d52bb271e3f9a581c54e9c84; sha256(content)!=metadata (corrupt)"
+    },
+    {
+      "name": "owner_kept_down_while_lease_expired",
+      "pass": true,
+      "detail": "owner_state=exited; owner_policy=no; waited_ms=1095; db_now_ms=1797778252361 > lease_until_ms=1797778251809; task_status=RUNNING; lease_status=ACTIVE"
+    },
+    {
+      "name": "schedulers_restarted_owner_kept_down",
+      "pass": true,
+      "detail": "schedulers_healthy=True; start_exit=0; owner_state_during_takeover=exited; owner_policy=no; restarted_after_ms=7252"
+    },
+    {
+      "name": "task_failed_closed",
+      "pass": true,
+      "detail": "status=FAILED; last_error=checkpoint_corrupt; attempt=2; fencing_token=461; checkpoint_version=17"
+    },
+    {
+      "name": "workflow_failed",
+      "pass": true,
+      "detail": "status=FAILED; wait_ms=94"
+    },
+    {
+      "name": "no_result_no_effect",
+      "pass": true,
+      "detail": "task results=0; effects=0; workflow results=0; effects=0"
+    },
+    {
+      "name": "checkpoint_load_rejection_checkpoint_corrupt",
+      "pass": true,
+      "detail": "checkpoint_load/checkpoint_corrupt rejections=1; all rejections=1; ops=checkpoint_load:checkpoint_corrupt:p3-node-2"
+    },
+    {
+      "name": "node_logs_show_checkpoint_load_failed_corrupt",
+      "pass": true,
+      "detail": "checkpoint_load_failed_with_checkpoint_corrupt=True; checkpoint_loaded_seen=False (the current checkpoint was corrupt, so takeover must fail closed with NO successful resume); fail_reason_seen=True"
+    },
+    {
+      "name": "tools_validate_reports_failure_not_success",
+      "pass": true,
+      "detail": "exit=1 ok=False; failed_checks=checkpoint_chains_valid"
+    },
+    {
+      "name": "corrupt_checkpoint_isolated_to_failed_task_preserved",
+      "pass": true,
+      "detail": "failed_tasks before=0 after=1 newly_failed=rc2df-2249-chk01-task-001; corrupt_checkpoint_task=rc2df-2249-chk01-task-001 status=FAILED; corrupt_blob_rows=1; sha_mismatch_rows=1; task_checkpoint_count=17==17; failed_workflows=1; task_workflow_status=FAILED [RE-EVALUATED read-only after fixing a stray-quote typo in the harness isolation SQL; original result saved as raw/before-recheck-DOCKER-CHK01-corrupt-isolation.json and raw/DOCKER-CHK01-isolation-recheck.json; DB state unchanged, no product assertion lowered]"
+    },
+    {
+      "name": "owner_node_restored_healthy",
+      "pass": true,
+      "detail": "container=p3docker-node-1; policy_restored=unless-stopped; healthy=True; healthy_ms=5285"
+    },
+    {
+      "name": "fresh_followup_workflow_passes",
+      "pass": true,
+      "detail": "followup=SUCCEEDED; seed_ok=True; exit=0; ok=True"
+    }
+  ],
+  "evidence_files": [
+    "raw/DOCKER-CHK01-seed.json",
+    "raw/DOCKER-CHK01-checkpoint-initial.json",
+    "raw/DOCKER-CHK01-schedulers-paused.txt",
+    "raw/DOCKER-CHK01-owner-stopped.txt",
+    "raw/DOCKER-CHK01-checkpoint-before.json",
+    "raw/DOCKER-CHK01-corrupt-checkpoint.json",
+    "raw/DOCKER-CHK01-corrupt-checkpoint.stderr.txt",
+    "raw/DOCKER-CHK01-checkpoint-after.json",
+    "raw/DOCKER-CHK01-pre-takeover.json",
+    "raw/DOCKER-CHK01-schedulers-started.txt",
+    "raw/DOCKER-CHK01-diagnostics.json",
+    "raw/DOCKER-CHK01-rejections.json",
+    "db/DOCKER-CHK01-after.json",
+    "raw/DOCKER-CHK01-p3docker-node-1.log",
+    "raw/DOCKER-CHK01-p3docker-node-2.log",
+    "raw/DOCKER-CHK01-p3docker-node-3.log",
+    "raw/DOCKER-CHK01-p3docker-node-4.log",
+    "raw/DOCKER-CHK01-p3docker-scheduler-1.log",
+    "raw/DOCKER-CHK01-p3docker-scheduler-2.log",
+    "raw/DOCKER-CHK01-p3docker-scheduler-3.log",
+    "raw/DOCKER-CHK01-validate.json",
+    "raw/DOCKER-CHK01-task-log-lines.txt",
+    "raw/DOCKER-CHK01-corrupt-isolation.json",
+    "raw/DOCKER-CHK01-owner-restored.txt",
+    "raw/DOCKER-CHK01-followup-validate.json",
+    "raw/DOCKER-CHK01-failclosed-case.json",
+    "raw/DOCKER-CHK01-isolation-recheck.json",
+    "raw/before-recheck-DOCKER-CHK01-corrupt-isolation.json"
+  ],
+  "limitations": [
+    "Single-host Docker desktop; node stop is a process stop, not host failure. Schedulers were stopped briefly (docker stop -t 1) only to hold a deterministic tamper window; the owner node was held DOWN (restart policy no) through lease expiry and takeover so the other node had to load the corrupted CURRENT checkpoint. Checkpoint blob content was tampered while metadata/content_sha256 stayed unchanged; fail-closed verified end-to-end by a real node takeover. Only this unique task/workflow ends FAILED by design (0 result/effect); the corrupt blob is preserved (never deleted) and belongs only to that FAILED task; no other existing task/workflow is corrupted or failed."
+  ],
+  "case": {
+    "fault_id": "DOCKER-CHK01",
+    "target_task_id": "rc2df-2249-chk01-task-001",
+    "target_workflow_id": "rc2df-2249-chk01",
+    "followup_workflow_id": "rc2df-2249-chk01-followup",
+    "task_status": "FAILED",
+    "task_last_error": "checkpoint_corrupt",
+    "task_attempt": 2,
+    "task_fencing_token": 461,
+    "failed_task_ids_after": [
+      "rc2df-2249-chk01-task-001"
+    ],
+    "failed_tasks_before": 0,
+    "failed_tasks_after": 1,
+    "checkpoint": {
+      "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+      "checkpoint_version": 17,
+      "state_digest_sha256": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+      "old_sha256": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+      "new_sha256": "5bfcbc65ec57983ec8a46076645d71c52a7dcb93d52bb271e3f9a581c54e9c84"
+    },
+    "rejection": [
+      {
+        "operation": "checkpoint_load",
+        "reason": "checkpoint_corrupt",
+        "token": 461,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:50:52.701783+08:00"
+      }
+    ],
+    "results": 0,
+    "effects": 0,
+    "workflow_status": "FAILED",
+    "isolated_to_failed_task": true,
+    "corrupt_blob_preserved": true,
+    "evidence_files": [
+      "raw/DOCKER-CHK01-diagnostics.json",
+      "raw/DOCKER-CHK01-rejections.json",
+      "raw/DOCKER-CHK01-corrupt-checkpoint.json",
+      "raw/DOCKER-CHK01-corrupt-isolation.json",
+      "raw/DOCKER-CHK01-checkpoint-before.json",
+      "raw/DOCKER-CHK01-checkpoint-after.json",
+      "raw/DOCKER-CHK01-owner-stopped.txt",
+      "raw/DOCKER-CHK01-validate.json",
+      "db/DOCKER-CHK01-after.json",
+      "raw/DOCKER-CHK01-isolation-recheck.json",
+      "raw/DOCKER-CHK01-failclosed-case.json"
+    ],
+    "recheck_note": "isolated_to_failed_task / corrupt_blob_preserved were false in the as-run case object because the isolation SQL returned null; both are true per the corrected read-only isolation query (raw/DOCKER-CHK01-corrupt-isolation.json + raw/DOCKER-CHK01-isolation-recheck.json). Original record: raw/before-recheck-DOCKER-CHK01.json."
+  },
+  "target_task_id": "rc2df-2249-chk01-task-001",
+  "target_workflow_id": "rc2df-2249-chk01",
+  "recheck": {
+    "performed_at": "2026-12-20T14:56:27.8104339Z",
+    "reason": "Harness SQL bug only: stray quote in the read-only corruption-isolation query made it return null; product fail-closed behaviour passed all other 18 checks in the original run.",
+    "original_failed_check": "corrupt_checkpoint_isolated_to_failed_task_preserved",
+    "original_detail": "failed_tasks before=0 after=1 newly_failed=rc2df-2249-chk01-task-001; corrupt_checkpoint_task= status=; ... (SQL error: syntax error at or near the quote-comma sequence after uuid; caused by a stray single quote in the harness query)",
+    "original_artifact": "raw/before-recheck-DOCKER-CHK01-corrupt-isolation.json",
+    "fixed_artifact": "raw/DOCKER-CHK01-corrupt-isolation.json",
+    "db_write_operations": 0,
+    "db_state_reevaluated": {
+      "task": {
+        "task_id": "rc2df-2249-chk01-task-001",
+        "status": "FAILED",
+        "attempt": 2,
+        "last_error": "checkpoint_corrupt",
+        "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+        "checkpoint_version": 17,
+        "fencing_token": 461
+      },
+      "isolation": {
+        "cp_task": "rc2df-2249-chk01-task-001",
+        "cp_status": "FAILED",
+        "corrupt_blob_rows": 1,
+        "corrupt_blob_sha_mismatch": 1,
+        "task_checkpoint_count": 17,
+        "task_blob_count": 17,
+        "failed_task_ids": [
+          "rc2df-2249-chk01-task-001"
+        ],
+        "failed_workflows": 1,
+        "task_workflow_status": "FAILED"
+      },
+      "failed_task_ids": [
+        "rc2df-2249-chk01-task-001"
+      ],
+      "failed_workflow_count": 1,
+      "result_effect_rows": {
+        "task_results": 0,
+        "task_effects": 0,
+        "wf_results": 0,
+        "wf_effects": 0
+      },
+      "rejections": [
+        {
+          "operation": "checkpoint_load",
+          "reason": "checkpoint_corrupt",
+          "token": 461,
+          "owner": "agent-p3-node-2-000",
+          "node": "p3-node-2",
+          "occurred_at": "2026-12-20T22:50:52.701783+08:00"
+        }
+      ],
+      "followup_workflow_status": "SUCCEEDED",
+      "task_diagnostics": {
+        "results": 0,
+        "effects": 0,
+        "last_error": "checkpoint_corrupt",
+        "status": "FAILED",
+        "attempt": 2,
+        "fencing_token": 461
+      }
+    },
+    "corrected_check_pass": true,
+    "note": "Task/workflow rows were not modified. Re-evaluation was read-only against the same post-run DB state (no scale/soak/other suite had run yet), using the corrected query now in scripts/fault-suite.ps1. The product assertions are unchanged."
+  }
+}

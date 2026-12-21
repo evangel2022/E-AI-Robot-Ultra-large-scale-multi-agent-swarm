@@ -1,0 +1,2410 @@
+{
+  "run_id": "p3docker-rc2-20261220-223800",
+  "kind": "p3docker-fault-suite",
+  "phase": "core",
+  "started_at": "2026-12-20T14:49:10.074Z",
+  "finished_at": "2026-12-20T14:51:15.228Z",
+  "duration_ms": 125158,
+  "environment": {
+    "host": "<acceptance-host>",
+    "os": "Microsoft Windows 10.0.26300",
+    "docker_server": "29.8.2",
+    "compose_project": "p3docker",
+    "network": "p3docker-net",
+    "single_host": true,
+    "multi_host": false,
+    "classification_note": "Single Windows host + Docker Desktop Linux engine; all containers share one kernel. Not multi-host, not real network partition, not host power-off.",
+    "netfault_image": "p3-netfault:local"
+  },
+  "counts": {
+    "total": 18,
+    "PASS": 8,
+    "FAIL": 2,
+    "NOT_RUN": 8,
+    "BLOCKED": 0
+  },
+  "faults": [
+    {
+      "id": "DOCKER-C01",
+      "name": "scheduler-1 SIGKILL during active workload -> auto-restart -> workflow completes",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:49:13.026Z",
+      "recovered_at": "2026-12-20T14:49:19.316Z",
+      "recovery_ms": 6290,
+      "command": "docker kill p3docker-scheduler-1; wait workflow; p3-docker-tools validate --workflow <wf>",
+      "before": {
+        "workflow_id": "rc2df-2249-c01",
+        "workflow": {
+          "status": "RUNNING",
+          "state_version": 1,
+          "finished_at": null,
+          "created_at": "2026-12-20T22:49:12.177592+08:00"
+        },
+        "counts": {
+          "total": 140,
+          "pending": 75,
+          "leased": 9,
+          "running": 56,
+          "succeeded": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 0,
+          "distinct_tasks": 0,
+          "min_token": null,
+          "max_token": null
+        },
+        "effects": {
+          "count": 0,
+          "distinct_tasks": 0
+        },
+        "checkpoints": {
+          "count": 30,
+          "tasks_with_checkpoint": 30,
+          "max_version": 1
+        },
+        "outbox": {
+          "count": 0,
+          "pending": 0,
+          "published": 0
+        },
+        "rejections": 121,
+        "events": 152,
+        "event_types": {
+          "ACQUIRED": 65,
+          "CHECKPOINT_SAVED": 30,
+          "STARTED": 56,
+          "WORKFLOW_CREATED": 1
+        }
+      },
+      "after": {
+        "workflow_id": "rc2df-2249-c01",
+        "workflow": {
+          "status": "SUCCEEDED",
+          "state_version": 2,
+          "finished_at": "2026-12-20T22:49:16.515493+08:00",
+          "created_at": "2026-12-20T22:49:12.177592+08:00"
+        },
+        "counts": {
+          "total": 140,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 140,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 140,
+          "distinct_tasks": 140,
+          "min_token": 42,
+          "max_token": 181
+        },
+        "effects": {
+          "count": 140,
+          "distinct_tasks": 140
+        },
+        "checkpoints": {
+          "count": 1120,
+          "tasks_with_checkpoint": 140,
+          "max_version": 8
+        },
+        "outbox": {
+          "count": 141,
+          "pending": 141,
+          "published": 0
+        },
+        "rejections": 194,
+        "events": 1822,
+        "event_types": {
+          "ACQUIRED": 140,
+          "CHECKPOINT_SAVED": 1120,
+          "RENEWED": 280,
+          "RESULT_COMMITTED": 140,
+          "STARTED": 140,
+          "WORKFLOW_CREATED": 1,
+          "WORKFLOW_FINALIZED": 1
+        }
+      },
+      "checks": [
+        {
+          "name": "seed_ok",
+          "pass": true,
+          "detail": "workflow=rc2df-2249-c01"
+        },
+        {
+          "name": "workload_active_before_kill",
+          "pass": true,
+          "detail": "leased_or_running=48 after 171 ms"
+        },
+        {
+          "name": "scheduler_restarted_new_pid",
+          "pass": true,
+          "detail": "pid 16267->18129; restart_count 0->0 (Docker RestartCount can stay 0 across kill+policy restart; PID/StartedAt/DB boot_id are authoritative); healthy_ms=6188"
+        },
+        {
+          "name": "workflow_succeeded",
+          "pass": true,
+          "detail": "status=SUCCEEDED; wait_ms=97"
+        },
+        {
+          "name": "all_tasks_succeeded_no_failed",
+          "pass": true,
+          "detail": "succeeded=140/140 failed=0 pending=0 running=0"
+        },
+        {
+          "name": "one_result_per_task",
+          "pass": true,
+          "detail": "results=140 distinct=140"
+        },
+        {
+          "name": "one_effect_per_task",
+          "pass": true,
+          "detail": "effects=140 distinct=140"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        },
+        {
+          "name": "scheduler_restart_count_in_db",
+          "pass": true,
+          "detail": "p3_schedulers restart_count=2"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-C01-seed.json",
+        "raw/DOCKER-C01-active-leases-before.json",
+        "raw/DOCKER-C01-kill.txt",
+        "raw/DOCKER-C01-manual-start.txt",
+        "raw/DOCKER-C01-validate.json",
+        "db/DOCKER-C01-after.json",
+        "raw/DOCKER-C01-inspect-p3docker-scheduler-1.json",
+        "raw/DOCKER-C01-p3docker-scheduler-1.log",
+        "raw/DOCKER-C01-p3docker-scheduler-2.log",
+        "raw/DOCKER-C01-p3docker-scheduler-3.log",
+        "raw/DOCKER-C01-p3docker-node-1.log"
+      ],
+      "limitations": [
+        "Single-host Docker Desktop; scheduler death does not invalidate DB-authoritative leases; no multi-host/network-partition claim."
+      ]
+    },
+    {
+      "id": "DOCKER-C02",
+      "name": "scheduler-3 graceful stop/start during active workload -> workflow completes",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:49:22.273Z",
+      "recovered_at": "2026-12-20T14:49:34.877Z",
+      "recovery_ms": 12604,
+      "command": "docker stop -t 5 p3docker-scheduler-3; sleep 2; docker start p3docker-scheduler-3; wait workflow; validate",
+      "before": {
+        "workflow_id": "rc2df-2249-c02",
+        "workflow": {
+          "status": "RUNNING",
+          "state_version": 1,
+          "finished_at": null,
+          "created_at": "2026-12-20T22:49:21.733141+08:00"
+        },
+        "counts": {
+          "total": 120,
+          "pending": 59,
+          "leased": 7,
+          "running": 54,
+          "succeeded": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 0,
+          "distinct_tasks": 0,
+          "min_token": null,
+          "max_token": null
+        },
+        "effects": {
+          "count": 0,
+          "distinct_tasks": 0
+        },
+        "checkpoints": {
+          "count": 21,
+          "tasks_with_checkpoint": 21,
+          "max_version": 1
+        },
+        "outbox": {
+          "count": 0,
+          "pending": 0,
+          "published": 0
+        },
+        "rejections": 120,
+        "events": 137,
+        "event_types": {
+          "ACQUIRED": 61,
+          "CHECKPOINT_SAVED": 21,
+          "STARTED": 54,
+          "WORKFLOW_CREATED": 1
+        }
+      },
+      "after": {
+        "workflow_id": "rc2df-2249-c02",
+        "workflow": {
+          "status": "SUCCEEDED",
+          "state_version": 2,
+          "finished_at": "2026-12-20T22:49:24.668772+08:00",
+          "created_at": "2026-12-20T22:49:21.733141+08:00"
+        },
+        "counts": {
+          "total": 120,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 120,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 120,
+          "distinct_tasks": 120,
+          "min_token": 182,
+          "max_token": 301
+        },
+        "effects": {
+          "count": 120,
+          "distinct_tasks": 120
+        },
+        "checkpoints": {
+          "count": 960,
+          "tasks_with_checkpoint": 120,
+          "max_version": 8
+        },
+        "outbox": {
+          "count": 121,
+          "pending": 121,
+          "published": 0
+        },
+        "rejections": 220,
+        "events": 1562,
+        "event_types": {
+          "ACQUIRED": 120,
+          "CHECKPOINT_SAVED": 960,
+          "RENEWED": 240,
+          "RESULT_COMMITTED": 120,
+          "STARTED": 120,
+          "WORKFLOW_CREATED": 1,
+          "WORKFLOW_FINALIZED": 1
+        }
+      },
+      "checks": [
+        {
+          "name": "seed_ok",
+          "pass": true,
+          "detail": "workflow=rc2df-2249-c02"
+        },
+        {
+          "name": "workload_active_before_stop",
+          "pass": true,
+          "detail": "leased_or_running=42 after 148 ms"
+        },
+        {
+          "name": "scheduler_stopped_then_restarted",
+          "pass": true,
+          "detail": "pid 16383->19753; stop_ms=5218; healthy_ms=12501"
+        },
+        {
+          "name": "workflow_succeeded",
+          "pass": true,
+          "detail": "status=SUCCEEDED; wait_ms=102"
+        },
+        {
+          "name": "all_tasks_succeeded_no_failed",
+          "pass": true,
+          "detail": "succeeded=120/120 failed=0 pending=0 running=0"
+        },
+        {
+          "name": "one_result_per_task",
+          "pass": true,
+          "detail": "results=120 distinct=120"
+        },
+        {
+          "name": "one_effect_per_task",
+          "pass": true,
+          "detail": "effects=120 distinct=120"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-C02-seed.json",
+        "raw/DOCKER-C02-validate.json",
+        "raw/DOCKER-C02-stop-start.txt",
+        "db/DOCKER-C02-after.json",
+        "raw/DOCKER-C02-inspect-p3docker-scheduler-3.json",
+        "raw/DOCKER-C02-p3docker-scheduler-1.log",
+        "raw/DOCKER-C02-p3docker-scheduler-2.log",
+        "raw/DOCKER-C02-p3docker-scheduler-3.log"
+      ],
+      "limitations": [
+        "Single-host Docker Desktop; graceful stop drains in-flight ticks; no multi-host claim."
+      ]
+    },
+    {
+      "id": "DOCKER-C03",
+      "name": "node-1 hard kill (auto-restart disabled) mid-workload; node held DOWN until lease expiry + takeover + checkpoint resume + workflow completion; then restart -> no old-token effective rows, unique results",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:49:37.901Z",
+      "recovered_at": "2026-12-20T14:49:49.284Z",
+      "recovery_ms": 5817,
+      "command": "docker update --restart=no p3docker-node-1; docker kill p3docker-node-1; hold DOWN until TAKEOVER + workflow SUCCEEDED; docker update --restart=unless-stopped + docker start p3docker-node-1; verify takeovers/checkpoints/old-token effective rows 0/unique results; validate",
+      "before": {
+        "workflow_id": "rc2df-2249-c03",
+        "workflow": {
+          "status": "RUNNING",
+          "state_version": 1,
+          "finished_at": null,
+          "created_at": "2026-12-20T22:49:36.83453+08:00"
+        },
+        "counts": {
+          "total": 24,
+          "pending": 0,
+          "leased": 0,
+          "running": 24,
+          "succeeded": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 0,
+          "distinct_tasks": 0,
+          "min_token": null,
+          "max_token": null
+        },
+        "effects": {
+          "count": 0,
+          "distinct_tasks": 0
+        },
+        "checkpoints": {
+          "count": 102,
+          "tasks_with_checkpoint": 24,
+          "max_version": 5
+        },
+        "outbox": {
+          "count": 0,
+          "pending": 0,
+          "published": 0
+        },
+        "rejections": 42,
+        "events": 175,
+        "event_types": {
+          "ACQUIRED": 24,
+          "CHECKPOINT_SAVED": 102,
+          "RENEWED": 24,
+          "STARTED": 24,
+          "WORKFLOW_CREATED": 1
+        }
+      },
+      "after": {
+        "workflow_id": "rc2df-2249-c03",
+        "workflow": {
+          "status": "SUCCEEDED",
+          "state_version": 2,
+          "finished_at": "2026-12-20T22:49:43.382021+08:00",
+          "created_at": "2026-12-20T22:49:36.83453+08:00"
+        },
+        "counts": {
+          "total": 24,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 24,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 24,
+          "distinct_tasks": 24,
+          "min_token": 326,
+          "max_token": 349
+        },
+        "effects": {
+          "count": 24,
+          "distinct_tasks": 24
+        },
+        "checkpoints": {
+          "count": 480,
+          "tasks_with_checkpoint": 24,
+          "max_version": 20
+        },
+        "outbox": {
+          "count": 25,
+          "pending": 25,
+          "published": 0
+        },
+        "rejections": 88,
+        "events": 698,
+        "event_types": {
+          "ACQUIRED": 24,
+          "CHECKPOINT_SAVED": 480,
+          "RENEWED": 96,
+          "RESULT_COMMITTED": 24,
+          "STARTED": 48,
+          "TAKEOVER": 24,
+          "WORKFLOW_CREATED": 1,
+          "WORKFLOW_FINALIZED": 1
+        }
+      },
+      "checks": [
+        {
+          "name": "seed_ok",
+          "pass": true,
+          "detail": "workflow=rc2df-2249-c03"
+        },
+        {
+          "name": "node1_holds_active_leases_before_kill",
+          "pass": true,
+          "detail": "active leases on p3-node-1=24 after 101 ms (of 24 seeded tasks; least-loaded/tie-by-agent-id scheduling puts the first 25 on node-1)"
+        },
+        {
+          "name": "old_active_leases_captured",
+          "pass": true,
+          "detail": "old_active_leases=24; old_fencing_tokens=302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325"
+        },
+        {
+          "name": "node_hard_killed_restart_policy_disabled",
+          "pass": true,
+          "detail": "update_exit=0; kill_exit=0; state_after_kill=exited; state_after_kill_pid=0; restart_policy=no during hold-down"
+        },
+        {
+          "name": "node_held_down_until_workflow_terminal",
+          "pass": true,
+          "detail": "node_state=exited; node_stayed_exited_throughout=True; workflow_while_node_down=SUCCEEDED; held_ms=5402; old_leases=24->0"
+        },
+        {
+          "name": "lease_expiry_takeover_observed_while_node_down",
+          "pass": true,
+          "detail": "TAKEOVER_events_for_old_leases=24; LEASE_EXPIRED_events=0; old_active_leases_at_kill=24; old_active_left=0; takeover_noticed=True"
+        },
+        {
+          "name": "node_restarted_new_pid_after_takeover",
+          "pass": true,
+          "detail": "pid 11492->21660; restart_policy_restored=True; start_exit=0; healthy=True; healthy_after_ms=11327"
+        },
+        {
+          "name": "workflow_succeeded",
+          "pass": true,
+          "detail": "status_while_down=SUCCEEDED; status_after_restart=SUCCEEDED; (workflow completed with the old node held DOWN; recovery_ms measures kill -> workflow terminal while node down)"
+        },
+        {
+          "name": "all_tasks_succeeded_no_failed",
+          "pass": true,
+          "detail": "succeeded=24/24 failed=0 pending=0 running=0 leased=0"
+        },
+        {
+          "name": "one_result_per_task_unique",
+          "pass": true,
+          "detail": "results=24 distinct_result_tasks=24"
+        },
+        {
+          "name": "one_effect_per_task_unique",
+          "pass": true,
+          "detail": "effects=24 distinct_effect_tasks=24"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        },
+        {
+          "name": "lease_expiry_and_takeover_events",
+          "pass": true,
+          "detail": "TAKEOVER=24 (old_active_leases=24); LEASE_EXPIRED=; ACQUIRED=24; RENEWED=96; CHECKPOINT_SAVED=480"
+        },
+        {
+          "name": "old_active_tasks_all_completed_once",
+          "pass": true,
+          "detail": "old_active_leases=24; completed_with_one_result_one_effect=24; completed_before_kill_under_old_token=0"
+        },
+        {
+          "name": "affected_tasks_taken_over_with_higher_fence",
+          "pass": true,
+          "detail": "old_active_leases=24; takeover_events=24; higher_fence_one_result=24; higher_fence_any=24; completed_before_kill=0"
+        },
+        {
+          "name": "old_node_old_token_effective_rows_zero",
+          "pass": true,
+          "detail": "results_by_old_node=0; effects_by_old_node=0; old_token_results=0; old_token_effects=0; result_owners={\"node\":\"p3-node-2\",\"results\":24}"
+        },
+        {
+          "name": "checkpoint_resume_on_takeover",
+          "pass": true,
+          "detail": "taken_over_tasks_with_checkpoint_version>=1_and_result=24/24; checkpoints_written_by_other_nodes=339; checkpoint_tasks=24 (a task killed before its first checkpoint legitimately restarts from initial state)"
+        },
+        {
+          "name": "node_restart_count_in_db",
+          "pass": true,
+          "detail": "p3_nodes node=p3-node-1 restart_count=1 (before=0)"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-C03-seed.json",
+        "raw/DOCKER-C03-old-leases.json",
+        "raw/DOCKER-C03-kill.txt",
+        "raw/DOCKER-C03-hold-down.json",
+        "raw/DOCKER-C03-manual-start.txt",
+        "raw/DOCKER-C03-validate.json",
+        "db/DOCKER-C03-after.json",
+        "raw/DOCKER-C03-inspect-p3docker-node-1.json",
+        "raw/DOCKER-C03-p3docker-node-1.log",
+        "raw/DOCKER-C03-p3docker-node-2.log",
+        "raw/DOCKER-C03-p3docker-node-3.log",
+        "raw/DOCKER-C03-p3docker-node-4.log",
+        "raw/DOCKER-C03-p3docker-scheduler-1.log",
+        "raw/DOCKER-C03-p3docker-scheduler-2.log",
+        "raw/DOCKER-C03-p3docker-scheduler-3.log",
+        "raw/DOCKER-C03-task-diagnostics.json",
+        "raw/DOCKER-C03-affected-tasks.json",
+        "raw/DOCKER-C03-old-token-effective-rows.json"
+      ],
+      "limitations": [
+        "Single-host Docker Desktop: node container hard kill (SIGKILL after docker update --restart=no), not host power-off. Node was held DOWN until its old leases expired, other local containers completed all taken-over tasks (checkpoint resume), and the workflow reached SUCCEEDED; only then restarted. Lease expiry/takeover uses DB-clock TTL (3000 ms). Same-host only; no multi-host claim."
+      ]
+    },
+    {
+      "id": "DOCKER-C04",
+      "name": "node-2 graceful stop (docker stop -t 1, no auto-restart) mid-workload; held DOWN until lease expiry + takeover + workflow completion; then restart -> no old-token effective rows, unique results",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:49:55.289Z",
+      "recovered_at": "2026-12-20T14:50:06.723Z",
+      "recovery_ms": 6023,
+      "command": "docker stop -t 1 p3docker-node-2; hold DOWN until TAKEOVER + workflow SUCCEEDED; docker start p3docker-node-2; verify takeovers/checkpoints/old-token effective rows 0/unique results; validate",
+      "before": {
+        "workflow_id": "rc2df-2249-c04",
+        "workflow": {
+          "status": "RUNNING",
+          "state_version": 1,
+          "finished_at": null,
+          "created_at": "2026-12-20T22:49:54.171791+08:00"
+        },
+        "counts": {
+          "total": 80,
+          "pending": 0,
+          "leased": 0,
+          "running": 80,
+          "succeeded": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 0,
+          "distinct_tasks": 0,
+          "min_token": null,
+          "max_token": null
+        },
+        "effects": {
+          "count": 0,
+          "distinct_tasks": 0
+        },
+        "checkpoints": {
+          "count": 219,
+          "tasks_with_checkpoint": 80,
+          "max_version": 4
+        },
+        "outbox": {
+          "count": 0,
+          "pending": 0,
+          "published": 0
+        },
+        "rejections": 159,
+        "events": 406,
+        "event_types": {
+          "ACQUIRED": 80,
+          "CHECKPOINT_SAVED": 219,
+          "RENEWED": 26,
+          "STARTED": 80,
+          "WORKFLOW_CREATED": 1
+        }
+      },
+      "after": {
+        "workflow_id": "rc2df-2249-c04",
+        "workflow": {
+          "status": "SUCCEEDED",
+          "state_version": 2,
+          "finished_at": "2026-12-20T22:50:00.942566+08:00",
+          "created_at": "2026-12-20T22:49:54.171791+08:00"
+        },
+        "counts": {
+          "total": 80,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 80,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 80,
+          "distinct_tasks": 80,
+          "min_token": 350,
+          "max_token": 454
+        },
+        "effects": {
+          "count": 80,
+          "distinct_tasks": 80
+        },
+        "checkpoints": {
+          "count": 1600,
+          "tasks_with_checkpoint": 80,
+          "max_version": 20
+        },
+        "outbox": {
+          "count": 81,
+          "pending": 81,
+          "published": 0
+        },
+        "rejections": 209,
+        "events": 2212,
+        "event_types": {
+          "ACQUIRED": 80,
+          "CHECKPOINT_SAVED": 1600,
+          "RENEWED": 320,
+          "RESULT_COMMITTED": 80,
+          "STARTED": 105,
+          "TAKEOVER": 25,
+          "WORKFLOW_CREATED": 1,
+          "WORKFLOW_FINALIZED": 1
+        }
+      },
+      "checks": [
+        {
+          "name": "seed_ok",
+          "pass": true,
+          "detail": "workflow=rc2df-2249-c04"
+        },
+        {
+          "name": "node2_holds_active_leases_before_stop",
+          "pass": true,
+          "detail": "active leases on p3-node-2=24 after 128 ms (of 80 seeded tasks; node-1 saturates at 25 then node-2 takes the next batch)"
+        },
+        {
+          "name": "old_active_leases_captured",
+          "pass": true,
+          "detail": "old_active_leases=25; old_fencing_tokens=375,376,377,378,379,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399"
+        },
+        {
+          "name": "node2_stopped_and_stays_exited",
+          "pass": true,
+          "detail": "stop_exit=0; state_after_stop=exited; stop_ms=1225"
+        },
+        {
+          "name": "node_held_down_until_workflow_terminal",
+          "pass": true,
+          "detail": "node_state=exited; node_stayed_exited_throughout=True; workflow_while_node_down=SUCCEEDED; held_ms=4685; old_leases=25->0"
+        },
+        {
+          "name": "lease_expiry_takeover_observed_while_node_down",
+          "pass": true,
+          "detail": "TAKEOVER_events_for_old_leases=25; LEASE_EXPIRED_events=0; old_active_leases_at_stop=25; old_active_left=0; takeover_noticed=True"
+        },
+        {
+          "name": "node_restarted_new_pid_after_takeover",
+          "pass": true,
+          "detail": "pid 11798->24246; start_exit=0; healthy=True; healthy_after_ms=11379"
+        },
+        {
+          "name": "workflow_succeeded",
+          "pass": true,
+          "detail": "status_while_down=SUCCEEDED; status_after_restart=SUCCEEDED; (workflow completed with the old node held DOWN; recovery_ms measures stop -> workflow terminal while node down)"
+        },
+        {
+          "name": "all_tasks_succeeded_no_failed",
+          "pass": true,
+          "detail": "succeeded=80/80 failed=0 pending=0 running=0 leased=0"
+        },
+        {
+          "name": "one_result_per_task_unique",
+          "pass": true,
+          "detail": "results=80 distinct_result_tasks=80"
+        },
+        {
+          "name": "one_effect_per_task_unique",
+          "pass": true,
+          "detail": "effects=80 distinct_effect_tasks=80"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        },
+        {
+          "name": "lease_expiry_and_takeover_events",
+          "pass": true,
+          "detail": "TAKEOVER=25 (old_active_leases=25); LEASE_EXPIRED=; ACQUIRED=80; RENEWED=320; CHECKPOINT_SAVED=1600"
+        },
+        {
+          "name": "old_active_tasks_all_completed_once",
+          "pass": true,
+          "detail": "old_active_leases=25; completed_with_one_result_one_effect=25; completed_before_stop_under_old_token=0"
+        },
+        {
+          "name": "affected_tasks_taken_over_with_higher_fence",
+          "pass": true,
+          "detail": "old_active_leases=25; takeover_events=25; higher_fence_one_result=25; higher_fence_any=25; completed_before_stop=0"
+        },
+        {
+          "name": "old_node_old_token_effective_rows_zero",
+          "pass": true,
+          "detail": "results_by_old_node=0; effects_by_old_node=0; old_token_results=0; old_token_effects=0; result_owners=[{\"node\":\"p3-node-1\",\"results\":50},{\"node\":\"p3-node-3\",\"results\":25},{\"node\":\"p3-node-4\",\"results\":5}]"
+        },
+        {
+          "name": "checkpoint_resume_on_takeover",
+          "pass": true,
+          "detail": "taken_over_tasks_with_checkpoint_version>=1_and_result=25/25; checkpoints_written_by_other_nodes=1349; checkpoint_tasks=80 (a task stopped before its first checkpoint legitimately restarts from initial state)"
+        },
+        {
+          "name": "node_restart_count_in_db",
+          "pass": true,
+          "detail": "p3_nodes node=p3-node-2 restart_count=1 (before=0)"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-C04-seed.json",
+        "raw/DOCKER-C04-old-leases.json",
+        "raw/DOCKER-C04-stop.txt",
+        "raw/DOCKER-C04-hold-down.json",
+        "raw/DOCKER-C04-stop-start.txt",
+        "raw/DOCKER-C04-validate.json",
+        "db/DOCKER-C04-after.json",
+        "raw/DOCKER-C04-inspect-p3docker-node-2.json",
+        "raw/DOCKER-C04-p3docker-node-2.log",
+        "raw/DOCKER-C04-p3docker-node-1.log",
+        "raw/DOCKER-C04-p3docker-node-3.log",
+        "raw/DOCKER-C04-p3docker-node-4.log",
+        "raw/DOCKER-C04-p3docker-scheduler-1.log",
+        "raw/DOCKER-C04-p3docker-scheduler-2.log",
+        "raw/DOCKER-C04-p3docker-scheduler-3.log",
+        "raw/DOCKER-C04-task-diagnostics.json",
+        "raw/DOCKER-C04-affected-tasks.json",
+        "raw/DOCKER-C04-old-token-effective-rows.json"
+      ],
+      "limitations": [
+        "Single-host Docker Desktop; graceful-request stop (docker stop -t 1 = SIGTERM; the runtime does not implement SIGTERM drain, so in-flight steps are interrupted) with the node held DOWN until lease expiry/takeover/workflow completion; only then restarted. No auto-restart (manual docker stop under unless-stopped). Same-host only; no multi-host claim."
+      ]
+    },
+    {
+      "id": "DOCKER-LEASE01",
+      "name": "stale lease takeover: old fencing token result/effect attempts rejected; new owner commits; no old-token effective rows",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:50:14.056Z",
+      "recovered_at": "2026-12-20T14:50:15.299Z",
+      "recovery_ms": 1243,
+      "command": "p3-docker-tools fault-stale --task-id rc2df-2249-lease01 --ttl-ms 600",
+      "before": {
+        "captured_at": "2026-12-20T22:50:11.841602+08:00",
+        "counter": 454,
+        "tasks": {
+          "total": 403,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 403,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "workflows": {
+          "total": 10,
+          "running": 0,
+          "succeeded": 10,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": 403,
+        "effects": 403,
+        "checkpoints": 4338,
+        "leases": {
+          "total": 403,
+          "active": 0,
+          "expired": 403,
+          "released": 0
+        },
+        "outbox": {
+          "total": 413,
+          "pending": 413,
+          "published": 0
+        },
+        "rejections": 810,
+        "events": 6643,
+        "schedulers": [
+          {
+            "id": "p3-scheduler-1",
+            "status": "ACTIVE",
+            "restart_count": 2,
+            "boot_id": "e71d552c-f90e-4d9b-b7c4-af7f990928ff",
+            "last_seen_at": "2026-12-20T22:50:11.831045+08:00"
+          },
+          {
+            "id": "p3-scheduler-2",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "d49ffecc-60fb-4653-bbcf-11130f135c2d",
+            "last_seen_at": "2026-12-20T22:50:11.726228+08:00"
+          },
+          {
+            "id": "p3-scheduler-3",
+            "status": "ACTIVE",
+            "restart_count": 2,
+            "boot_id": "4f95babd-2b66-4163-b6b9-201d16227a16",
+            "last_seen_at": "2026-12-20T22:50:11.647993+08:00"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "p3-node-1",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+            "last_seen_at": "2026-12-20T22:50:11.660909+08:00"
+          },
+          {
+            "node_id": "p3-node-2",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+            "last_seen_at": "2026-12-20T22:50:11.542847+08:00"
+          },
+          {
+            "node_id": "p3-node-3",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+            "last_seen_at": "2026-12-20T22:50:11.543567+08:00"
+          },
+          {
+            "node_id": "p3-node-4",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+            "last_seen_at": "2026-12-20T22:50:11.54287+08:00"
+          }
+        ]
+      },
+      "after": {
+        "captured_at": "2026-12-20T22:50:21.456041+08:00",
+        "counter": 456,
+        "tasks": {
+          "total": 404,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 404,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "workflows": {
+          "total": 11,
+          "running": 0,
+          "succeeded": 11,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": 404,
+        "effects": 404,
+        "checkpoints": 4338,
+        "leases": {
+          "total": 404,
+          "active": 0,
+          "expired": 404,
+          "released": 0
+        },
+        "outbox": {
+          "total": 415,
+          "pending": 415,
+          "published": 0
+        },
+        "rejections": 813,
+        "events": 6653,
+        "schedulers": [
+          {
+            "id": "p3-scheduler-1",
+            "status": "ACTIVE",
+            "restart_count": 3,
+            "boot_id": "1838e7fe-3c2e-4253-8b48-3390953b7f8b",
+            "last_seen_at": "2026-12-20T22:50:21.240526+08:00"
+          },
+          {
+            "id": "p3-scheduler-2",
+            "status": "ACTIVE",
+            "restart_count": 2,
+            "boot_id": "fb695e8f-e0fd-4d8b-90de-27d1235fedad",
+            "last_seen_at": "2026-12-20T22:50:21.361267+08:00"
+          },
+          {
+            "id": "p3-scheduler-3",
+            "status": "ACTIVE",
+            "restart_count": 3,
+            "boot_id": "9c4974b4-cacb-40b3-a223-e72e5eb985d4",
+            "last_seen_at": "2026-12-20T22:50:21.179538+08:00"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "p3-node-1",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+            "last_seen_at": "2026-12-20T22:50:21.39243+08:00"
+          },
+          {
+            "node_id": "p3-node-2",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+            "last_seen_at": "2026-12-20T22:50:21.296454+08:00"
+          },
+          {
+            "node_id": "p3-node-3",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+            "last_seen_at": "2026-12-20T22:50:21.297456+08:00"
+          },
+          {
+            "node_id": "p3-node-4",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+            "last_seen_at": "2026-12-20T22:50:21.296818+08:00"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "tools_fault_stale_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True"
+        },
+        {
+          "name": "new_owner_has_higher_fencing_token",
+          "pass": true,
+          "detail": "old_token=455 new_token=456"
+        },
+        {
+          "name": "old_result_attempt_rejected",
+          "pass": true,
+          "detail": "outcome=rejected; error_kind=fencing_rejected"
+        },
+        {
+          "name": "old_effect_attempt_rejected",
+          "pass": true,
+          "detail": "outcome=rejected; error_kind=lease_lost"
+        },
+        {
+          "name": "old_token_effective_rows_zero",
+          "pass": true,
+          "detail": "result_effective_rows=0; effect_effective_rows=0"
+        },
+        {
+          "name": "one_result_one_effect_in_db",
+          "pass": true,
+          "detail": "results=1; effects=1"
+        },
+        {
+          "name": "db_stale_token_rejections_recorded",
+          "pass": true,
+          "detail": "result_commit_rejections=1; effect_commit_rejections=2; all_rejections=3"
+        },
+        {
+          "name": "effective_result_uses_new_token",
+          "pass": true,
+          "detail": "new_token=456; lease_rows=1"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-LEASE01-schedulers-paused.txt",
+        "raw/DOCKER-LEASE01-fault-stale.json",
+        "raw/DOCKER-LEASE01-fault-stale.stderr.txt",
+        "raw/DOCKER-LEASE01-schedulers-resumed.txt",
+        "raw/DOCKER-LEASE01-schedulers-resume-state.json",
+        "raw/DOCKER-LEASE01-diagnostics.json",
+        "raw/DOCKER-LEASE01-rejections.json",
+        "db/DOCKER-LEASE01-after.json",
+        "raw/DOCKER-LEASE01-validate.json"
+      ],
+      "limitations": [
+        "Local DB-authoritative lease/fence probe inside containerized PG; single host; old-owner attempt is a deliberate stale-token call, not a multi-host split-brain."
+      ]
+    },
+    {
+      "id": "DOCKER-LEASE02",
+      "name": "concurrent lease acquire race (24 contenders): exactly one winner, monotonic tokens, one result/effect",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:50:24.908Z",
+      "recovered_at": "2026-12-20T14:50:25.548Z",
+      "recovery_ms": 640,
+      "command": "p3-docker-tools fault-race --task-id rc2df-2249-lease02 --contenders 24 --ttl-ms 5000",
+      "before": {
+        "captured_at": "2026-12-20T22:50:22.636511+08:00",
+        "counter": 456,
+        "tasks": {
+          "total": 404,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 404,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "workflows": {
+          "total": 11,
+          "running": 0,
+          "succeeded": 11,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": 404,
+        "effects": 404,
+        "checkpoints": 4338,
+        "leases": {
+          "total": 404,
+          "active": 0,
+          "expired": 404,
+          "released": 0
+        },
+        "outbox": {
+          "total": 415,
+          "pending": 415,
+          "published": 0
+        },
+        "rejections": 813,
+        "events": 6653,
+        "schedulers": [
+          {
+            "id": "p3-scheduler-1",
+            "status": "ACTIVE",
+            "restart_count": 3,
+            "boot_id": "1838e7fe-3c2e-4253-8b48-3390953b7f8b",
+            "last_seen_at": "2026-12-20T22:50:22.452194+08:00"
+          },
+          {
+            "id": "p3-scheduler-2",
+            "status": "ACTIVE",
+            "restart_count": 2,
+            "boot_id": "fb695e8f-e0fd-4d8b-90de-27d1235fedad",
+            "last_seen_at": "2026-12-20T22:50:22.574365+08:00"
+          },
+          {
+            "id": "p3-scheduler-3",
+            "status": "ACTIVE",
+            "restart_count": 3,
+            "boot_id": "9c4974b4-cacb-40b3-a223-e72e5eb985d4",
+            "last_seen_at": "2026-12-20T22:50:22.392297+08:00"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "p3-node-1",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+            "last_seen_at": "2026-12-20T22:50:22.612181+08:00"
+          },
+          {
+            "node_id": "p3-node-2",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+            "last_seen_at": "2026-12-20T22:50:22.517325+08:00"
+          },
+          {
+            "node_id": "p3-node-3",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+            "last_seen_at": "2026-12-20T22:50:22.51953+08:00"
+          },
+          {
+            "node_id": "p3-node-4",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+            "last_seen_at": "2026-12-20T22:50:22.51808+08:00"
+          }
+        ]
+      },
+      "after": {
+        "captured_at": "2026-12-20T22:50:31.627505+08:00",
+        "counter": 457,
+        "tasks": {
+          "total": 405,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 405,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "workflows": {
+          "total": 12,
+          "running": 0,
+          "succeeded": 12,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": 405,
+        "effects": 405,
+        "checkpoints": 4338,
+        "leases": {
+          "total": 405,
+          "active": 0,
+          "expired": 405,
+          "released": 0
+        },
+        "outbox": {
+          "total": 417,
+          "pending": 417,
+          "published": 0
+        },
+        "rejections": 836,
+        "events": 6661,
+        "schedulers": [
+          {
+            "id": "p3-scheduler-1",
+            "status": "ACTIVE",
+            "restart_count": 4,
+            "boot_id": "1469a6c9-6fc6-4e87-bb76-fe0668f660d5",
+            "last_seen_at": "2026-12-20T22:50:31.473764+08:00"
+          },
+          {
+            "id": "p3-scheduler-2",
+            "status": "ACTIVE",
+            "restart_count": 3,
+            "boot_id": "a201388a-86ac-4d03-a2ac-845e82255313",
+            "last_seen_at": "2026-12-20T22:50:31.603895+08:00"
+          },
+          {
+            "id": "p3-scheduler-3",
+            "status": "ACTIVE",
+            "restart_count": 4,
+            "boot_id": "e8fc27ad-3bb2-4a2a-a7f2-499a940b3168",
+            "last_seen_at": "2026-12-20T22:50:31.416517+08:00"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "p3-node-1",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+            "last_seen_at": "2026-12-20T22:50:31.425913+08:00"
+          },
+          {
+            "node_id": "p3-node-2",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+            "last_seen_at": "2026-12-20T22:50:31.360526+08:00"
+          },
+          {
+            "node_id": "p3-node-3",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+            "last_seen_at": "2026-12-20T22:50:31.362365+08:00"
+          },
+          {
+            "node_id": "p3-node-4",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+            "last_seen_at": "2026-12-20T22:50:31.360527+08:00"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "tools_fault_race_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True"
+        },
+        {
+          "name": "exactly_one_winner",
+          "pass": true,
+          "detail": "grants=1 unique_owner=1 unique_lease=1 contenders=24"
+        },
+        {
+          "name": "tokens_monotonic",
+          "pass": true,
+          "detail": "token_monotonic=True; tokens=457"
+        },
+        {
+          "name": "winner_committed_one_result_one_effect",
+          "pass": true,
+          "detail": "winner_committed=True result_row_count=1 effect_row_count=1"
+        },
+        {
+          "name": "db_one_lease_one_result_one_effect",
+          "pass": true,
+          "detail": "lease_rows=1 results=1 effects=1"
+        },
+        {
+          "name": "losers_rejected_and_recorded",
+          "pass": true,
+          "detail": "tool_acquire_rejections=23; db_rejections=23"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-LEASE02-schedulers-paused.txt",
+        "raw/DOCKER-LEASE02-fault-race.json",
+        "raw/DOCKER-LEASE02-fault-race.stderr.txt",
+        "raw/DOCKER-LEASE02-schedulers-resumed.txt",
+        "raw/DOCKER-LEASE02-schedulers-resume-state.json",
+        "raw/DOCKER-LEASE02-diagnostics.json",
+        "db/DOCKER-LEASE02-after.json",
+        "raw/DOCKER-LEASE02-validate.json",
+        "raw/DOCKER-LEASE02-rejections.json"
+      ],
+      "limitations": [
+        "24 concurrent acquire calls from one p3-tools process against same-host PG; validates DB transactional fencing, not multi-host clock skew."
+      ]
+    },
+    {
+      "id": "DOCKER-LEASE03",
+      "name": "lease expiry + takeover: checkpoint loaded, chain resumed and committed; old-token checkpoint save rejected (schedulers paused around the probe)",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:50:35.318Z",
+      "recovered_at": "2026-12-20T14:50:36.558Z",
+      "recovery_ms": 1240,
+      "command": "Pause-Schedulers (docker stop -t 1, verified exited); p3-docker-tools fault-takeover --task-id rc2df-2249-lease03 --ttl-ms 600; Resume-Schedulers (verified healthy); validate",
+      "before": {
+        "captured_at": "2026-12-20T22:50:32.886956+08:00",
+        "counter": 457,
+        "tasks": {
+          "total": 405,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 405,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "workflows": {
+          "total": 12,
+          "running": 0,
+          "succeeded": 12,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": 405,
+        "effects": 405,
+        "checkpoints": 4338,
+        "leases": {
+          "total": 405,
+          "active": 0,
+          "expired": 405,
+          "released": 0
+        },
+        "outbox": {
+          "total": 417,
+          "pending": 417,
+          "published": 0
+        },
+        "rejections": 836,
+        "events": 6661,
+        "schedulers": [
+          {
+            "id": "p3-scheduler-1",
+            "status": "ACTIVE",
+            "restart_count": 4,
+            "boot_id": "1469a6c9-6fc6-4e87-bb76-fe0668f660d5",
+            "last_seen_at": "2026-12-20T22:50:32.690727+08:00"
+          },
+          {
+            "id": "p3-scheduler-2",
+            "status": "ACTIVE",
+            "restart_count": 3,
+            "boot_id": "a201388a-86ac-4d03-a2ac-845e82255313",
+            "last_seen_at": "2026-12-20T22:50:32.817784+08:00"
+          },
+          {
+            "id": "p3-scheduler-3",
+            "status": "ACTIVE",
+            "restart_count": 4,
+            "boot_id": "e8fc27ad-3bb2-4a2a-a7f2-499a940b3168",
+            "last_seen_at": "2026-12-20T22:50:32.628121+08:00"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "p3-node-1",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+            "last_seen_at": "2026-12-20T22:50:32.643497+08:00"
+          },
+          {
+            "node_id": "p3-node-2",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+            "last_seen_at": "2026-12-20T22:50:32.58384+08:00"
+          },
+          {
+            "node_id": "p3-node-3",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+            "last_seen_at": "2026-12-20T22:50:32.585399+08:00"
+          },
+          {
+            "node_id": "p3-node-4",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+            "last_seen_at": "2026-12-20T22:50:32.583817+08:00"
+          }
+        ]
+      },
+      "after": {
+        "captured_at": "2026-12-20T22:50:42.794922+08:00",
+        "counter": 459,
+        "tasks": {
+          "total": 406,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 406,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "workflows": {
+          "total": 13,
+          "running": 0,
+          "succeeded": 13,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": 406,
+        "effects": 406,
+        "checkpoints": 4340,
+        "leases": {
+          "total": 406,
+          "active": 0,
+          "expired": 406,
+          "released": 0
+        },
+        "outbox": {
+          "total": 419,
+          "pending": 419,
+          "published": 0
+        },
+        "rejections": 837,
+        "events": 6673,
+        "schedulers": [
+          {
+            "id": "p3-scheduler-1",
+            "status": "ACTIVE",
+            "restart_count": 5,
+            "boot_id": "d6980950-9e1c-46bc-abb1-da13515b5e91",
+            "last_seen_at": "2026-12-20T22:50:42.517518+08:00"
+          },
+          {
+            "id": "p3-scheduler-2",
+            "status": "ACTIVE",
+            "restart_count": 4,
+            "boot_id": "43146788-bf08-4965-afe2-84cad30cbc96",
+            "last_seen_at": "2026-12-20T22:50:42.644583+08:00"
+          },
+          {
+            "id": "p3-scheduler-3",
+            "status": "ACTIVE",
+            "restart_count": 5,
+            "boot_id": "4e2a949c-97cd-4243-a2d1-bae51a7948fa",
+            "last_seen_at": "2026-12-20T22:50:42.788663+08:00"
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "p3-node-1",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+            "last_seen_at": "2026-12-20T22:50:42.68777+08:00"
+          },
+          {
+            "node_id": "p3-node-2",
+            "status": "ACTIVE",
+            "restart_count": 1,
+            "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+            "last_seen_at": "2026-12-20T22:50:42.649801+08:00"
+          },
+          {
+            "node_id": "p3-node-3",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+            "last_seen_at": "2026-12-20T22:50:42.647997+08:00"
+          },
+          {
+            "node_id": "p3-node-4",
+            "status": "ACTIVE",
+            "restart_count": 0,
+            "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+            "last_seen_at": "2026-12-20T22:50:42.650876+08:00"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "name": "schedulers_paused_before_probe",
+          "pass": true,
+          "detail": "Pause-Schedulers: docker stop -t 1 all 3 schedulers; all exited and stayed exited=True"
+        },
+        {
+          "name": "tools_fault_takeover_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True; tool checks passed=15/15"
+        },
+        {
+          "name": "checkpoint_resumed_and_output_matches_pure",
+          "pass": true,
+          "detail": "resumed=True; output_matches_pure=True; version=2; step=2"
+        },
+        {
+          "name": "old_token_checkpoint_save_rejected",
+          "pass": true,
+          "detail": "outcome=rejected; reason=stale_fencing_token; error_kind=fencing_rejected"
+        },
+        {
+          "name": "old_token_checkpoint_rejection_recorded",
+          "pass": true,
+          "detail": "checkpoint_save/stale rejection rows=1; all=1"
+        },
+        {
+          "name": "db_checkpoint_chain_multiversion",
+          "pass": true,
+          "detail": "checkpoint_versions=2; lease_generations=2; lease_status=EXPIRED; results=1; effects=1"
+        },
+        {
+          "name": "one_result_one_effect",
+          "pass": true,
+          "detail": "results=1; effects=1"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        },
+        {
+          "name": "schedulers_resumed_after_probe",
+          "pass": true,
+          "detail": "all 3 schedulers restarted and healthy=True"
+        },
+        {
+          "name": "task_not_stolen_by_real_scheduler",
+          "pass": true,
+          "detail": "status=SUCCEEDED; token=459==tool new token 459; attempt=2; checkpoints=2; lease_rows=1"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-LEASE03-schedulers-paused.txt",
+        "raw/DOCKER-LEASE03-schedulers-before-probe.json",
+        "raw/DOCKER-LEASE03-fault-takeover.json",
+        "raw/DOCKER-LEASE03-fault-takeover.stderr.txt",
+        "raw/DOCKER-LEASE03-schedulers-resumed.txt",
+        "raw/DOCKER-LEASE03-schedulers-resume-state.json",
+        "raw/DOCKER-LEASE03-diagnostics.json",
+        "raw/DOCKER-LEASE03-rejections.json",
+        "db/DOCKER-LEASE03-after.json",
+        "raw/DOCKER-LEASE03-validate.json"
+      ],
+      "limitations": [
+        "Same-host DB-authoritative takeover probe; all 3 real schedulers paused (docker stop -t 1, verified exited) for the probe window so they cannot claim the probe task; resumed and verified healthy afterwards. No multi-host claim."
+      ]
+    },
+    {
+      "id": "DOCKER-CHK01",
+      "name": "checkpoint corruption fail-closed (deterministic): schedulers paused; task RUNNING on current checkpoint; owner restart=no + stopped; CURRENT checkpoint corrupted; takeover by another node fails closed checkpoint_corrupt -> task FAILED, 0 result/effect; owner kept DOWN through takeover; corrupt blob isolated",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "FAIL",
+      "passed": false,
+      "injected_at": "2026-12-20T14:50:45.754Z",
+      "recovered_at": "2026-12-20T14:50:58.599Z",
+      "recovery_ms": 12845,
+      "command": "seed single checkpointable task (20 steps); wait RUNNING cpv>=3; docker stop -t 1 schedulers (verify exited); docker update --restart=no <owner>; docker stop -t 1 <owner>; confirm task RUNNING + current checkpoint stable; p3-docker-tools corrupt-checkpoint --task-id <tid>; wait lease expiry; docker start schedulers (owner kept stopped); wait workflow FAILED; restore owner restart policy + start owner; follow-up workflow; validate",
+      "before": {
+        "workflow_id": "rc2df-2249-chk01",
+        "workflow": {
+          "status": "RUNNING",
+          "state_version": 1,
+          "finished_at": null,
+          "created_at": "2026-12-20T22:50:44.536388+08:00"
+        },
+        "counts": {
+          "total": 1,
+          "pending": 0,
+          "leased": 0,
+          "running": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 0,
+          "distinct_tasks": 0,
+          "min_token": null,
+          "max_token": null
+        },
+        "effects": {
+          "count": 0,
+          "distinct_tasks": 0
+        },
+        "checkpoints": {
+          "count": 3,
+          "tasks_with_checkpoint": 1,
+          "max_version": 3
+        },
+        "outbox": {
+          "count": 0,
+          "pending": 0,
+          "published": 0
+        },
+        "rejections": 0,
+        "events": 7,
+        "event_types": {
+          "ACQUIRED": 1,
+          "CHECKPOINT_SAVED": 3,
+          "RENEWED": 1,
+          "STARTED": 1,
+          "WORKFLOW_CREATED": 1
+        }
+      },
+      "after": {
+        "workflow_id": "rc2df-2249-chk01",
+        "workflow": {
+          "status": "FAILED",
+          "state_version": 2,
+          "finished_at": "2026-12-20T22:50:52.707835+08:00",
+          "created_at": "2026-12-20T22:50:44.536388+08:00"
+        },
+        "counts": {
+          "total": 1,
+          "pending": 0,
+          "leased": 0,
+          "running": 0,
+          "succeeded": 0,
+          "failed": 1,
+          "cancelled": 0
+        },
+        "results": {
+          "count": 0,
+          "distinct_tasks": 0,
+          "min_token": null,
+          "max_token": null
+        },
+        "effects": {
+          "count": 0,
+          "distinct_tasks": 0
+        },
+        "checkpoints": {
+          "count": 17,
+          "tasks_with_checkpoint": 1,
+          "max_version": 17
+        },
+        "outbox": {
+          "count": 1,
+          "pending": 1,
+          "published": 0
+        },
+        "rejections": 1,
+        "events": 30,
+        "event_types": {
+          "WORKFLOW_CREATED": 1,
+          "RENEWED": 6,
+          "ACQUIRED": 1,
+          "TAKEOVER": 1,
+          "STARTED": 2,
+          "WORKFLOW_FINALIZED": 1,
+          "TASK_FAILED": 1,
+          "CHECKPOINT_SAVED": 17
+        }
+      },
+      "checks": [
+        {
+          "name": "seed_ok",
+          "pass": true,
+          "detail": "workflow=rc2df-2249-chk01"
+        },
+        {
+          "name": "task_checkpointed_before_corruption",
+          "pass": true,
+          "detail": "status=RUNNING; checkpoint_version=3; owner_node=p3-node-1; wait_ms=740"
+        },
+        {
+          "name": "schedulers_paused_verified_exited",
+          "pass": true,
+          "detail": "all 3 schedulers docker stop -t 1; exited and stayed exited (no auto-restart)=True; elapsed_ms=2247"
+        },
+        {
+          "name": "owner_stopped_restart_policy_disabled",
+          "pass": true,
+          "detail": "update_exit=0; stop_exit=0; state_after_stop=exited; restart_policy=no; old_pid=21660"
+        },
+        {
+          "name": "task_running_current_checkpoint_pointer_stable",
+          "pass": true,
+          "detail": "task_status=RUNNING->RUNNING; current_checkpoint_id=0b6f54b4-67cf-4230-bd22-1eaace8e5f4d==0b6f54b4-67cf-4230-bd22-1eaace8e5f4d; current_checkpoint_version=17==17; blob_sha256_unchanged=True; blob_content_unchanged=True; owner_state=exited; owner_policy=no; db_lease_status=ACTIVE"
+        },
+        {
+          "name": "corrupt_checkpoint_tool_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True; tool checks passed=6/6"
+        },
+        {
+          "name": "corrupt_target_is_the_stable_current_checkpoint",
+          "pass": true,
+          "detail": "tool checkpoint_id=0b6f54b4-67cf-4230-bd22-1eaace8e5f4d/v17 == pre-tamper current 0b6f54b4-67cf-4230-bd22-1eaace8e5f4d/v17; task current pointer unchanged=True; task_status=RUNNING; owner_state=exited"
+        },
+        {
+          "name": "blob_content_changed_metadata_sha_unchanged",
+          "pass": true,
+          "detail": "content_changed=True; blob_content_sha256_unchanged=True; metadata_state_digest=63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b==old blob sha 63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b; old_sha256->new_sha256=63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b->5bfcbc65ec57983ec8a46076645d71c52a7dcb93d52bb271e3f9a581c54e9c84; sha256(content)!=metadata (corrupt)"
+        },
+        {
+          "name": "owner_kept_down_while_lease_expired",
+          "pass": true,
+          "detail": "owner_state=exited; owner_policy=no; waited_ms=1095; db_now_ms=1797778252361 > lease_until_ms=1797778251809; task_status=RUNNING; lease_status=ACTIVE"
+        },
+        {
+          "name": "schedulers_restarted_owner_kept_down",
+          "pass": true,
+          "detail": "schedulers_healthy=True; start_exit=0; owner_state_during_takeover=exited; owner_policy=no; restarted_after_ms=7252"
+        },
+        {
+          "name": "task_failed_closed",
+          "pass": true,
+          "detail": "status=FAILED; last_error=checkpoint_corrupt; attempt=2; fencing_token=461; checkpoint_version=17"
+        },
+        {
+          "name": "workflow_failed",
+          "pass": true,
+          "detail": "status=FAILED; wait_ms=94"
+        },
+        {
+          "name": "no_result_no_effect",
+          "pass": true,
+          "detail": "task results=0; effects=0; workflow results=0; effects=0"
+        },
+        {
+          "name": "checkpoint_load_rejection_checkpoint_corrupt",
+          "pass": true,
+          "detail": "checkpoint_load/checkpoint_corrupt rejections=1; all rejections=1; ops=checkpoint_load:checkpoint_corrupt:p3-node-2"
+        },
+        {
+          "name": "node_logs_show_checkpoint_load_failed_corrupt",
+          "pass": true,
+          "detail": "checkpoint_load_failed_with_checkpoint_corrupt=True; checkpoint_loaded_seen=False (the current checkpoint was corrupt, so takeover must fail closed with NO successful resume); fail_reason_seen=True"
+        },
+        {
+          "name": "tools_validate_reports_failure_not_success",
+          "pass": true,
+          "detail": "exit=1 ok=False; failed_checks=checkpoint_chains_valid"
+        },
+        {
+          "name": "corrupt_checkpoint_isolated_to_failed_task_preserved",
+          "pass": false,
+          "detail": "failed_tasks before=0 after=1 newly_failed=rc2df-2249-chk01-task-001; corrupt_checkpoint_task= status=; corrupt_blob_rows=; sha_mismatch_rows=; task_checkpoint_count===17; failed_workflows=; task_workflow_status="
+        },
+        {
+          "name": "owner_node_restored_healthy",
+          "pass": true,
+          "detail": "container=p3docker-node-1; policy_restored=unless-stopped; healthy=True; healthy_ms=5285"
+        },
+        {
+          "name": "fresh_followup_workflow_passes",
+          "pass": true,
+          "detail": "followup=SUCCEEDED; seed_ok=True; exit=0; ok=True"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-CHK01-seed.json",
+        "raw/DOCKER-CHK01-checkpoint-initial.json",
+        "raw/DOCKER-CHK01-schedulers-paused.txt",
+        "raw/DOCKER-CHK01-owner-stopped.txt",
+        "raw/DOCKER-CHK01-checkpoint-before.json",
+        "raw/DOCKER-CHK01-corrupt-checkpoint.json",
+        "raw/DOCKER-CHK01-corrupt-checkpoint.stderr.txt",
+        "raw/DOCKER-CHK01-checkpoint-after.json",
+        "raw/DOCKER-CHK01-pre-takeover.json",
+        "raw/DOCKER-CHK01-schedulers-started.txt",
+        "raw/DOCKER-CHK01-diagnostics.json",
+        "raw/DOCKER-CHK01-rejections.json",
+        "db/DOCKER-CHK01-after.json",
+        "raw/DOCKER-CHK01-p3docker-node-1.log",
+        "raw/DOCKER-CHK01-p3docker-node-2.log",
+        "raw/DOCKER-CHK01-p3docker-node-3.log",
+        "raw/DOCKER-CHK01-p3docker-node-4.log",
+        "raw/DOCKER-CHK01-p3docker-scheduler-1.log",
+        "raw/DOCKER-CHK01-p3docker-scheduler-2.log",
+        "raw/DOCKER-CHK01-p3docker-scheduler-3.log",
+        "raw/DOCKER-CHK01-validate.json",
+        "raw/DOCKER-CHK01-task-log-lines.txt",
+        "raw/DOCKER-CHK01-corrupt-isolation.json",
+        "raw/DOCKER-CHK01-owner-restored.txt",
+        "raw/DOCKER-CHK01-followup-validate.json",
+        "raw/DOCKER-CHK01-failclosed-case.json"
+      ],
+      "limitations": [
+        "Single-host Docker desktop; node stop is a process stop, not host failure. Schedulers were stopped briefly (docker stop -t 1) only to hold a deterministic tamper window; the owner node was held DOWN (restart policy no) through lease expiry and takeover so the other node had to load the corrupted CURRENT checkpoint. Checkpoint blob content was tampered while metadata/content_sha256 stayed unchanged; fail-closed verified end-to-end by a real node takeover. Only this unique task/workflow ends FAILED by design (0 result/effect); the corrupt blob is preserved (never deleted) and belongs only to that FAILED task; no other existing task/workflow is corrupted or failed."
+      ],
+      "case": {
+        "fault_id": "DOCKER-CHK01",
+        "target_task_id": "rc2df-2249-chk01-task-001",
+        "target_workflow_id": "rc2df-2249-chk01",
+        "followup_workflow_id": "rc2df-2249-chk01-followup",
+        "task_status": "FAILED",
+        "task_last_error": "checkpoint_corrupt",
+        "task_attempt": 2,
+        "task_fencing_token": 461,
+        "failed_task_ids_after": [
+          "rc2df-2249-chk01-task-001"
+        ],
+        "failed_tasks_before": 0,
+        "failed_tasks_after": 1,
+        "checkpoint": {
+          "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+          "checkpoint_version": 17,
+          "state_digest_sha256": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+          "old_sha256": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+          "new_sha256": "5bfcbc65ec57983ec8a46076645d71c52a7dcb93d52bb271e3f9a581c54e9c84"
+        },
+        "rejection": [
+          {
+            "operation": "checkpoint_load",
+            "reason": "checkpoint_corrupt",
+            "token": 461,
+            "owner": "agent-p3-node-2-000",
+            "node": "p3-node-2",
+            "occurred_at": "2026-12-20T22:50:52.701783+08:00"
+          }
+        ],
+        "results": 0,
+        "effects": 0,
+        "workflow_status": "FAILED",
+        "isolated_to_failed_task": false,
+        "corrupt_blob_preserved": false,
+        "evidence_files": [
+          "raw/DOCKER-CHK01-diagnostics.json",
+          "raw/DOCKER-CHK01-rejections.json",
+          "raw/DOCKER-CHK01-corrupt-checkpoint.json",
+          "raw/DOCKER-CHK01-corrupt-isolation.json",
+          "raw/DOCKER-CHK01-checkpoint-before.json",
+          "raw/DOCKER-CHK01-checkpoint-after.json",
+          "raw/DOCKER-CHK01-owner-stopped.txt",
+          "raw/DOCKER-CHK01-validate.json",
+          "db/DOCKER-CHK01-after.json"
+        ]
+      },
+      "target_task_id": "rc2df-2249-chk01-task-001",
+      "target_workflow_id": "rc2df-2249-chk01"
+    },
+    {
+      "id": "DOCKER-OUTBOX01",
+      "name": "outbox pending/published audit + simulated relay: crash-before-ack then redelivery, no row loss/dup",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "PASS",
+      "passed": true,
+      "injected_at": "2026-12-20T14:51:10.182Z",
+      "recovered_at": "2026-12-20T14:51:10.507Z",
+      "recovery_ms": 325,
+      "command": "seed workflow; inspect p3_outbox; SQL simulated relay on this workflow's rows only (mark attempts/published); verify row count/event ids",
+      "before": {
+        "outbox_rows": 13,
+        "pending": 13,
+        "published": 0,
+        "global": {
+          "captured_at": "2026-12-20T22:51:09.940147+08:00",
+          "counter": 481,
+          "tasks": {
+            "total": 427,
+            "pending": 0,
+            "leased": 0,
+            "running": 0,
+            "succeeded": 426,
+            "failed": 1,
+            "cancelled": 0
+          },
+          "workflows": {
+            "total": 16,
+            "running": 0,
+            "succeeded": 15,
+            "failed": 1,
+            "cancelled": 0
+          },
+          "results": 426,
+          "effects": 426,
+          "checkpoints": 4417,
+          "leases": {
+            "total": 427,
+            "active": 0,
+            "expired": 427,
+            "released": 0
+          },
+          "outbox": {
+            "total": 442,
+            "pending": 442,
+            "published": 0
+          },
+          "rejections": 871,
+          "events": 6833,
+          "schedulers": [
+            {
+              "id": "p3-scheduler-1",
+              "status": "ACTIVE",
+              "restart_count": 6,
+              "boot_id": "67fc5709-7fb8-4da7-9ce3-251447121359",
+              "last_seen_at": "2026-12-20T22:51:09.907172+08:00"
+            },
+            {
+              "id": "p3-scheduler-2",
+              "status": "ACTIVE",
+              "restart_count": 5,
+              "boot_id": "0b296730-96a3-40ea-b5c4-e7da4f895f32",
+              "last_seen_at": "2026-12-20T22:51:09.788272+08:00"
+            },
+            {
+              "id": "p3-scheduler-3",
+              "status": "ACTIVE",
+              "restart_count": 6,
+              "boot_id": "2b143f65-a22b-419e-8259-b650b5dd7f13",
+              "last_seen_at": "2026-12-20T22:51:09.647862+08:00"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "p3-node-1",
+              "status": "ACTIVE",
+              "restart_count": 2,
+              "boot_id": "f6f49be2-efe0-44fc-b9ad-213803adc3ed",
+              "last_seen_at": "2026-12-20T22:51:09.726063+08:00"
+            },
+            {
+              "node_id": "p3-node-2",
+              "status": "ACTIVE",
+              "restart_count": 1,
+              "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+              "last_seen_at": "2026-12-20T22:51:09.802425+08:00"
+            },
+            {
+              "node_id": "p3-node-3",
+              "status": "ACTIVE",
+              "restart_count": 0,
+              "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+              "last_seen_at": "2026-12-20T22:51:09.804476+08:00"
+            },
+            {
+              "node_id": "p3-node-4",
+              "status": "ACTIVE",
+              "restart_count": 0,
+              "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+              "last_seen_at": "2026-12-20T22:51:09.801376+08:00"
+            }
+          ]
+        }
+      },
+      "after": {
+        "outbox_rows": 13,
+        "pending": 0,
+        "published": 13,
+        "attempts_sum": 15.0,
+        "global": {
+          "captured_at": "2026-12-20T22:51:10.7037+08:00",
+          "counter": 481,
+          "tasks": {
+            "total": 427,
+            "pending": 0,
+            "leased": 0,
+            "running": 0,
+            "succeeded": 426,
+            "failed": 1,
+            "cancelled": 0
+          },
+          "workflows": {
+            "total": 16,
+            "running": 0,
+            "succeeded": 15,
+            "failed": 1,
+            "cancelled": 0
+          },
+          "results": 426,
+          "effects": 426,
+          "checkpoints": 4417,
+          "leases": {
+            "total": 427,
+            "active": 0,
+            "expired": 427,
+            "released": 0
+          },
+          "outbox": {
+            "total": 442,
+            "pending": 429,
+            "published": 13
+          },
+          "rejections": 871,
+          "events": 6833,
+          "schedulers": [
+            {
+              "id": "p3-scheduler-1",
+              "status": "ACTIVE",
+              "restart_count": 6,
+              "boot_id": "67fc5709-7fb8-4da7-9ce3-251447121359",
+              "last_seen_at": "2026-12-20T22:51:10.51331+08:00"
+            },
+            {
+              "id": "p3-scheduler-2",
+              "status": "ACTIVE",
+              "restart_count": 5,
+              "boot_id": "0b296730-96a3-40ea-b5c4-e7da4f895f32",
+              "last_seen_at": "2026-12-20T22:51:10.697155+08:00"
+            },
+            {
+              "id": "p3-scheduler-3",
+              "status": "ACTIVE",
+              "restart_count": 6,
+              "boot_id": "2b143f65-a22b-419e-8259-b650b5dd7f13",
+              "last_seen_at": "2026-12-20T22:51:10.555234+08:00"
+            }
+          ],
+          "nodes": [
+            {
+              "node_id": "p3-node-1",
+              "status": "ACTIVE",
+              "restart_count": 2,
+              "boot_id": "f6f49be2-efe0-44fc-b9ad-213803adc3ed",
+              "last_seen_at": "2026-12-20T22:51:10.642321+08:00"
+            },
+            {
+              "node_id": "p3-node-2",
+              "status": "ACTIVE",
+              "restart_count": 1,
+              "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+              "last_seen_at": "2026-12-20T22:51:10.414869+08:00"
+            },
+            {
+              "node_id": "p3-node-3",
+              "status": "ACTIVE",
+              "restart_count": 0,
+              "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+              "last_seen_at": "2026-12-20T22:51:10.416099+08:00"
+            },
+            {
+              "node_id": "p3-node-4",
+              "status": "ACTIVE",
+              "restart_count": 0,
+              "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+              "last_seen_at": "2026-12-20T22:51:10.412997+08:00"
+            }
+          ]
+        }
+      },
+      "checks": [
+        {
+          "name": "seed_ok",
+          "pass": true,
+          "detail": "workflow=rc2df-2249-outbox01"
+        },
+        {
+          "name": "workflow_succeeded",
+          "pass": true,
+          "detail": "status=SUCCEEDED"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True checks=19/19"
+        },
+        {
+          "name": "outbox_rows_present_for_workflow",
+          "pass": true,
+          "detail": "outbox_rows=13 (expected 12 result rows + 1 WORKFLOW_FINALIZED row); succeeded_tasks=12; results=12"
+        },
+        {
+          "name": "runtime_has_no_publisher_all_pending",
+          "pass": true,
+          "detail": "pending=13/13 (P3 runtime inserts outbox rows on RESULT_COMMITTED / WORKFLOW_FINALIZED; no relay/publisher exists in runtime)"
+        },
+        {
+          "name": "relay_crash_before_ack_leaves_rows_pending",
+          "pass": true,
+          "detail": "rows=13 (before 13); aborted_pending=2; pending=13"
+        },
+        {
+          "name": "redelivery_marks_all_published_no_row_loss",
+          "pass": true,
+          "detail": "rows_before=13 rows_after=13 distinct_event_ids=13 pending_after=0"
+        },
+        {
+          "name": "crash_rows_retried_attempts_incremented",
+          "pass": true,
+          "detail": "aborted_rows=2; attempts=25ee05e7:2,b3510437:2"
+        },
+        {
+          "name": "one_outbox_row_per_result_task",
+          "pass": true,
+          "detail": "outbox_distinct_task_ids=12 (expected 12; +1 workflow row); results=12"
+        },
+        {
+          "name": "duplicate_outbox_event_id_insert_rejected",
+          "pass": true,
+          "detail": "duplicate_insert_exit=1; sqlstate_hint=ERROR: duplicate key value violates unique constraint \"p3_outbox_pkey\" ; rows_after_dup_attempt=13"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-OUTBOX01-seed.json",
+        "raw/DOCKER-OUTBOX01-validate.json",
+        "raw/DOCKER-OUTBOX01-outbox-before.json",
+        "raw/DOCKER-OUTBOX01-relay-crash.txt",
+        "raw/DOCKER-OUTBOX01-outbox-mid.json",
+        "raw/DOCKER-OUTBOX01-relay-redeliver.txt",
+        "raw/DOCKER-OUTBOX01-outbox-after.json"
+      ],
+      "limitations": [
+        "P3 runtime has NO outbox publisher and NO NATS consumer; outbox rows are intentionally left pending by the runtime. Relay/redelivery here is a bench-style SQL simulation on this workflow's rows only (attempts/published_at); it is not a real message-broker delivery. Event-id PK + one-result-per-task + append-only ledger are the DB idempotency boundary. No rows deleted; other workflows' outbox rows untouched."
+      ]
+    },
+    {
+      "id": "DOCKER-DUP01",
+      "name": "duplicate result/effect/outbox attempts rejected by DB idempotency constraints; second relay pass is a no-op; completed task refused by race probe",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "DOCKER_CONTAINER",
+      "status": "FAIL",
+      "passed": false,
+      "injected_at": "2026-12-20T14:51:13.176Z",
+      "recovered_at": "2026-12-20T14:51:14.407Z",
+      "recovery_ms": 1231,
+      "command": "seed workflow; attempt duplicate INSERTs (p3_results PK, p3_side_effect_ledger PK/idempotency_key, p3_outbox PK); second relay pass; fault-race on completed task",
+      "before": {
+        "tasks": 10,
+        "results": 10,
+        "effects": 10,
+        "outbox": 11
+      },
+      "after": {
+        "tasks": 10,
+        "results": 10,
+        "effects": 10,
+        "outbox": 11
+      },
+      "checks": [
+        {
+          "name": "seed_ok",
+          "pass": true,
+          "detail": "workflow=rc2df-2249-dup01"
+        },
+        {
+          "name": "duplicate_result_insert_rejected",
+          "pass": false,
+          "detail": "exit=1; err=ERROR: p3_fencing_rejected: result for non-RUNNING task rc2df-2249-dup01-task-001 status=SUCCEEDED "
+        },
+        {
+          "name": "duplicate_effect_insert_rejected",
+          "pass": false,
+          "detail": "exit=1; err=ERROR: p3_fencing_rejected: effect for terminal/non-active task rc2df-2249-dup01-task-001 status=SUCCEEDED "
+        },
+        {
+          "name": "duplicate_outbox_insert_rejected",
+          "pass": true,
+          "detail": "exit=1; err=ERROR: duplicate key value violates unique constraint \"p3_outbox_pkey\" "
+        },
+        {
+          "name": "second_relay_pass_is_noop",
+          "pass": true,
+          "detail": "pass1_updated=11; pass2_updated=0; published_total=11 (10 result rows + 1 workflow row)"
+        },
+        {
+          "name": "completed_task_refused_by_race_probe",
+          "pass": true,
+          "detail": "exit=2; stderr= Container p3docker-p3-tools-run-16a5b7397c89 Creating "
+        },
+        {
+          "name": "no_duplicate_rows_after_attempts",
+          "pass": true,
+          "detail": "before results/effects/outbox=10/10/11; after=10/10/11"
+        },
+        {
+          "name": "tools_validate_ok",
+          "pass": true,
+          "detail": "exit=0 ok=True workflow=SUCCEEDED"
+        }
+      ],
+      "evidence_files": [
+        "raw/DOCKER-DUP01-seed.json",
+        "raw/DOCKER-DUP01-validate.json",
+        "raw/DOCKER-DUP01-counts-before.json",
+        "raw/DOCKER-DUP01-picked-row.json",
+        "raw/DOCKER-DUP01-dup-result.txt",
+        "raw/DOCKER-DUP01-dup-effect.txt",
+        "raw/DOCKER-DUP01-dup-outbox.txt",
+        "raw/DOCKER-DUP01-relay-passes.txt",
+        "raw/DOCKER-DUP01-race-on-completed.json",
+        "raw/DOCKER-DUP01-counts-after.json"
+      ],
+      "limitations": [
+        "P3 runtime has no NATS consumer/outbox publisher; duplicate-delivery idempotency is exercised at the DB boundary (p3_results PK, append-only effect ledger PK + idempotency_key, p3_outbox event_id PK, UPDATE ... WHERE published_at IS NULL relay pass). Not a real broker redelivery test; no rows deleted; only this workflow's outbox rows marked published."
+      ]
+    },
+    {
+      "id": "DOCKER-NET01",
+      "name": "scenario NET01 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "NETWORK",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN: tc netem delay fault was not executed in this RC.2 run (not selected by -Phase 'core'; lead direction: NET optional / timebox). No network-impairment claim is made from this run.",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    },
+    {
+      "id": "DOCKER-NET02",
+      "name": "scenario NET02 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "NETWORK",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN: tc netem packet-loss fault was not executed in this RC.2 run (not selected by -Phase 'core'; lead direction: NET optional / timebox). No packet-loss claim is made from this run.",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    },
+    {
+      "id": "DOCKER-NET03",
+      "name": "scenario NET03 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "NETWORK",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN: one-way iptables OUTPUT drop fault was not executed in this RC.2 run (not selected by -Phase 'core'; lead direction: NET optional / timebox). No network-partition claim is made from this run.",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    },
+    {
+      "id": "DOCKER-NET04",
+      "name": "scenario NET04 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "NETWORK",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN: two-way docker network disconnect fault was not executed in this RC.2 run (not selected by -Phase 'core'; lead direction: NET optional / timebox). No network-partition claim is made from this run.",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    },
+    {
+      "id": "DOCKER-PG01",
+      "name": "scenario PG01 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "HA_POSTGRES",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN in this fault run. PostgreSQL primary stop/start under load is covered only by external RC.2 evidence (lead PG/NATS lab and/or container core suite) referenced under external/; it is NOT re-executed or counted as PASS by this run.",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    },
+    {
+      "id": "DOCKER-PG02",
+      "name": "scenario PG02 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "HA_POSTGRES",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN in this fault run. PostgreSQL standby stop/start (synchronous replication stall) is covered only by external RC.2 evidence (lead PG/NATS lab) referenced under external/; it is NOT re-executed or counted as PASS by this run.",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    },
+    {
+      "id": "DOCKER-PG03",
+      "name": "scenario PG03 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "HA_POSTGRES",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN: automatic failover / promotion under load is out of scope for this RC (no HA manager; real multi-host failover is BLOCKED/not claimed).",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    },
+    {
+      "id": "DOCKER-NATS01",
+      "name": "scenario NATS01 NOT_RUN in this run (not selected by phase 'core')",
+      "run_id": "p3docker-rc2-20261220-223800",
+      "classification": "HA_NATS",
+      "status": "NOT_RUN",
+      "passed": false,
+      "injected_at": null,
+      "recovered_at": null,
+      "recovery_ms": null,
+      "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+      "before": null,
+      "after": null,
+      "checks": [],
+      "evidence_files": [],
+      "limitations": [
+        "NOT_RUN in this fault run. NATS 3-node same-host cluster lab is covered only by external RC.2 evidence (lead PG/NATS lab) referenced under external/; it is NOT re-executed or counted as PASS by this run. NATS is not on the P3 runtime critical path.",
+        "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+      ]
+    }
+  ],
+  "coverage": {
+    "executed_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "LEASE01",
+      "LEASE02",
+      "LEASE03",
+      "CHK01",
+      "OUTBOX01",
+      "DUP01"
+    ],
+    "not_run_ids": [
+      "NET01",
+      "NET02",
+      "NET03",
+      "NET04",
+      "PG01",
+      "PG02",
+      "PG03",
+      "NATS01"
+    ],
+    "all_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "LEASE01",
+      "LEASE02",
+      "LEASE03",
+      "CHK01",
+      "OUTBOX01",
+      "DUP01",
+      "NET01",
+      "NET02",
+      "NET03",
+      "NET04",
+      "PG01",
+      "PG02",
+      "PG03",
+      "NATS01"
+    ],
+    "external_evidence": "external/ (see external/external-evidence.json; collected/updated after the run: lead container core suite, lead fault-extra, PG/NATS same-host labs, backup/restore, RC.1 CHK01 anomaly retained untouched under p3-docker/artifacts/faults/p3docker-rc-20261220-192940)",
+    "note": "PASS counts come ONLY from scenarios actually executed in this run. NOT_RUN scenarios are recorded for full 18-ID coverage but are not claimed as verified here; external evidence is referenced separately and never merged into this run's PASS counts."
+  },
+  "limitations": [
+    "Single-host Docker multi-container deployment: NOT real multi-host, NOT host power-off, NOT a real cross-host network partition.",
+    "PostgreSQL primary/standby and NATS 3-node cluster are same-host LOCAL_LAB only. Promotion/app failover is NOT_RUN (DOCKER-PG03). In this RC.2 run the PG/NATS fault IDs were NOT_RUN by the fault suite and rely on external RC.2 lab evidence referenced under external/.",
+    "DOCKER-NET01..NET04 were NOT_RUN in this RC.2 fault run (NET optional/timebox); no network-impairment or partition claim is made from this run.",
+    "24h reliability soak is NOT_RUN in this suite (short workload faults only).",
+    "P3 runtime has no outbox publisher and no NATS consumer; outbox relay and duplicate-delivery checks are bench-style SQL simulations / DB constraint tests. NATS JetStream message-preservation across node kill is NOT_RUN in Docker (see DOCKER-NATS01).",
+    "No DB rows are deleted/truncated by this suite; the only intentional non-success task outcome is the checkpoint-corruption fail-closed task in DOCKER-CHK01 (unique workflow). The DOCKER-PG02 write-availability probe inserts and deletes one unique p3_run_meta key (not executed in a core-only run)."
+  ],
+  "artifacts": {
+    "summary_md": "summary.md",
+    "db_export": "db/final-export",
+    "external": "external/",
+    "checksums": "checksums.sha256"
+  }
+}

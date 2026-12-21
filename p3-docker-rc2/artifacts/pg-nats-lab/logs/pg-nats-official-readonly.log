@@ -1,0 +1,50 @@
+=== official p3docker PG/NATS read-only snapshot 2026-12-20T11:29:52Z ===
+--- p3docker containers (first column name, second status) ---
+p3docker-db-primary|Up 30 seconds (healthy)
+p3docker-db-standby|Up 25 seconds (healthy)
+p3docker-nats-1|Up 30 seconds (healthy)
+p3docker-nats-2|Up 30 seconds (healthy)
+p3docker-nats-3|Up 30 seconds (healthy)
+p3docker-node-1|Up 24 seconds (healthy)
+p3docker-node-2|Up 24 seconds (healthy)
+p3docker-node-3|Up 24 seconds (healthy)
+p3docker-node-4|Up 24 seconds (healthy)
+p3docker-scheduler-1|Up 25 seconds (healthy)
+p3docker-scheduler-2|Up 24 seconds (healthy)
+p3docker-scheduler-3|Up 24 seconds (healthy)
+--- PG healthcheck scripts (exit code) ---
+primary_healthcheck_rc=0
+standby_healthcheck_rc=0
+--- PG primary settings + replication ---
+*
+on
+replica
+on
+walreceiver|streaming|sync|1
+--- PG standby recovery + wal receiver ---
+in_recovery=true
+wal_receiver=streaming sender=p3-postgres-primary:5432
+--- PG official data counts (read-only; run is live) ---
+p3_workflows=3
+p3_tasks=36
+p3_results=36
+p3_events=317
+p3_fencing_counter=36
+--- NATS healthz / varz summary per node ---
+p3-nats-1 healthz: {"status":"ok"}
+p3-nats-1 varz: server_name="server_name": "p3-nats-1" cluster="name": "P3-DOCKER" num_routes="num_routes": 8
+p3-nats-2 healthz: {"status":"ok"}
+p3-nats-2 varz: server_name="server_name": "p3-nats-2" cluster="name": "P3-DOCKER" num_routes="num_routes": 8
+p3-nats-3 healthz: {"status":"ok"}
+p3-nats-3 varz: server_name="server_name": "p3-nats-3" cluster="name": "P3-DOCKER" num_routes="num_routes": 8
+--- NATS /healthz all nodes ---
+p3-nats-1: {"status":"ok"}
+p3-nats-2: {"status":"ok"}
+p3-nats-3: {"status":"ok"}
+--- confirm no host ports published for DB/NATS (docker port) ---
+p3docker-db-primary ports: ''
+p3docker-db-standby ports: ''
+p3docker-nats-1 ports: ''
+p3docker-nats-2 ports: ''
+p3docker-nats-3 ports: ''
+=== snapshot done 2026-12-20T11:29:54Z ===

@@ -1,0 +1,1242 @@
+{
+  "run_id": "p3docker-rc2-20261220-223800",
+  "kind": "p3docker-security-audit",
+  "generated_at": "2026-12-20T15:14:00.162Z",
+  "started_at": "2026-12-20T15:13:54.926Z",
+  "host": "<acceptance-host>",
+  "overall": "PASS_WITH_FINDINGS",
+  "passed": true,
+  "counts": {
+    "total": 20,
+    "VERIFIED": 16,
+    "STATIC_ONLY": 2,
+    "NOT_VERIFIED": 1,
+    "FINDING": 1,
+    "FAIL": 0
+  },
+  "checks": [
+    {
+      "id": "SEC-C01",
+      "category": "container",
+      "name": "all p3docker containers run service processes as non-root",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "containers=12; non-root service procs=12; runtime/nats uid via exec id -u; PG server processes run as postgres after root entrypoint; exceptions=",
+      "evidence": "raw/effective-uids.txt, raw/container-facts.json",
+      "evidence_files": [
+        "raw/effective-uids.txt",
+        "raw/container-facts.json"
+      ]
+    },
+    {
+      "id": "SEC-C02",
+      "category": "container",
+      "name": "no container is privileged",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "privileged=true count=0/12",
+      "evidence": "raw/inspect-all.redacted.json",
+      "evidence_files": [
+        "raw/inspect-all.redacted.json"
+      ]
+    },
+    {
+      "id": "SEC-C03",
+      "category": "container",
+      "name": "cap_drop ALL for runtime + NATS containers; PG only keeps entrypoint-required caps",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "cap_drop ALL missing: ; NET_ADMIN on services: 0; cap_add: p3docker-db-primary: CAP_CHOWN,CAP_DAC_OVERRIDE,CAP_FOWNER,CAP_SETGID,CAP_SETUID | p3docker-db-standby: CAP_CHOWN,CAP_DAC_OVERRIDE,CAP_FOWNER,CAP_SETGID,CAP_SETUID",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": [
+        "raw/container-facts.json"
+      ]
+    },
+    {
+      "id": "SEC-C04",
+      "category": "container",
+      "name": "no-new-privileges:true on every p3docker container",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "missing count=0/12",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-C05",
+      "category": "container",
+      "name": "read-only rootfs for runtime (node/scheduler) containers; writable only where data lives",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "read_only: p3docker-scheduler-1,p3docker-scheduler-2,p3docker-scheduler-3,p3docker-node-1,p3docker-node-2,p3docker-node-3,p3docker-node-4; writable (PG/NATS data + tmpfs): p3docker-db-primary,p3docker-db-standby,p3docker-nats-1,p3docker-nats-2,p3docker-nats-3",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-C06",
+      "category": "container",
+      "name": "CPU and memory limits set on all containers",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "memory_limit set=12/12; nano_cpus set=12/12; sample: node-1 mem=1610612736 bytes cpus=1500000000; db-primary mem=1073741824 cpus=2000000000",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-C07",
+      "category": "health",
+      "name": "all 12 expected containers running and healthy at audit time",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "healthy=12/12; unhealthy=",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-N01",
+      "category": "network",
+      "name": "no DB / NATS / node / scheduler ports published to the host",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "published port bindings across 12 containers=0; compose has no ports: mappings for p3 services",
+      "evidence": "raw/container-facts.json, raw/network-inspect.redacted.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-N02",
+      "category": "network",
+      "name": "all containers attached only to the dedicated p3docker-net bridge (no host network)",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "networks=p3docker-net; network=p3docker-net; driver=bridge; internal=False (no host ports; containers can still egress for build/package fetch)",
+      "evidence": "raw/network-inspect.redacted.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-N03",
+      "category": "network",
+      "name": "no docker.sock / host runtime socket mounted into any container",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "docker.sock mounts=0; host PID/IPC/user namespaces not shared (pid_mode/ipc_mode/userns_mode defaults)",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-N04",
+      "category": "network",
+      "name": "TLS/mTLS on DB, NATS and admin links",
+      "status": "STATIC_ONLY",
+      "pass": false,
+      "blocking": false,
+      "detail": "DB ssl='off', DSN sslmode=disable, NATS tls/authorization config blocks=0, cert mounts=0; TLS/mTLS templates exist only under p3/infra/tls (not mounted). No live TLS handshake verified.",
+      "evidence": "raw/tls-static.txt, raw/db-roles.json, raw/pg-hba.json",
+      "evidence_files": [
+        "raw/tls-static.txt",
+        "raw/db-roles.json",
+        "raw/pg-hba.json"
+      ]
+    },
+    {
+      "id": "SEC-V01",
+      "category": "volumes",
+      "name": "expected named volumes only; no host-path bind mounts for data (tools evidence bind only)",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "named volumes seen=p3rc2-evidence,p3rc2-nats-1-data,p3rc2-nats-2-data,p3rc2-nats-3-data,p3rc2-pg-primary-data,p3rc2-pg-standby-data; missing=; bind mounts: ",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-S01",
+      "category": "secrets",
+      "name": "no application secret in image history/config, compose, Dockerfile, scripts or docs",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "image history/config secret hits=0; repo file hits=0; .env is local-only (excluded from scan; present=False, keys=)",
+      "evidence": "raw/secrets-scan.json, raw/image-history-*.txt, raw/image-inspect-*.redacted.json",
+      "evidence_files": [
+        "raw/secrets-scan.json"
+      ]
+    },
+    {
+      "id": "SEC-S02",
+      "category": "secrets",
+      "name": "no application secret in container logs",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "containers scanned (tail 4000)=12; containers with secret-pattern hits=0; redacted samples saved in raw/secrets-scan.json only",
+      "evidence": "raw/secrets-scan.json, raw/logs/*.tail.redacted.log",
+      "evidence_files": [
+        "raw/secrets-scan.json"
+      ]
+    },
+    {
+      "id": "SEC-S03",
+      "category": "secrets",
+      "name": "image runs as non-root user; image config carries no secret values",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "image users: p3-runtime:local=10001:10001; p3-postgres:local=; p3-nats:local=10002:10002; p3-netfault:local=",
+      "evidence": "raw/image-facts.json, raw/image-history-*.txt",
+      "evidence_files": [
+        "raw/image-facts.json"
+      ]
+    },
+    {
+      "id": "SEC-D01",
+      "category": "db",
+      "name": "PostgreSQL role separation / least privilege for app user",
+      "status": "FINDING",
+      "pass": false,
+      "blocking": false,
+      "detail": "app user 'p3' is_superuser=True, rolcreatedb/createrole privilege implied, owns p3 tables (tables_not_owned=0); p3/infra/tls/roles.sql present=True; limited app/ro roles found=0 (); roles.sql NOT applied to RC DB -> app runs as DB owner/superuser. Documented limitation.",
+      "evidence": "raw/db-roles.json",
+      "evidence_files": [
+        "raw/db-roles.json"
+      ]
+    },
+    {
+      "id": "SEC-D02",
+      "category": "db",
+      "name": "pg_hba: local socket trust (in-container only) + TCP requires scram-sha-256; replication restricted to replicator role",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "hba rules=8; host rules=6; non-scram host rules=0; replication rules=3",
+      "evidence": "raw/pg-hba.json",
+      "evidence_files": [
+        "raw/pg-hba.json"
+      ]
+    },
+    {
+      "id": "SEC-L01",
+      "category": "input",
+      "name": "P3 runtime input/size limits exposed and documented (defaults from p3-node --help)",
+      "status": "STATIC_ONLY",
+      "pass": false,
+      "blocking": false,
+      "detail": "flags present=5/5; values=--max-steps=10000; --max-step-delay-ms=60000; --max-payload-bytes=1048576; --max-checkpoint-bytes=524288; --max-output-bytes=262144; fail-closed enforcement in p3-node/p3-core (payload/checkpoint/output/steps/step-delay). Not load-tested in this audit.",
+      "evidence": "raw/input-limits-node-help.txt",
+      "evidence_files": [
+        "raw/input-limits-node-help.txt"
+      ]
+    },
+    {
+      "id": "SEC-T01",
+      "category": "supply-chain",
+      "name": "Trivy image vulnerability scan",
+      "status": "NOT_VERIFIED",
+      "pass": false,
+      "blocking": false,
+      "detail": "trivy image present=True; run=False; reason=skipped by -SkipTrivy",
+      "evidence": "raw/trivy-p3-runtime.txt",
+      "evidence_files": []
+    },
+    {
+      "id": "SEC-H01",
+      "category": "health",
+      "name": "container healthchecks defined (compose) and currently healthy",
+      "status": "VERIFIED",
+      "pass": true,
+      "blocking": false,
+      "detail": "containers with healthcheck status healthy=12/12; without healthcheck=",
+      "evidence": "raw/container-facts.json",
+      "evidence_files": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-TLS",
+      "severity": "medium",
+      "status": "FINDING",
+      "detail": "No TLS/mTLS on DB/NATS/admin links in this single-host RC: DB ssl=off, DSN sslmode=disable, pg_hba TCP scram-sha-256 only (password auth, no channel encryption), NATS cluster/client has no tls{} or authorization{}; traffic is confined to the private docker bridge with no host ports."
+    },
+    {
+      "id": "F-ENV",
+      "severity": "medium",
+      "status": "FINDING",
+      "detail": "Credentials are injected as container environment variables (P3_DSN incl. DB password on runtime/tools; POSTGRES_PASSWORD/P3_REPL_PASSWORD on PG; P3_DB_PASSWORD on tools): visible to anyone with docker inspect access on the host. Local RC design; not in image layers or logs. containers with inline secret env: p3docker-db-primary,p3docker-db-standby,p3docker-scheduler-1,p3docker-scheduler-2,p3docker-scheduler-3,p3docker-node-1,p3docker-node-2,p3docker-node-3,p3docker-node-4"
+    },
+    {
+      "id": "F-DBROLE",
+      "severity": "medium",
+      "status": "FINDING",
+      "detail": "Least-privilege DB roles NOT applied to RC database: app user 'p3' is_superuser=True, owns all p3 tables, and runtime DSN uses this owner role. roles.sql exists at p3/infra/tls/roles.sql (present=True) but was not applied. Only one p3swarm DB / one app role is used."
+    }
+  ],
+  "containers": [
+    {
+      "name": "p3docker-db-primary",
+      "image": "p3-postgres:local",
+      "image_id": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+      "user_config": "",
+      "exec_uid": 0,
+      "exec_user": "root(entrypoint)",
+      "service_uid": 999,
+      "uid_note": "entrypoint starts as root to chown/initdb then drops server processes to postgres uid 999",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        "CAP_CHOWN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_FOWNER",
+        "CAP_SETGID",
+        "CAP_SETUID"
+      ],
+      "no_new_privileges": true,
+      "read_only": false,
+      "mem_limit": 1073741824,
+      "nano_cpus": 2000000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-pg-primary-data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true,
+          "source": "p3rc2-pg-primary-data"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-db-standby",
+      "image": "p3-postgres:local",
+      "image_id": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+      "user_config": "",
+      "exec_uid": 0,
+      "exec_user": "root(entrypoint)",
+      "service_uid": 999,
+      "uid_note": "entrypoint starts as root to chown/initdb then drops server processes to postgres uid 999",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        "CAP_CHOWN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_FOWNER",
+        "CAP_SETGID",
+        "CAP_SETUID"
+      ],
+      "no_new_privileges": true,
+      "read_only": false,
+      "mem_limit": 805306368,
+      "nano_cpus": 1000000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-pg-standby-data",
+          "destination": "/var/lib/postgresql/data",
+          "rw": true,
+          "source": "p3rc2-pg-standby-data"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-nats-1",
+      "image": "p3-nats:local",
+      "image_id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+      "user_config": "10002:10002",
+      "exec_uid": 10002,
+      "exec_user": "nats",
+      "service_uid": 10002,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": false,
+      "mem_limit": 268435456,
+      "nano_cpus": 500000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-nats-1-data",
+          "destination": "/data",
+          "rw": true,
+          "source": "p3rc2-nats-1-data"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-nats-2",
+      "image": "p3-nats:local",
+      "image_id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+      "user_config": "10002:10002",
+      "exec_uid": 10002,
+      "exec_user": "nats",
+      "service_uid": 10002,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": false,
+      "mem_limit": 268435456,
+      "nano_cpus": 500000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-nats-2-data",
+          "destination": "/data",
+          "rw": true,
+          "source": "p3rc2-nats-2-data"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-nats-3",
+      "image": "p3-nats:local",
+      "image_id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+      "user_config": "10002:10002",
+      "exec_uid": 10002,
+      "exec_user": "nats",
+      "service_uid": 10002,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": false,
+      "mem_limit": 268435456,
+      "nano_cpus": 500000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-nats-3-data",
+          "destination": "/data",
+          "rw": true,
+          "source": "p3rc2-nats-3-data"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-scheduler-1",
+      "image": "p3-runtime:local",
+      "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user_config": "10001:10001",
+      "exec_uid": 10001,
+      "exec_user": null,
+      "service_uid": 10001,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": true,
+      "mem_limit": 335544320,
+      "nano_cpus": 750000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-scheduler-2",
+      "image": "p3-runtime:local",
+      "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user_config": "10001:10001",
+      "exec_uid": 10001,
+      "exec_user": null,
+      "service_uid": 10001,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": true,
+      "mem_limit": 335544320,
+      "nano_cpus": 750000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-scheduler-3",
+      "image": "p3-runtime:local",
+      "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user_config": "10001:10001",
+      "exec_uid": 10001,
+      "exec_user": null,
+      "service_uid": 10001,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": true,
+      "mem_limit": 335544320,
+      "nano_cpus": 750000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-node-1",
+      "image": "p3-runtime:local",
+      "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user_config": "10001:10001",
+      "exec_uid": 10001,
+      "exec_user": null,
+      "service_uid": 10001,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": true,
+      "mem_limit": 1610612736,
+      "nano_cpus": 1500000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-evidence",
+          "destination": "/evidence",
+          "rw": true,
+          "source": "p3rc2-evidence"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-node-2",
+      "image": "p3-runtime:local",
+      "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user_config": "10001:10001",
+      "exec_uid": 10001,
+      "exec_user": null,
+      "service_uid": 10001,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": true,
+      "mem_limit": 1610612736,
+      "nano_cpus": 1500000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-evidence",
+          "destination": "/evidence",
+          "rw": true,
+          "source": "p3rc2-evidence"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-node-3",
+      "image": "p3-runtime:local",
+      "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user_config": "10001:10001",
+      "exec_uid": 10001,
+      "exec_user": null,
+      "service_uid": 10001,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": true,
+      "mem_limit": 1610612736,
+      "nano_cpus": 1500000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-evidence",
+          "destination": "/evidence",
+          "rw": true,
+          "source": "p3rc2-evidence"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    },
+    {
+      "name": "p3docker-node-4",
+      "image": "p3-runtime:local",
+      "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user_config": "10001:10001",
+      "exec_uid": 10001,
+      "exec_user": null,
+      "service_uid": 10001,
+      "uid_note": "",
+      "non_root": true,
+      "privileged": false,
+      "cap_drop": [
+        "ALL"
+      ],
+      "cap_add": [
+        null
+      ],
+      "no_new_privileges": true,
+      "read_only": true,
+      "mem_limit": 1610612736,
+      "nano_cpus": 1500000000,
+      "restart_policy": "unless-stopped",
+      "ports_published": [],
+      "health": "healthy",
+      "status": "running",
+      "networks": [
+        "p3docker-net"
+      ],
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "p3rc2-evidence",
+          "destination": "/evidence",
+          "rw": true,
+          "source": "p3rc2-evidence"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "pid_mode": "",
+      "ipc_mode": "private",
+      "user_ns_mode": "",
+      "tty": false
+    }
+  ],
+  "images": [
+    {
+      "image": "p3-runtime:local",
+      "present": true,
+      "id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+      "user": "10001:10001",
+      "entrypoint": "/usr/local/bin/p3-entrypoint",
+      "cmd": "/usr/local/bin/p3-verify --help",
+      "env_count": 1,
+      "env_keys": [
+        "PATH"
+      ],
+      "history_lines": 15,
+      "secret_hits": [],
+      "size_bytes": 351093374,
+      "created": "2026-12-20T11:27:58.045168079Z"
+    },
+    {
+      "image": "p3-postgres:local",
+      "present": true,
+      "id": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+      "user": "",
+      "entrypoint": "/usr/local/bin/pg-entrypoint.sh",
+      "cmd": "postgres",
+      "env_count": 6,
+      "env_keys": [
+        "PATH",
+        "GOSU_VERSION",
+        "LANG",
+        "PG_MAJOR",
+        "PG_VERSION",
+        "PGDATA"
+      ],
+      "history_lines": 36,
+      "secret_hits": [],
+      "size_bytes": 636542045,
+      "created": "2026-12-20T11:20:58.235142053Z"
+    },
+    {
+      "image": "p3-nats:local",
+      "present": true,
+      "id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+      "user": "10002:10002",
+      "entrypoint": "/usr/local/bin/nats-server",
+      "cmd": "",
+      "env_count": 1,
+      "env_keys": [
+        "PATH"
+      ],
+      "history_lines": 9,
+      "secret_hits": [],
+      "size_bytes": 40808741,
+      "created": "2026-12-20T11:20:35.114550007Z"
+    },
+    {
+      "image": "p3-netfault:local",
+      "present": true,
+      "id": "sha256:7f9e3e8d33ea1714a3f24422c601653883d61da0622794443d94b25d3270433b",
+      "user": "",
+      "entrypoint": "/bin/sh -c",
+      "cmd": "exec sh",
+      "env_count": 1,
+      "env_keys": [
+        "PATH"
+      ],
+      "history_lines": 5,
+      "secret_hits": [],
+      "size_bytes": 29683713,
+      "created": "2026-12-20T11:16:36.756721423Z"
+    }
+  ],
+  "network": {
+    "topology": {
+      "name": "p3docker-net",
+      "driver": "bridge",
+      "internal": false,
+      "attachable": false,
+      "ipam_subnet": "172.31.0.0/16",
+      "containers": [
+        "p3docker-scheduler-1",
+        "p3docker-nats-2",
+        "p3docker-nats-1",
+        "p3docker-node-1",
+        "p3docker-node-3",
+        "p3docker-db-standby",
+        "p3docker-nats-3",
+        "p3docker-node-4",
+        "p3docker-scheduler-3",
+        "p3docker-node-2",
+        "p3docker-scheduler-2",
+        "p3docker-db-primary"
+      ]
+    },
+    "networks": [
+      "p3docker-net"
+    ],
+    "published_ports": [],
+    "docker_sock_mounts": []
+  },
+  "volumes": {
+    "expected": [
+      "p3rc2-pg-primary-data",
+      "p3rc2-pg-standby-data",
+      "p3rc2-nats-1-data",
+      "p3rc2-nats-2-data",
+      "p3rc2-nats-3-data",
+      "p3rc2-evidence"
+    ],
+    "seen": [
+      "p3rc2-evidence",
+      "p3rc2-nats-1-data",
+      "p3rc2-nats-2-data",
+      "p3rc2-nats-3-data",
+      "p3rc2-pg-primary-data",
+      "p3rc2-pg-standby-data"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-pg-primary-data",
+        "destination": "/var/lib/postgresql/data",
+        "rw": true,
+        "source": "p3rc2-pg-primary-data"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-pg-standby-data",
+        "destination": "/var/lib/postgresql/data",
+        "rw": true,
+        "source": "p3rc2-pg-standby-data"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-nats-1-data",
+        "destination": "/data",
+        "rw": true,
+        "source": "p3rc2-nats-1-data"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-nats-2-data",
+        "destination": "/data",
+        "rw": true,
+        "source": "p3rc2-nats-2-data"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-nats-3-data",
+        "destination": "/data",
+        "rw": true,
+        "source": "p3rc2-nats-3-data"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      },
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      }
+    ]
+  },
+  "secrets_scan": {
+    "env_file_present": false,
+    "env_file_keys": [],
+    "env_file_contains_secrets": false,
+    "actual_secret_count": 0,
+    "image_history_hits": [],
+    "repo_hits": [],
+    "log_hits": [],
+    "notes": [],
+    "container_env": [
+      {
+        "container": "p3docker-db-primary",
+        "env_keys": [
+          "P3_ROLE",
+          "POSTGRES_USER",
+          "POSTGRES_PASSWORD",
+          "POSTGRES_DB",
+          "P3_REPL_PASSWORD",
+          "PATH",
+          "GOSU_VERSION",
+          "LANG",
+          "PG_MAJOR",
+          "PG_VERSION",
+          "PGDATA"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-db-standby",
+        "env_keys": [
+          "P3_PRIMARY_HOST",
+          "POSTGRES_USER",
+          "POSTGRES_PASSWORD",
+          "POSTGRES_DB",
+          "P3_REPL_PASSWORD",
+          "P3_ROLE",
+          "PATH",
+          "GOSU_VERSION",
+          "LANG",
+          "PG_MAJOR",
+          "PG_VERSION",
+          "PGDATA"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-nats-1",
+        "env_keys": [
+          "PATH"
+        ],
+        "has_inline_secret_value": false
+      },
+      {
+        "container": "p3docker-nats-2",
+        "env_keys": [
+          "PATH"
+        ],
+        "has_inline_secret_value": false
+      },
+      {
+        "container": "p3docker-nats-3",
+        "env_keys": [
+          "PATH"
+        ],
+        "has_inline_secret_value": false
+      },
+      {
+        "container": "p3docker-scheduler-1",
+        "env_keys": [
+          "P3_ROLE",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_LEASE_TTL_MS",
+          "P3_DSN",
+          "P3_ADMIN_PORT",
+          "P3_RENEW_INTERVAL_MS",
+          "P3_SCHED_TICK_MS",
+          "P3_SCHEDULER_ID",
+          "PATH"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-scheduler-2",
+        "env_keys": [
+          "P3_LEASE_TTL_MS",
+          "P3_SCHED_TICK_MS",
+          "P3_ADMIN_PORT",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_DSN",
+          "P3_ROLE",
+          "P3_RENEW_INTERVAL_MS",
+          "P3_SCHEDULER_ID",
+          "PATH"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-scheduler-3",
+        "env_keys": [
+          "P3_SCHED_TICK_MS",
+          "P3_ADMIN_PORT",
+          "P3_ROLE",
+          "P3_LEASE_TTL_MS",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_SCHEDULER_ID",
+          "P3_DSN",
+          "P3_RENEW_INTERVAL_MS",
+          "PATH"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-node-1",
+        "env_keys": [
+          "P3_ADMIN_PORT",
+          "P3_SCHED_TICK_MS",
+          "P3_AGENTS",
+          "P3_ROLE",
+          "P3_NODE_ID",
+          "P3_LEASE_TTL_MS",
+          "P3_AGENT_PREFIX",
+          "P3_DSN",
+          "P3_FAULT_MARKER_DIR",
+          "P3_RENEW_INTERVAL_MS",
+          "P3_SCHED_CLAIM_BATCH",
+          "PATH"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-node-2",
+        "env_keys": [
+          "P3_SCHED_TICK_MS",
+          "P3_LEASE_TTL_MS",
+          "P3_AGENT_PREFIX",
+          "P3_AGENTS",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_RENEW_INTERVAL_MS",
+          "P3_NODE_ID",
+          "P3_ADMIN_PORT",
+          "P3_FAULT_MARKER_DIR",
+          "P3_ROLE",
+          "P3_DSN",
+          "PATH"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-node-3",
+        "env_keys": [
+          "P3_LEASE_TTL_MS",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_AGENTS",
+          "P3_NODE_ID",
+          "P3_FAULT_MARKER_DIR",
+          "P3_ROLE",
+          "P3_RENEW_INTERVAL_MS",
+          "P3_AGENT_PREFIX",
+          "P3_DSN",
+          "P3_SCHED_TICK_MS",
+          "P3_ADMIN_PORT",
+          "PATH"
+        ],
+        "has_inline_secret_value": true
+      },
+      {
+        "container": "p3docker-node-4",
+        "env_keys": [
+          "P3_DSN",
+          "P3_FAULT_MARKER_DIR",
+          "P3_NODE_ID",
+          "P3_LEASE_TTL_MS",
+          "P3_ADMIN_PORT",
+          "P3_AGENTS",
+          "P3_ROLE",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_AGENT_PREFIX",
+          "P3_SCHED_TICK_MS",
+          "P3_RENEW_INTERVAL_MS",
+          "PATH"
+        ],
+        "has_inline_secret_value": true
+      }
+    ]
+  },
+  "db_roles": {
+    "current_user": "p3",
+    "session_user": "p3",
+    "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+    "ssl": "off",
+    "is_superuser": true,
+    "has_create_db_priv": true,
+    "has_create_schema_priv": true,
+    "roles": [
+      {
+        "rolname": "p3",
+        "rolsuper": true,
+        "rolcreaterole": true,
+        "rolcreatedb": true,
+        "rolbypassrls": true,
+        "rolcanlogin": true
+      },
+      {
+        "rolname": "replicator",
+        "rolsuper": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolbypassrls": false,
+        "rolcanlogin": true
+      }
+    ],
+    "table_owner": "p3",
+    "tables_not_owned_by_current_user": 0
+  },
+  "tls": {
+    "status": "STATIC_ONLY",
+    "db_ssl": "off",
+    "dsn_sslmode": "disable",
+    "nats_tls_or_auth": false,
+    "cert_mounts": 0,
+    "templates_dir": "p3/infra/tls (not mounted)"
+  },
+  "input_limits": {
+    "status": "STATIC_ONLY",
+    "flags": {
+      "--max-steps": "10000",
+      "--max-step-delay-ms": "60000",
+      "--max-payload-bytes": "1048576",
+      "--max-checkpoint-bytes": "524288",
+      "--max-output-bytes": "262144"
+    },
+    "source": "p3-node --help defaults (fail-closed code paths in p3-node/p3-core)"
+  },
+  "trivy": {
+    "available": true,
+    "run": false,
+    "reason": "skipped by -SkipTrivy",
+    "raw": "",
+    "db_ok": null
+  },
+  "limitations": [
+    "Single-host Docker Desktop RC (not a production security certification). Network isolation is a private Docker bridge with no host-published ports; there is no TLS/mTLS on DB/NATS/admin in this RC.",
+    "DB least-privilege roles (p3/infra/tls/roles.sql) are NOT applied: app user p3 is the DB owner/superuser. Credentials are env-injected (visible via docker inspect) rather than Docker secrets.",
+    "TLS/mTLS is STATIC_ONLY: templates/docs only, no certs mounted and sslmode=disable; no live TLS handshake tested.",
+    "Trivy vulnerability scan is NOT_VERIFIED unless its DB was reachable in this run; supply-chain scanning is not a release gate here.",
+    "Static image/repo/log secret scans are pattern+exact-value based (redacted evidence); they do not prove absence of unknown credentials. No penetration test or host-level hardening audit was performed."
+  ],
+  "artifacts": {
+    "summary_md": "security-report.md",
+    "raw": "raw",
+    "checksums": "checksums.sha256"
+  }
+}

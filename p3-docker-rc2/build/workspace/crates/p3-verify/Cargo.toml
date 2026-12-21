@@ -1,0 +1,19 @@
+[package]
+name = "p3-verify"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Independent P3 verifier: recomputes leases/fencing, checkpoints, results, effects, workflows, faults, scale/soak, HA/NATS lab evidence and baseline from raw artifacts and live DB (read-only); does not trust bench PASS flags"
+
+[[bin]]
+name = "p3-verify"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+p3-core = { path = "../p3-core" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tokio-postgres.workspace = true

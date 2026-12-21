@@ -1,0 +1,2 @@
+docker stop -t 1 p3docker-scheduler-1..3 exit=0 err=
+all_exited_and_stayed_exited=True; elapsed_ms=742; p3docker-scheduler-1=exited; p3docker-scheduler-2=exited; p3docker-scheduler-3=exited

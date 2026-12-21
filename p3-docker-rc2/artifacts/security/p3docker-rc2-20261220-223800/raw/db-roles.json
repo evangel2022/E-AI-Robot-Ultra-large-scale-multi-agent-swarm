@@ -1,0 +1,29 @@
+{
+  "current_user": "p3",
+  "session_user": "p3",
+  "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+  "ssl": "off",
+  "is_superuser": true,
+  "has_create_db_priv": true,
+  "has_create_schema_priv": true,
+  "roles": [
+    {
+      "rolname": "p3",
+      "rolsuper": true,
+      "rolcreaterole": true,
+      "rolcreatedb": true,
+      "rolbypassrls": true,
+      "rolcanlogin": true
+    },
+    {
+      "rolname": "replicator",
+      "rolsuper": false,
+      "rolcreaterole": false,
+      "rolcreatedb": false,
+      "rolbypassrls": false,
+      "rolcanlogin": true
+    }
+  ],
+  "table_owner": "p3",
+  "tables_not_owned_by_current_user": 0
+}

@@ -1,0 +1,17 @@
+[package]
+name = "p3-nats-lab"
+version = "0.3.0"
+edition = "2021"
+description = "P3 LOCAL_LAB NATS 3-node JetStream cluster lab helper (same host; NOT multi-host)"
+publish = false
+
+# Standalone helper crate: deliberately NOT a member of the p3 Cargo workspace so
+# it can be built/run independently of the P3 runtime crates. Own Cargo.lock/target.
+[workspace]
+
+[dependencies]
+async-nats = "0.46.0"
+futures-util = "0.3.34"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.143"
+tokio = { version = "1.52", features = ["macros", "rt-multi-thread", "time", "process", "net", "io-util", "fs"] }

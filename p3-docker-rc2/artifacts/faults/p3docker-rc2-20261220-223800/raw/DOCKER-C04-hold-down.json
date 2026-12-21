@@ -1,0 +1,12 @@
+{
+  "held_ms": 4685,
+  "node_state": "exited",
+  "node_pid": 0,
+  "node_stayed_down": true,
+  "old_active_leases_left": 0,
+  "old_active_leases_at_stop": 25,
+  "takeover_events_for_old_leases": 25,
+  "lease_expired_events": 0,
+  "workflow_status_while_node_down": "SUCCEEDED",
+  "checked_at_ms": 1797778201310
+}

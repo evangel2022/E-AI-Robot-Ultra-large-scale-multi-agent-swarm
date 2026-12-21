@@ -1,0 +1,60 @@
+=== official p3docker PG/NATS read-only snapshot 2026-12-20T11:29:01Z ===
+--- p3docker containers (first column name, second status) ---
+p3docker-db-primary|Up 58 seconds (healthy)
+p3docker-node-1|Up 52 seconds (healthy)
+p3docker-node-2|Up 52 seconds (healthy)
+p3docker-node-3|Up 52 seconds (healthy)
+p3docker-node-4|Up 52 seconds (healthy)
+p3docker-scheduler-1|Up 52 seconds (healthy)
+p3docker-scheduler-2|Up 52 seconds (healthy)
+p3docker-scheduler-3|Up 52 seconds (healthy)
+--- PG healthcheck scripts (exit code) ---
+primary_healthcheck_rc=0
+Error response from daemon: No such container: p3docker-db-standby
+standby_healthcheck_rc=1
+--- PG primary settings + replication ---
+*
+on
+replica
+on
+--- PG standby recovery + wal receiver ---
+Error response from daemon: No such container: p3docker-db-standby
+--- PG official data counts (read-only; run is live) ---
+p3_workflows=7
+p3_tasks=40
+p3_results=40
+p3_events=348
+p3_fencing_counter=43
+--- NATS healthz / varz summary per node ---
+Error response from daemon: No such container: p3docker-nats-1
+p3-nats-1 healthz: 
+Error response from daemon: No such container: p3docker-nats-1
+Error response from daemon: No such container: p3docker-nats-1
+Error response from daemon: No such container: p3docker-nats-1
+p3-nats-1 varz: server_name= cluster= num_routes=
+Error response from daemon: No such container: p3docker-nats-2
+p3-nats-2 healthz: 
+Error response from daemon: No such container: p3docker-nats-2
+Error response from daemon: No such container: p3docker-nats-2
+Error response from daemon: No such container: p3docker-nats-2
+p3-nats-2 varz: server_name= cluster= num_routes=
+Error response from daemon: No such container: p3docker-nats-3
+p3-nats-3 healthz: 
+Error response from daemon: No such container: p3docker-nats-3
+Error response from daemon: No such container: p3docker-nats-3
+Error response from daemon: No such container: p3docker-nats-3
+p3-nats-3 varz: server_name= cluster= num_routes=
+--- NATS /healthz all nodes ---
+Error response from daemon: No such container: p3docker-nats-1
+p3-nats-1: 
+Error response from daemon: No such container: p3docker-nats-2
+p3-nats-2: 
+Error response from daemon: No such container: p3docker-nats-3
+p3-nats-3: 
+--- confirm no host ports published for DB/NATS (docker port) ---
+p3docker-db-primary ports: ''
+p3docker-db-standby ports: 'Error response from daemon: No such container: p3docker-db-standby '
+p3docker-nats-1 ports: 'Error response from daemon: No such container: p3docker-nats-1 '
+p3docker-nats-2 ports: 'Error response from daemon: No such container: p3docker-nats-2 '
+p3docker-nats-3 ports: 'Error response from daemon: No such container: p3docker-nats-3 '
+=== snapshot done 2026-12-20T11:29:02Z ===

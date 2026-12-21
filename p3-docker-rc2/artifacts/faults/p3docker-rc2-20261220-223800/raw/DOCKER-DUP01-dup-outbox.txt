@@ -1,0 +1,3 @@
+INSERT duplicate p3_outbox event=4da24a4d-081a-4a28-9d3d-69489b112506 exit=1
+ERROR:  duplicate key value violates unique constraint "p3_outbox_pkey"
+DETAIL:  Key (event_id)=(4da24a4d-081a-4a28-9d3d-69489b112506) already exists.

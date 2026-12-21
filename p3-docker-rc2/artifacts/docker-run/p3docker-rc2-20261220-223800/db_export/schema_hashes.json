@@ -1,0 +1,1096 @@
+{
+  "schema_sha256": "84510fe36041a5a3ee789ca767e69f7bb82edb7feaa92f3312242cb8cbe7e077",
+  "tables": {
+    "p3_agents": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "agent_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "node_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "'general'::text",
+          "name": "team",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "concurrency_limit",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "registered_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "last_seen_at",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "'{}'::jsonb",
+          "name": "metadata",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "94c9991bd830b69337166038b2980827ba37a1ddb146d358a16b71bc80147cf6"
+    },
+    "p3_checkpoint_blobs": {
+      "columns": [
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "checkpoint_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "content",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "content_sha256",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "created_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "e01c8c5d4e2e92f9b7326a5bd800d6db73ff9c92a2ade96731859f73c6ecec23"
+    },
+    "p3_checkpoints": {
+      "columns": [
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "checkpoint_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "workflow_id",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "checkpoint_version",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "executor_type",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "executor_version",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "input_digest",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "state_digest",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "fencing_token",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "lease_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "source_node_id",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "'{}'::jsonb",
+          "name": "resume_metadata",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "created_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "348c572c1cbd9f92d7df2ee48e9182f5244b630b95e2d2b5c809fa6fd7f9ba67"
+    },
+    "p3_events": {
+      "columns": [
+        {
+          "data_type": "bigint",
+          "default": "nextval('p3_events_seq_seq'::regclass)",
+          "name": "seq",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "event_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "workflow_id",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_id",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "event_type",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "lease_id",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "lease_owner",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "node_id",
+          "nullable": true
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "fencing_token",
+          "nullable": true
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "lease_generation",
+          "nullable": true
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "state_version",
+          "nullable": true
+        },
+        {
+          "data_type": "jsonb",
+          "default": "'{}'::jsonb",
+          "name": "detail",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "occurred_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "856e1fbad56b939f46c7b021fac1e6cc0f44f20e03292d03bd2e693e434c6007"
+    },
+    "p3_fencing_counter": {
+      "columns": [
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "id",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "value",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "9dbf81099d559608b4b2e52f3a3e9b242b0c4a9519f3b185421cc8f9884a520a"
+    },
+    "p3_leases": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_id",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "lease_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "lease_owner",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "owner_node_id",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "lease_until",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "lease_generation",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "fencing_token",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "1",
+          "name": "state_version",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "heartbeat_at",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "attempt",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "acquired_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "updated_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "8449e8c32064b6c053466bb557e036a54f0803e83ced6d088a43165f2e23a126"
+    },
+    "p3_nodes": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "node_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "host_label",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "boot_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "agents_total",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "restart_count",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "started_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "last_seen_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "stopped_at",
+          "nullable": true
+        },
+        {
+          "data_type": "jsonb",
+          "default": "'{}'::jsonb",
+          "name": "metadata",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "538e97822818426dec387f146378bddd2ea472db2e1268e3a335a5310fc5efb5"
+    },
+    "p3_outbox": {
+      "columns": [
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "event_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "publisher",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "subject",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "",
+          "name": "envelope_json",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "created_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "published_at",
+          "nullable": true
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "attempts",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "last_error",
+          "nullable": true
+        }
+      ],
+      "columns_sha256": "ce0ca05418f1d9b8840d89e5b79e97c97e5ce7cd6a3e2cbb0b39287dfccc7487"
+    },
+    "p3_rejections": {
+      "columns": [
+        {
+          "data_type": "bigint",
+          "default": "nextval('p3_rejections_seq_seq'::regclass)",
+          "name": "seq",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "rejection_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_id",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "operation",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "lease_owner",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "owner_node_id",
+          "nullable": true
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "lease_id",
+          "nullable": true
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "fencing_token",
+          "nullable": true
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "lease_generation",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "reason",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "'{}'::jsonb",
+          "name": "detail",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "occurred_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "23d81a03d0e5dabbd26e6df3716bb0fdb888b1535a75aee44a175477e24d689b"
+    },
+    "p3_results": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "workflow_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "agent_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "node_id",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "lease_id",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "lease_generation",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "fencing_token",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "idempotency_key",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "input_digest",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "output_digest",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "",
+          "name": "output_json",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "created_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "4e0860ef58e63de53a37824a039fdab8afd5bb52eaf366287d1d9c4941890a94"
+    },
+    "p3_run_meta": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "key",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "value",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "updated_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "3e51d57d4dcd7fdb8d1ee316a1465d61509e6118f15b5434ce3a1b488b3bf511"
+    },
+    "p3_schedulers": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "scheduler_id",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "boot_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "started_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "last_seen_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "stopped_at",
+          "nullable": true
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "restart_count",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "claim_wins",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "claim_rejections",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "a83341a458c30171fcdf472c4790ef8b4c00c9fc3a46e8d3195f9689be341bea"
+    },
+    "p3_side_effect_ledger": {
+      "columns": [
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "effect_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "idempotency_key",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_id",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "lease_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "lease_owner",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "owner_node_id",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "lease_generation",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "",
+          "name": "fencing_token",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "effect_type",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "payload_digest",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "",
+          "name": "payload_json",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "committed_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "74f281b9bae2b994d77a0c8a5311758549fb8baeabb0e7419932a5555f4bb5bc"
+    },
+    "p3_tasks": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "workflow_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "task_type",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "",
+          "name": "payload",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "input_digest",
+          "nullable": false
+        },
+        {
+          "data_type": "boolean",
+          "default": "true",
+          "name": "checkpointable",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "4",
+          "name": "steps",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "attempt",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "3",
+          "name": "max_attempts",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "0",
+          "name": "fencing_token",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "0",
+          "name": "lease_generation",
+          "nullable": false
+        },
+        {
+          "data_type": "uuid",
+          "default": "",
+          "name": "current_checkpoint_id",
+          "nullable": true
+        },
+        {
+          "data_type": "integer",
+          "default": "0",
+          "name": "current_checkpoint_version",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "1",
+          "name": "state_version",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "idempotency_key",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "result_ref",
+          "nullable": true
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "last_error",
+          "nullable": true
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "available_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "created_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "updated_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "completed_at",
+          "nullable": true
+        }
+      ],
+      "columns_sha256": "1c35c284e4df80c1bf0d7b09eb812902d520e1a5702688b8225e9c3d3bb04f6f"
+    },
+    "p3_workflow_results": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "workflow_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "task_count",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "succeeded_count",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "failed_count",
+          "nullable": false
+        },
+        {
+          "data_type": "integer",
+          "default": "",
+          "name": "cancelled_count",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "aggregate_digest",
+          "nullable": false
+        },
+        {
+          "data_type": "jsonb",
+          "default": "",
+          "name": "summary_json",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "created_at",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "76acb8b06aabba48e8ceb1b120c71bfd6b97b45f5465997c0e7db0e385434bbf"
+    },
+    "p3_workflows": {
+      "columns": [
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "workflow_id",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "title",
+          "nullable": false
+        },
+        {
+          "data_type": "text",
+          "default": "",
+          "name": "status",
+          "nullable": false
+        },
+        {
+          "data_type": "bigint",
+          "default": "1",
+          "name": "state_version",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "created_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "clock_timestamp()",
+          "name": "updated_at",
+          "nullable": false
+        },
+        {
+          "data_type": "timestamp with time zone",
+          "default": "",
+          "name": "finished_at",
+          "nullable": true
+        },
+        {
+          "data_type": "jsonb",
+          "default": "'{}'::jsonb",
+          "name": "metadata",
+          "nullable": false
+        }
+      ],
+      "columns_sha256": "56a8e8fe91824172c2b65abf287e43217abc94b3d4b778b4ac9fe4d42c4d2a3b"
+    }
+  },
+  "trigger_count": 12,
+  "triggers": [
+    {
+      "function": "p3_checkpoint_blob_guard",
+      "table": "p3_checkpoint_blobs",
+      "trigger": "p3_checkpoint_blob_guard"
+    },
+    {
+      "function": "p3_checkpoint_guard",
+      "table": "p3_checkpoints",
+      "trigger": "p3_checkpoints_guard"
+    },
+    {
+      "function": "p3_checkpoint_immutable",
+      "table": "p3_checkpoints",
+      "trigger": "p3_checkpoints_immutable"
+    },
+    {
+      "function": "p3_append_only",
+      "table": "p3_events",
+      "trigger": "p3_events_append_only"
+    },
+    {
+      "function": "p3_fencing_counter_guard",
+      "table": "p3_fencing_counter",
+      "trigger": "p3_fencing_counter_guard"
+    },
+    {
+      "function": "p3_lease_guard",
+      "table": "p3_leases",
+      "trigger": "p3_leases_guard"
+    },
+    {
+      "function": "p3_append_only",
+      "table": "p3_results",
+      "trigger": "p3_results_append_only"
+    },
+    {
+      "function": "p3_result_fence_guard",
+      "table": "p3_results",
+      "trigger": "p3_results_fence_guard"
+    },
+    {
+      "function": "p3_append_only",
+      "table": "p3_side_effect_ledger",
+      "trigger": "p3_effects_append_only"
+    },
+    {
+      "function": "p3_effect_fence_guard",
+      "table": "p3_side_effect_ledger",
+      "trigger": "p3_effects_fence_guard"
+    },
+    {
+      "function": "p3_task_guard",
+      "table": "p3_tasks",
+      "trigger": "p3_tasks_guard"
+    },
+    {
+      "function": "p3_workflow_guard",
+      "table": "p3_workflows",
+      "trigger": "p3_workflows_guard"
+    }
+  ]
+}

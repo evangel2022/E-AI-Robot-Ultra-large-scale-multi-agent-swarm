@@ -1,0 +1,45 @@
+{
+  "lab": "P3 Docker RC logical backup/restore (scripts/pg_backup.sh, scripts/pg_restore.sh)",
+  "scope": "Local RC; logical custom-format backup only; no PITR/WAL archiving/off-site storage",
+  "backup_tool": "pg_dump -Fc -Z 6 --no-owner --no-privileges (inside container; PGPASSWORD from container env; no secret in argv/logs)",
+  "restore_tool": "pg_restore --no-owner --no-privileges --exit-on-error into fresh scratch DB; sha256 + .meta table/row-count verification; protected DB names refused",
+  "schema_backup": {
+    "file": "backups/pgrestore-src.dump",
+    "bytes": 49329,
+    "sha256": "c119561e48bf0d25d5163007d5bf8d549543df6704d7c469f9c8d7e22f85c668",
+    "tables": 16,
+    "rows": "0 (official RC DB empty at backup time 2026-12-20T11:25:31Z)",
+    "pg_restore_list_ok": true,
+    "restore_target": "p3swarm_restore_verify in isolated postgres:16 container p3pgtest-restore",
+    "restored_tables": 16,
+    "count_mismatches": 0,
+    "triggers_p3": 12,
+    "result": "PASS",
+    "log": "logs/pg-backup-restore-test.log"
+  },
+  "nonempty_roundtrip": {
+    "file": "backups/pgrestore-seeded.dump",
+    "bytes": 49656,
+    "sha256": "2e65941828720b01fa247fe83f347c2dee802894014bf267e75d5cabb64d8f62",
+    "source_db": "p3swarm_restore_seed (scratch; 2 p3_run_meta, 2 p3_workflows, 2 p3_tasks, fencing_counter=7)",
+    "tables": 16,
+    "restore_target": "p3swarm_restore_verify fresh scratch DB",
+    "restored_rows": "run_meta=2, workflows=2, tasks=2, fencing_counter=7",
+    "count_mismatches": 0,
+    "result": "PASS",
+    "log": "logs/pg-nonempty-restore-test.log"
+  },
+  "safety_checks": {
+    "protected_name_refused": true,
+    "refusal_exit": 65,
+    "official_p3_tasks_unchanged_by_restore": true,
+    "scratch_db_absent_on_official_primary": true,
+    "official_db_written_by_lab": false
+  },
+  "limitations": [
+    "Official backup was taken while DB empty (schema only); non-empty data round-trip verified on scratch DB.",
+    "Logical backup only; no WAL archiving/PITR, scheduling, off-host/encrypted storage.",
+    "Restore to the official primary volume / automated recovery is not tested; restore helper targets a scratch DB only.",
+    "Backups during active writes: pg_dump snapshot is consistent, but .meta per-table counts are read afterwards and may differ from the dump snapshot; verify counts when quiescent."
+  ]
+}

@@ -1,0 +1,66 @@
+=== FULL RUN (27/30; 3 harness bugs, raw preserved) ===
+==============================================================================
+P3 Docker RC.2 tamper suite
+run_dir: <workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800
+evidence_root: <workspace>/p3-docker-rc2/artifacts
+rc_dir: <workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2
+cases: 30
+control (untouched copy): local=PASS rc=PASS_WITH_RESERVATIONS checks=54/54 failed=[]
+[DETECTED] lease_owner_change           expected=['fencing.final_owner_matches_grant_task_lease'] matched=['fencing.final_owner_matches_grant_task_lease']
+[DETECTED] fencing_token_rollback       expected=['fencing.final_owner_matches_grant_task_lease'] matched=['fencing.final_owner_matches_grant_task_lease']
+[DETECTED] checkpoint_blob_tamper       expected=['checkpoints.blobs_digest_content_state_chain'] matched=['checkpoints.blobs_digest_content_state_chain']
+[DETECTED] checkpoint_delete            expected=['checkpoints.versions_contiguous_and_pointer'] matched=['checkpoints.versions_contiguous_and_pointer']
+[DETECTED] result_delete                expected=['results.exactly_one_per_succeeded'] matched=['results.exactly_one_per_succeeded']
+[DETECTED] result_digest_tamper         expected=['results.output_recomputed_and_digests', 'workflows.status_counts_aggregate_recomputed'] matched=['results.output_recomputed_and_digests', 'workflows.status_counts_aggregate_recomputed']
+[DETECTED] result_output_tamper         expected=['results.output_recomputed_and_digests'] matched=['results.output_recomputed_and_digests']
+[DETECTED] event_delete                 expected=['events.seq_ids_counts_and_timeline'] matched=['events.seq_ids_counts_and_timeline']
+[DETECTED] event_fence_tamper           expected=['fencing.event_fence_consistency'] matched=['fencing.event_fence_consistency']
+[DETECTED] workflow_state_change        expected=['workflows.status_counts_aggregate_recomputed'] matched=['workflows.status_counts_aggregate_recomputed']
+[DETECTED] outbox_delete                expected=['outbox.records_envelope_and_published'] matched=['outbox.records_envelope_and_published']
+[DETECTED] rejection_removal            expected=['fencing.old_token_rejections_recorded', 'artifacts.stats_consistency', 'events.seq_ids_counts_and_timeline'] matched=['fencing.old_token_rejections_recorded', 'artifacts.stats_consistency']
+[DETECTED] old_token_forged_result      expected=['fencing.old_tokens_no_effective_result_or_effect', 'results.exactly_one_per_succeeded'] matched=['fencing.old_tokens_no_effective_result_or_effect', 'results.exactly_one_per_succeeded']
+[DETECTED] fault_status_overclaim       expected=['faults.summary_present_and_honest', 'faults.summary_counts_consistent', 'labels.honest_no_overclaim_24h_multihost'] matched=['faults.summary_present_and_honest', 'faults.summary_counts_consistent']
+[DETECTED] fault_pass_to_fail           expected=['faults.no_failed_local_faults', 'faults.summary_counts_consistent'] matched=['faults.no_failed_local_faults', 'faults.summary_counts_consistent']
+[DETECTED] scale_count_tamper           expected=['scale.100_300_1000_agents_with_results'] matched=['scale.100_300_1000_agents_with_results']
+[DETECTED] perf_tamper                  expected=['perf.recomputed_from_db'] matched=['perf.recomputed_from_db']
+[DETECTED] baseline_manifest_tamper     expected=['baseline.p3_manifest_512_unchanged'] matched=['baseline.p3_manifest_512_unchanged']
+[DETECTED] verdict_tamper               expected=['labels.honest_no_overclaim_24h_multihost'] matched=['labels.honest_no_overclaim_24h_multihost']
+[DETECTED] stats_count_tamper           expected=['artifacts.stats_consistency'] matched=['artifacts.stats_consistency']
+[DETECTED] duplicate_effect_insert      expected=['effects.one_final_effect_per_result'] matched=['effects.one_final_effect_per_result']
+[NOT-DETECTED] rc2_manifest_tamper          expected=['baseline.rc2_manifest_and_manifest_json'] matched=[]
+    error: TypeError: write_text() got an unexpected keyword argument 'newline'
+[DETECTED] rc2_tar_tamper               expected=['baseline.rc2_tar_sha256_and_structure'] matched=['baseline.rc2_tar_sha256_and_structure']
+[NOT-DETECTED] rc1_retention_tamper         expected=['baseline.rc1_retention_sha256sums_8916_and_tar'] matched=[]
+    error: TypeError: write_text() got an unexpected keyword argument 'newline'
+[DETECTED] rc1_tar_tamper               expected=['baseline.rc1_retention_sha256sums_8916_and_tar'] matched=['baseline.rc1_retention_sha256sums_8916_and_tar']
+[DETECTED] env_present_tamper           expected=['baseline.rc2_workspace_hygiene_env_and_version'] matched=['baseline.rc2_workspace_hygiene_env_and_version']
+[NOT-DETECTED] env_example_secret_tamper    expected=['baseline.rc2_workspace_hygiene_env_and_version'] matched=[]
+    error: NameError: name 're' is not defined
+[DETECTED] secret_leak_tamper           expected=['security.secret_scan_rc2_and_evidence'] matched=['security.secret_scan_rc2_and_evidence']
+[DETECTED] trivy_high_tamper            expected=['security.trivy_vuln_scan_high_critical'] matched=['security.trivy_vuln_scan_high_critical']
+[DETECTED] soak_duration_tamper         expected=['soak.short_soak_10_30min_db_samples_restarts'] matched=['soak.short_soak_10_30min_db_samples_restarts']
+------------------------------------------------------------------------------
+control_clean_pass: True
+cases: 30, detected as expected: 27
+source_unchanged: True
+tamper_summary: <workspace>/p3-docker-rc2/artifacts/verifier/tamper_summary.json
+written: <workspace>/p3-docker-rc2/artifacts/verifier/tamper_summary.json, <workspace>/p3-docker-rc2/artifacts/verifier/tamper_run.log
+
+=== HARNESS-FIXED SUBSET RERUN (3/3 detected) ===
+==============================================================================
+P3 Docker RC.2 tamper suite
+run_dir: <workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800
+evidence_root: <workspace>/p3-docker-rc2/artifacts
+rc_dir: <workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2
+cases: 30
+control (untouched copy): local=PASS rc=PASS_WITH_RESERVATIONS checks=54/54 failed=[]
+[DETECTED] rc2_manifest_tamper          expected=['baseline.rc2_manifest_and_manifest_json'] matched=['baseline.rc2_manifest_and_manifest_json']
+[DETECTED] rc1_retention_tamper         expected=['baseline.rc1_retention_sha256sums_8916_and_tar'] matched=['baseline.rc1_retention_sha256sums_8916_and_tar']
+[DETECTED] env_example_secret_tamper    expected=['baseline.rc2_workspace_hygiene_env_and_version'] matched=['baseline.rc2_workspace_hygiene_env_and_version']
+------------------------------------------------------------------------------
+control_clean_pass: True
+cases: 3, detected as expected: 3
+source_unchanged: True
+tamper_summary: <workspace>/p3-docker-rc2/artifacts/verifier/tamper-subset/tamper_summary.json
+written: <workspace>/p3-docker-rc2/artifacts/verifier/tamper-subset/tamper_summary.json, <workspace>/p3-docker-rc2/artifacts/verifier/tamper-subset/tamper_run.log
+

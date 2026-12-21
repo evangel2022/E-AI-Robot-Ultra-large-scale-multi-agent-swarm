@@ -1,0 +1,8 @@
+P3 Docker RC.2 tamper suite — 2026-12-20T16:11:50Z
+run_dir: <workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800
+rc_dir: <workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2
+control_clean_pass: True; source_unchanged: True
+cases: 3; detected as expected: 3
+[PASS] rc2_manifest_tamper          expected=['baseline.rc2_manifest_and_manifest_json'] matched=['baseline.rc2_manifest_and_manifest_json'] detected=True
+[PASS] rc1_retention_tamper         expected=['baseline.rc1_retention_sha256sums_8916_and_tar'] matched=['baseline.rc1_retention_sha256sums_8916_and_tar'] detected=True
+[PASS] env_example_secret_tamper    expected=['baseline.rc2_workspace_hygiene_env_and_version'] matched=['baseline.rc2_workspace_hygiene_env_and_version'] detected=True

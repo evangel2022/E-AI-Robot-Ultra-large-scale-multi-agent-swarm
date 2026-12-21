@@ -1,0 +1,42 @@
+{
+  "name": "p3-docker-rc.2-open-source",
+  "version": "0.3.0-docker-rc.2",
+  "release": "P3 Docker RC.2 — open-source release tree",
+  "author": "Lei Meng <evangel2022@163.com>",
+  "generated_at": "2026-12-21T18:09:04+08:00",
+  "scope": "single-host Docker multi-container research/development release; NOT real multi-host; 24h soak NOT RUN; NOT production-security-certified; P3 overall BLOCKED",
+  "verification": {
+    "local_docker_verdict": "PASS",
+    "commit_review_verdict": "READY_WITH_RESERVATIONS",
+    "verifier_checks": "54/54 PASS (0 failed)",
+    "tamper": "30/30 detected as expected; control clean; source unchanged",
+    "package_recheck": "11/11 PASS",
+    "public_evidence_check": "24/24 PASS",
+    "reservations": 13
+  },
+  "file_count": 9070,
+  "total_bytes": 438857147,
+  "sha256sums_sha256": "4d160cbf5cbb057df2dda3201340fe0b5f966b16565807fc5fdd81b718dc3f09",
+  "sha256sums_bytes": 1272969,
+  "sha256sums_excludes": [
+    "PUBLIC_SHA256SUMS.txt",
+    "PUBLIC_MANIFEST.json"
+  ],
+  "covered_files_note": "PUBLIC_SHA256SUMS.txt covers every regular file in the public tree except itself and PUBLIC_MANIFEST.json. file_count/total_bytes count those covered files.",
+  "acceptance_archive": {
+    "run_id": "p3docker-rc2-20261220-223800",
+    "rc2_archive": "p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+    "rc2_archive_sha256": "1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8",
+    "rc2_archive_bytes": 93676995,
+    "rc2_archive_covered_files": 9055,
+    "rc2_archive_total_bytes": 437319208,
+    "rc1_sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+    "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2",
+    "p3_baseline_sha256": "99fbe8bddb6d6aa7f1b5ca9d40dd1a6563adc31603338036e561ad165db05d0d",
+    "p0_p2_baseline_sha256": "f560c4991ae2c07cdd0c47e9c08c21fb8cd8f0842baa8607f7027962f4f26f2a"
+  },
+  "public_evidence_note": "Accepted evidence in this public tree is a path-redacted copy (local workspace paths/host/user paths normalized; raw DB exports and numeric results unchanged). The unmodified original RC.1/RC.2 archives remain authoritative. See p3-docker-rc2/artifacts/REDACTION_NOTICE.md and docs/09-EVIDENCE.md.",
+  "not_in_public_tree": "P0-P2/P3 historical research trees, full RC.1 package/evidence, internal audit/engineering docs, release-engineering scripts, tuning/temp logs, personal paths, .env and credentials. Review artifacts (whitelist/exclusions/credential scan/pre-commit review/proposed commit message) live in release-review/ outside this tree.",
+  "license": "MIT for project-owned RC code (LICENSE); third-party vendored crates and upstream images retain their own licenses (THIRD_PARTY_NOTICES.md); 175 vendored crates / 304 LICENSE* files retained.",
+  "git": "No Git repository was found locally; expected remote is private and empty. No Git init/add/commit/tag/push or publication was executed. This tree is prepared for commit review."
+}

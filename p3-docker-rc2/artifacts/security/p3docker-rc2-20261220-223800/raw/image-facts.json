@@ -1,0 +1,71 @@
+[
+  {
+    "image": "p3-runtime:local",
+    "present": true,
+    "id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user": "10001:10001",
+    "entrypoint": "/usr/local/bin/p3-entrypoint",
+    "cmd": "/usr/local/bin/p3-verify --help",
+    "env_count": 1,
+    "env_keys": [
+      "PATH"
+    ],
+    "history_lines": 15,
+    "secret_hits": [],
+    "size_bytes": 351093374,
+    "created": "2026-12-20T11:27:58.045168079Z"
+  },
+  {
+    "image": "p3-postgres:local",
+    "present": true,
+    "id": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+    "user": "",
+    "entrypoint": "/usr/local/bin/pg-entrypoint.sh",
+    "cmd": "postgres",
+    "env_count": 6,
+    "env_keys": [
+      "PATH",
+      "GOSU_VERSION",
+      "LANG",
+      "PG_MAJOR",
+      "PG_VERSION",
+      "PGDATA"
+    ],
+    "history_lines": 36,
+    "secret_hits": [],
+    "size_bytes": 636542045,
+    "created": "2026-12-20T11:20:58.235142053Z"
+  },
+  {
+    "image": "p3-nats:local",
+    "present": true,
+    "id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+    "user": "10002:10002",
+    "entrypoint": "/usr/local/bin/nats-server",
+    "cmd": "",
+    "env_count": 1,
+    "env_keys": [
+      "PATH"
+    ],
+    "history_lines": 9,
+    "secret_hits": [],
+    "size_bytes": 40808741,
+    "created": "2026-12-20T11:20:35.114550007Z"
+  },
+  {
+    "image": "p3-netfault:local",
+    "present": true,
+    "id": "sha256:7f9e3e8d33ea1714a3f24422c601653883d61da0622794443d94b25d3270433b",
+    "user": "",
+    "entrypoint": "/bin/sh -c",
+    "cmd": "exec sh",
+    "env_count": 1,
+    "env_keys": [
+      "PATH"
+    ],
+    "history_lines": 5,
+    "secret_hits": [],
+    "size_bytes": 29683713,
+    "created": "2026-12-20T11:16:36.756721423Z"
+  }
+]

@@ -1,0 +1,13 @@
+p3-netfault:local image self-test (scratch network nf-selftest; alpine:3.20 peer/target; NOT p3docker containers)
+image: p3-netfault:local sha256:930955b0b7f09c71beedd3010b310aa68ec6d133612ca731e82f8dc825f2c927 (built from deploy/netfault/Dockerfile)
+evidence source: operator console output captured during preparation; values below transcribed from that run.
+- baseline ping peer 172.31.0.2: 4/4 received, 0% loss, rtt avg 0.168 ms
+- tc qdisc add dev eth0 root netem delay 300ms 80ms distribution normal -> qdisc "netem 8001: ... delay 300ms 80ms seed ..."
+  ping: 5/5 received, 0% loss, rtt min/avg/max/mdev = 182.586/321.909/407.425/74.457 ms
+- tc qdisc del ...; add root netem loss 20% -> qdisc "netem 8002: ... loss 20%"
+  ping: 12 transmitted, 8 received, 33.3333% packet loss (configured 20%, n=12)
+- tc qdisc del; iptables -I OUTPUT -d 172.31.0.2 -p icmp -j DROP
+  ping: 2 transmitted, 0 received, 100% packet loss; rule shown as "-A OUTPUT -d 172.31.0.2/32 -p icmp -j DROP"
+- iptables -D OUTPUT -d 172.31.0.2 -p icmp -j DROP
+  ping: 2/2 received, 0% loss; scratch containers/network removed.
+NOTE: this is a scratch-container self-test of the sidecar mechanics only; it is NOT one of the DOCKER-NET* fault records (those were not executed in the official fault run).

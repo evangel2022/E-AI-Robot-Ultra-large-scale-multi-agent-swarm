@@ -1,0 +1,25 @@
+[p3docker-db-primary] postgres processes:
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+[p3docker-db-standby] postgres processes:
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+postgres               999 postgres
+[p3docker-nats-1] exec id -u=10002 user=nats
+[p3docker-nats-2] exec id -u=10002 user=nats
+[p3docker-nats-3] exec id -u=10002 user=nats
+[p3docker-scheduler-1] exec id -u=10001 user=
+[p3docker-scheduler-2] exec id -u=10001 user=
+[p3docker-scheduler-3] exec id -u=10001 user=
+[p3docker-node-1] exec id -u=10001 user=
+[p3docker-node-2] exec id -u=10001 user=
+[p3docker-node-3] exec id -u=10001 user=
+[p3docker-node-4] exec id -u=10001 user=

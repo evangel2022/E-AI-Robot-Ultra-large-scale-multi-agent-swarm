@@ -1,0 +1,29 @@
+[package]
+name = "p3-netlab"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.80"
+description = "P3 application-level clock/partition lab, security negative tests, redaction and resource-limit policy (LOCAL_LAB / SIMULATED only)"
+publish = false
+
+[[bin]]
+name = "p3-netlab"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+p3-core = { path = "../p3-core" }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.143"
+sha2 = "0.10.9"
+thiserror = "2.0.18"
+tokio = { version = "1.52", features = ["macros", "rt-multi-thread", "time", "sync", "signal", "net"] }
+tokio-postgres = "0.7.19"
+uuid = { version = "1.26", features = ["v4", "serde"] }
+
+# Intentionally a self-contained workspace: p3-netlab is a lab/negative-test
+# harness that must build even while p3/crates/p3-store and p3-node are still
+# under construction. It is NOT a member of p3/Cargo.toml. Build with:
+#   cargo test  --manifest-path p3/crates/p3-netlab/Cargo.toml --offline
+#   cargo build --manifest-path p3/crates/p3-netlab/Cargo.toml --offline
+[workspace]

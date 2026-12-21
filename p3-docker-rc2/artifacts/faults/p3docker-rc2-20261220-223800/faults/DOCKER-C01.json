@@ -1,0 +1,170 @@
+{
+  "id": "DOCKER-C01",
+  "name": "scheduler-1 SIGKILL during active workload -> auto-restart -> workflow completes",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "DOCKER_CONTAINER",
+  "status": "PASS",
+  "passed": true,
+  "injected_at": "2026-12-20T14:49:13.026Z",
+  "recovered_at": "2026-12-20T14:49:19.316Z",
+  "recovery_ms": 6290,
+  "command": "docker kill p3docker-scheduler-1; wait workflow; p3-docker-tools validate --workflow <wf>",
+  "before": {
+    "workflow_id": "rc2df-2249-c01",
+    "workflow": {
+      "status": "RUNNING",
+      "state_version": 1,
+      "finished_at": null,
+      "created_at": "2026-12-20T22:49:12.177592+08:00"
+    },
+    "counts": {
+      "total": 140,
+      "pending": 75,
+      "leased": 9,
+      "running": 56,
+      "succeeded": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 0,
+      "distinct_tasks": 0,
+      "min_token": null,
+      "max_token": null
+    },
+    "effects": {
+      "count": 0,
+      "distinct_tasks": 0
+    },
+    "checkpoints": {
+      "count": 30,
+      "tasks_with_checkpoint": 30,
+      "max_version": 1
+    },
+    "outbox": {
+      "count": 0,
+      "pending": 0,
+      "published": 0
+    },
+    "rejections": 121,
+    "events": 152,
+    "event_types": {
+      "ACQUIRED": 65,
+      "CHECKPOINT_SAVED": 30,
+      "STARTED": 56,
+      "WORKFLOW_CREATED": 1
+    }
+  },
+  "after": {
+    "workflow_id": "rc2df-2249-c01",
+    "workflow": {
+      "status": "SUCCEEDED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:49:16.515493+08:00",
+      "created_at": "2026-12-20T22:49:12.177592+08:00"
+    },
+    "counts": {
+      "total": 140,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 140,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 140,
+      "distinct_tasks": 140,
+      "min_token": 42,
+      "max_token": 181
+    },
+    "effects": {
+      "count": 140,
+      "distinct_tasks": 140
+    },
+    "checkpoints": {
+      "count": 1120,
+      "tasks_with_checkpoint": 140,
+      "max_version": 8
+    },
+    "outbox": {
+      "count": 141,
+      "pending": 141,
+      "published": 0
+    },
+    "rejections": 194,
+    "events": 1822,
+    "event_types": {
+      "ACQUIRED": 140,
+      "CHECKPOINT_SAVED": 1120,
+      "RENEWED": 280,
+      "RESULT_COMMITTED": 140,
+      "STARTED": 140,
+      "WORKFLOW_CREATED": 1,
+      "WORKFLOW_FINALIZED": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "seed_ok",
+      "pass": true,
+      "detail": "workflow=rc2df-2249-c01"
+    },
+    {
+      "name": "workload_active_before_kill",
+      "pass": true,
+      "detail": "leased_or_running=48 after 171 ms"
+    },
+    {
+      "name": "scheduler_restarted_new_pid",
+      "pass": true,
+      "detail": "pid 16267->18129; restart_count 0->0 (Docker RestartCount can stay 0 across kill+policy restart; PID/StartedAt/DB boot_id are authoritative); healthy_ms=6188"
+    },
+    {
+      "name": "workflow_succeeded",
+      "pass": true,
+      "detail": "status=SUCCEEDED; wait_ms=97"
+    },
+    {
+      "name": "all_tasks_succeeded_no_failed",
+      "pass": true,
+      "detail": "succeeded=140/140 failed=0 pending=0 running=0"
+    },
+    {
+      "name": "one_result_per_task",
+      "pass": true,
+      "detail": "results=140 distinct=140"
+    },
+    {
+      "name": "one_effect_per_task",
+      "pass": true,
+      "detail": "effects=140 distinct=140"
+    },
+    {
+      "name": "tools_validate_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True checks=19/19"
+    },
+    {
+      "name": "scheduler_restart_count_in_db",
+      "pass": true,
+      "detail": "p3_schedulers restart_count=2"
+    }
+  ],
+  "evidence_files": [
+    "raw/DOCKER-C01-seed.json",
+    "raw/DOCKER-C01-active-leases-before.json",
+    "raw/DOCKER-C01-kill.txt",
+    "raw/DOCKER-C01-manual-start.txt",
+    "raw/DOCKER-C01-validate.json",
+    "db/DOCKER-C01-after.json",
+    "raw/DOCKER-C01-inspect-p3docker-scheduler-1.json",
+    "raw/DOCKER-C01-p3docker-scheduler-1.log",
+    "raw/DOCKER-C01-p3docker-scheduler-2.log",
+    "raw/DOCKER-C01-p3docker-scheduler-3.log",
+    "raw/DOCKER-C01-p3docker-node-1.log"
+  ],
+  "limitations": [
+    "Single-host Docker Desktop; scheduler death does not invalidate DB-authoritative leases; no multi-host/network-partition claim."
+  ]
+}

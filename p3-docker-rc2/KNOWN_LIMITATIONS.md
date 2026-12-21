@@ -1,0 +1,70 @@
+# P3 Docker RC — Known Limitations & Explicit Non-Claims
+
+**Version:** `0.3.0-docker-rc.2` (research/development release candidate; **not published**: no Git commit/tag/push, no GitHub Release, no image registry push, no package publication)
+**Date:** 2026-12-20 (Asia/Shanghai)
+**Scope:** P3 reliability kernel packaged as a **single-host Docker multi-container RC** on Docker Desktop (Linux engine), run `p3docker-rc2-20261220-223800`.
+
+This document lists what this RC **does not** claim. It is an open-source research/development release — **not a production security certification**, **not** a production system, **not** a real multi-host deployment, and **not** a 24-hour soak. 本文件所有数值均来自最终 RC.2 证据（`artifacts/`）；未验证项明确标注 NOT_RUN/NOT_VERIFIED，不视为通过。
+
+## 1. Scope & status boundaries
+
+| Item | Status | Notes |
+|---|---|---|
+| Single-host Docker multi-container deployment | **VERIFIED (local Docker)** — clean deploy 12/12 healthy; core 52/52; 12/12 non-root/healthy in security audit | All containers run on one Windows 11 host under one Docker Desktop Linux engine; same kernel, same physical host. RC.2 uses fresh `p3rc2-*` volumes and auto-generated random local `.env`. |
+| Real multi-host / 3 independent hosts | **OUT OF SCOPE — cancelled/not required for this release** | Same-host containers are **not independent failure domains**; a host power-off, kernel panic, disk loss or Docker engine outage takes every container down together. **P3 overall remains BLOCKED.** |
+| 24-hour soak | **NOT_RUN — cancelled/not required for this release** | No 24 h wall-clock soak was executed. RC.2 runs a short soak (requested 660 s ≈ 11 min, 50 批 / 600 任务全部成功 / 5 次重启 / 51 采样); it does **not** substitute for 24 h. |
+| Real host power-off | **NOT_RUN / OUT OF SCOPE** | Container stop/kill/restart only; no physical host power-off, kernel panic or disk loss. Multi-host power-off cancelled/not required this release. |
+| Cross-host network partition | **OUT OF SCOPE** | Faults are container-scoped (`tc netem`, `iptables`, `docker network disconnect`) on one host; they do not exercise real cross-host links, NTP or routing. Multi-host partition cancelled/not required this release. |
+| Real host clock skew / NTP loss | **NOT_RUN** | P3 lease authority is PostgreSQL `clock_timestamp()`; no real host clock manipulation was performed. |
+| Live TLS / mTLS | **STATIC_ONLY** | Base compose uses plaintext inside the private Docker bridge network; TLS/mTLS templates exist from P3 but are **not enabled/live-verified** in this RC. **Production TLS/mTLS certification is cancelled/not required for this release.** Do not assume transport encryption. |
+| Production authentication / secret management / key rotation | **NOT_IMPLEMENTED** | Random local credentials in `.env` (RC.2 improvement: auto-generated random local `.env`, placeholders refused) are local-only hygiene; no Vault/KMS/SSO, no production key rotation drill. **Production key rotation cancelled/not required this release.** `.env` must never be committed or reused in production. |
+| Enterprise HA / PITR | **NOT_IMPLEMENTED / NOT REQUIRED this release** | Same-host PG/NATS lab only; no automatic failover, no PITR/WAL archiving, no production RPO/RTO SLA. |
+| PostgreSQL HA | **LOCAL LAB ONLY** | Primary + standby are two containers on the same host. Streaming replication + controlled manual promotion are lab-tested; **not** automatic failover, not Patroni/repmgr, not multi-host HA, no production SLA. |
+| NATS cluster HA | **LOCAL LAB ONLY** | 3 NATS containers on the same host; R3 stream and leader-failover evidence are lab evidence only. |
+| NATS runtime integration with the P3 outbox | **NOT_IMPLEMENTED** | See §3 outbox semantics. |
+| Production capacity / SLO | **NOT_CLAIMED** | 100/300/1000-agent results (100/100, 300/300, 1000/1000; 2,079/3,661/10,605 ms; 48.10/81.94/94.30 tasks/s) are single-host Docker baselines, not capacity guarantees. |
+| Production security certification | **NOT_CLAIMED** | RC.2 includes a point-in-time Trivy 0.77.0 offline secret/misconfig scan (image CVE scan NOT_VERIFIED), security audit `PASS_WITH_FINDINGS` (16 VERIFIED / 2 STATIC_ONLY / 1 NOT_VERIFIED / 1 FINDING / 0 FAIL), and open-source checks — none is a production security certification. |
+| Git / release publication | **NOT_PERFORMED** | No Git init/commit/tag/push, no GitHub Release, no image push, no package publication. The repo is not a Git repository (`git status` → fatal). The RC exists only as local files + tarball + SHA-256 checksums. |
+
+## 2. Outbox and NATS semantics (explicit clarification)
+
+- **Outbox = DB-internal persistent records.** `p3_outbox` rows are written in the same PostgreSQL transaction as the result/workflow state.
+- **`pending` = result/workflow event rows awaiting delivery.** A pending row is not evidence of a lost result; it is a delivery backlog record.
+- **NO Outbox→NATS runtime relay/consumer in this release.** P3 runtime has no NATS publisher or consumer; the outbox relay is bench/tools-side or absent.
+- **No delivery guarantee is claimed** for outbox rows to NATS or any external broker, and **pending rows are not cleared** (no ack/archive/retention path in this RC).
+- **NATS 3-node cluster is deployed and independently lab-tested** (cluster health, routes, leader failover, consumer/dedupe in the isolated lab) but **is not in the fenced result path**. Lease/result/effect correctness is enforced by PostgreSQL triggers and the fenced ledger, not by NATS.
+- The fenced result boundary is PostgreSQL; "NATS at-least-once" remains a messaging property, not a claim about how this RC delivers outbox rows.
+
+## 3. Technical limitations carried over from P3
+
+1. **PostgreSQL is the single authority.** Lease ownership, expiry and fencing tokens are decided by PostgreSQL `clock_timestamp()` + row locks + triggers. If PostgreSQL is unavailable, no new leases/commits succeed; the system is not available during DB loss. A promoted standby requires manual/controlled application DSN cutover in the lab.
+2. **Fencing is a DB-boundary guarantee.** Old-token results/effects are rejected by DB triggers; an old executor may still burn CPU locally. External systems that cannot honor fencing or idempotency keys are unsupported for automatic retry. Exactly-once across PostgreSQL + NATS + external APIs is **not** claimed; the fenced ledger gives effectively-once *business state* within the tested DB scope.
+3. **Checkpoint support is limited to the deterministic chain executor** (`p3_checkpointable_chain`, version `1.0`, state `{step,value}`). Arbitrary agent/tool state is not checkpointable; `checkpointable=false` tasks restart from scratch. Corrupt/incompatible checkpoints fail closed (task FAILED, no result).
+4. **NATS is not the lease authority and not in the result commit path.** Message delivery semantics remain at-least-once; consumers/ledger must be idempotent. JetStream dedupe applies only where a message ID is supplied.
+5. **No `p3-validator` or `p3-fault-controller` container.** P3 workflow finalization is transactional in PostgreSQL and the independent verifier recomputes results; the fault controller is the host-side script, which uses the Docker CLI. The runtime image does not mount `docker.sock`; no privileged service container.
+6. **No production auth/TLS/secret vault.** Compose runs on a local Docker bridge network with **no published DB/NATS ports**. Node/scheduler admin ports (`19201–19204`, `19301–19303`) are internal only, reachable only from the Docker network / via `docker exec`; do not publish them.
+7. **Local image supply.** The daemon could not pull base images from Docker Hub in this environment; local `debian:bookworm-slim`, `postgres:16`, `alpine:3.20` images were used. The `Dockerfile` builder fetches Rust 1.100.1 and Debian packages at build time; `build/workspace/vendor` allows offline **Cargo** builds (with toolchain and OS packages present). See `docs/08-REPRODUCE.md`.
+8. **Source-build outcome in this environment: UNVERIFIED / FAILED-in-env.** Direct multi-stage `Dockerfile` `docker build` was attempted twice (~22:33, ~22:36) and stalled on Debian apt `Packages` downloads (`Ign:4 ... bookworm/main`; timeouts/retries; no cargo compile reached). A local builder-base workaround was too slow/blocked and abandoned per the task's external-network allowance. The official RC.2 image is **`Dockerfile.fast`** (prebuilt Linux binaries from the same Rust 1.100.1 + vendored workspace; RC.2 label fixed to `0.3.0-docker-rc.2`; rebuilt/redeployed after soak with DB persisted). This RC does **not** claim a reproducible in-Docker source build; see `docs/05` §2, `docs/08` §2.
+9. **Evidence & chain of custody.** Artifacts are files on the same host with SHA-256 manifests; there is no WORM/external anchoring. A compromised host could alter both evidence and code.
+10. **Docker Desktop single-engine dependency.** All containers share one Linux VM/kernel and Docker Desktop's networking. Docker Desktop restarts or host reboots stop the entire stack.
+11. **Stop/restart is not a graceful drain by default.** `p3-node`/`p3-scheduler` only handle SIGINT and `POST /admin/drain`; `docker stop` waits then SIGKILLs, and in-flight work is recovered by lease expiry/takeover/checkpoint. The fault-suite "stop/start" scenarios therefore exercise crash-like interruption + recovery, not drain. Use `/admin/drain` for maintenance.
+12. **Fault coverage is PARTIAL: PASS 10 / FAIL 0 / NOT_RUN 8 / BLOCKED 0** (`PASS_WITH_NOT_RUN`). PASS: C01 (6,290 ms), C02 (12,604 ms), C03 18/18 (5,817 ms), C04 18/18 (6,023 ms), LEASE01 (1,243 ms), LEASE02 (640 ms), LEASE03 10/10 (1,240 ms), CHK01 19/19 (12,845 ms), OUTBOX01 (325 ms), DUP01 8/8 (1,231 ms). NOT_RUN: NET01–04, PG01–03, NATS01 (external same-host lab evidence only; never counted as PASS). Any `NOT_RUN` scenario is not a pass; harness corrections (CHK01 isolation SQL re-evaluated read-only; DUP01 accepted trigger rejection `p3_fencing_rejected`) are documented in `docs/06` with raw originals retained. `local_fault_verdict=PASS_WITH_NOT_RUN`.
+13. **RC.1 CHK01 anomaly is preserved, not deleted.** RC.1 had one checkpoint blob tampered while its task had already committed SUCCEEDED (blob never loaded; result still recomputes). RC.1 evidence remains untouched in `p3-docker/artifacts/faults/p3docker-rc-20261220-192940/` and is archived under `p3-docker-rc2/artifacts/rc1-preservation/` (`ANOMALY.md`, manifest, DB rows, RC.1 verifier report). RC.2 CHK01 PASS 19/19: exactly one `checkpoint_corrupt` FAILED task `rc2df-2249-chk01-task-001` (attempt 2, token 461, checkpoint v17), 0 result/effect, corrupt blob preserved and isolated on the FAILED task, workflow FAILED, follow-up SUCCEEDED.
+14. **Scale results depend on explicit tuning.** Prior RC.1 measurements used a single scheduler, claim batch = n, and lease TTL 30 s / renew 5 s during the scale phase (core/fault phases use 3 schedulers and 3 s TTL). RC.2 configuration and numbers are in `docs/05`; they are single-host baselines, not capacity guarantees.
+15. **Verification state: `READY_WITH_RESERVATIONS`.** `verify.py`：54/54 checks PASS，`local_docker_verdict=PASS`；verdict/reservations 与 `tamper.py` 结果权威于 `artifacts/verifier/`；不声称 `READY_FOR_COMMIT_REVIEW`，never bare PASS。 RC.2 package tar/file counts/SHA-256 (`p3-docker-rc-0.3.0-docker-rc.2.tar.gz`) are authoritative in `SHA256SUMS.txt` and `MANIFEST.json`, not copied into docs.
+16. **License provenance.** No repository-wide `LICENSE` existed before this RC. Project-owned P3 `p3-node`/`p3-scheduler` crates declare `license = "MIT"`; this RC adds an MIT `LICENSE` for project-owned RC code. `build/workspace/vendor` contains 175 third-party crates with 304 `LICENSE*` files retained untouched; they keep their own licenses and are not relicensed. P0–P2 historical code is not relicensed. No per-crate SPDX/SBOM license audit or `cargo-deny` gate was run in this RC; see `ROADMAP.md` and `THIRD_PARTY_NOTICES.md`.
+17. **Trivy / vulnerability scanning is point-in-time, not a gate.** Trivy 0.77.0 offline scans: runtime image secret+misconfig = 0 secrets / 0 misconfigs; FS = 1 synthetic `PRIVATE KEY` test string in `p3-netlab/src/redact.rs` + 7 misconfigs (2 HIGH static Dockerfile root-user lints: official postgres entrypoint drops to postgres UID 999, netfault test-only sidecar; 5 LOW no HEALTHCHECK, compose healthchecks present). **Image CVE/vulnerability DB scan NOT_VERIFIED** — download failed over network (mirror.gcr.io ~149 MB at ~30 KB/s, timeout); no known HIGH/CRITICAL vulnerability is claimed. No CI-enforced vulnerability policy, SBOM, image signing, or digest pinning.
+17a. **Image label fix:** RC.2 `Dockerfile.fast` label was updated to `0.3.0-docker-rc.2`; the runtime image was rebuilt and containers redeployed after the soak (DB persists; final evidence should show rc.2 labels/version — verify in final image inspect/security evidence). The first RC.2 build (during clean deploy) still carried the rc.1 OCI label from the unchanged fallback Dockerfile; final RC.2 package rebuild resolves it.
+18. **The P3 baseline is unchanged.** `p3/` was not modified by this RC; `p3/audit/final-acceptance-report.md` remains **BLOCKED** for real multi-host and 24 h soak. This Docker RC does not upgrade the overall P3 verdict.
+
+## 4. Explicit non-claims checklist
+
+- NOT a real multi-host deployment; NOT 3 independent failure domains; NOT proof that P3 multi-host acceptance criteria are met.
+- NOT a 24 h soak; no long-duration endurance claim.
+- NOT production-hardened, NOT production security certified, NOT internet-facing.
+- NOT live TLS/mTLS; NOT production auth/secret/key-rotation.
+- NOT enterprise HA/PITR; NOT automatic PostgreSQL failover or DSN cutover; no RPO/RTO SLA.
+- NOT an Outbox→NATS relay/consumer; no delivery guarantee; pending rows are not cleared.
+- NOT a complete fault matrix if any scenario is `NOT_RUN`/partial.
+- NOT published: no Git commit/tag/push, no GitHub Release, no Docker Hub/registry push, no package upload.
+- NOT relicensing third-party vendored crates or P0–P2 historical code.

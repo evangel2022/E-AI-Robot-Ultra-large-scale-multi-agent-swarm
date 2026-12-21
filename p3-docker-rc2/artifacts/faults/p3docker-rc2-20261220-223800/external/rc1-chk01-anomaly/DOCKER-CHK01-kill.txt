@@ -1,0 +1,1 @@
+docker kill p3docker-node-1 (owner_node=p3-node-1) exit=0 err= old_pid=6736

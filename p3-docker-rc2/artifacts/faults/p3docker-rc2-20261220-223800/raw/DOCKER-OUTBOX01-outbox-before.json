@@ -1,0 +1,132 @@
+[
+  {
+    "event_id": "25ee05e7-68f6-4b6a-b487-14e36e9297ed",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-001",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "b3510437-0876-48f8-ab9a-8fc23dabe2a4",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-003",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "ad0d46c5-4d21-4092-803b-184d00d9cf69",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-007",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "327e0d6a-d5b4-4feb-8d4d-ed85bf8339b9",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-002",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "7a2af090-b486-41ed-afcc-f0ea3e5ba129",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-006",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "b7def2c4-9ac8-44c6-9125-3f1f097c5b03",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-008",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "7793aa42-b5bd-4eab-a969-caf730ba493b",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-005",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "971fcc09-3c7c-4c29-9268-86ee3fd2d1f8",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-011",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "8b8c92e5-50f2-42d1-aec0-671a6707843d",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-004",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "e6bdd6a2-9d01-431b-a1cc-bacad9fd1c89",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-012",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "5d417bf7-9b80-4e8c-804a-334b5b6b6431",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-009",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "cb9920e3-ec39-480e-b93f-e578d0c63b8b",
+    "publisher": "p3-store",
+    "subject": "p3.events.result_committed",
+    "task_id": "rc2df-2249-outbox01-task-010",
+    "event_type": "RESULT_COMMITTED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  },
+  {
+    "event_id": "c5e24ec1-3e46-4029-84ed-27e6c3710f33",
+    "publisher": "p3-store",
+    "subject": "p3.events.workflow_finalized",
+    "task_id": null,
+    "event_type": "WORKFLOW_FINALIZED",
+    "published_at": null,
+    "attempts": 0,
+    "last_error": null
+  }
+]

@@ -1,0 +1,20 @@
+[package]
+name = "p3-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "P3 PostgreSQL store: DB-clock authoritative leases and fencing tokens, fenced checkpoints, fenced result/effect boundary, registry, workflows, events, rejections, outbox and exports"
+
+[dependencies]
+deadpool-postgres.workspace = true
+p3-core = { path = "../p3-core" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-postgres = { workspace = true, features = ["with-uuid-1", "with-serde_json-1"] }
+uuid.workspace = true
+
+[dev-dependencies]
+futures-util.workspace = true

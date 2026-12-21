@@ -1,0 +1,4 @@
+docker kill p3docker-scheduler-1
+exit=0
+err=
+before_pid=16267 before_restart_count=0

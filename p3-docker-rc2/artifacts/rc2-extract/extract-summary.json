@@ -1,0 +1,18 @@
+{
+  "extracted_at": "2026-12-21T00:25:44.2228160+08:00",
+  "archive": "p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+  "archive_sha256": "1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8",
+  "extract_root": "%TEMP%\\\\p3rc2-extract-final\\\\p3-docker-rc.2",
+  "sha256sum_checked": 9055,
+  "sha256sum_ok": 9055,
+  "sha256sum_fail": 0,
+  "compose_config_exit": 0,
+  "extracted_deploy_exit": 0,
+  "extracted_health_exit": 0,
+  "containers_healthy": 12,
+  "db_tasks": 2449,
+  "db_results": 2448,
+  "db_failed": 1,
+  "db_counter": 2515,
+  "note": "Final RC.2 tar extracted to a new directory; all 9,055 SHA256SUMS entries OK (LF); compose config OK; deploy.ps1 -NoBuild -Wait from extracted RC OK; health 12/12; DB unchanged after extraction/deploy (2449 tasks: 2448 SUCCEEDED + 1 expected CHK01 FAILED; counter 2515). Extracted .env copy was deleted after test; no .env in RC package."
+}

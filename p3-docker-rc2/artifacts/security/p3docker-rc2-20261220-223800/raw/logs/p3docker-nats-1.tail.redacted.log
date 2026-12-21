@@ -1,0 +1,51 @@
+
+[1] 2026/12/20 14:48:09.328271 [INF] Starting nats-server
+[1] 2026/12/20 14:48:09.328334 [INF]   Version:  2.15.4
+[1] 2026/12/20 14:48:09.328337 [INF]   Git:      [0045630]
+[1] 2026/12/20 14:48:09.328338 [INF]   Cluster:  P3-DOCKER
+[1] 2026/12/20 14:48:09.328340 [INF]   Name:     p3-nats-1
+[1] 2026/12/20 14:48:09.328342 [INF]   Node:     XCBs0Mhj
+[1] 2026/12/20 14:48:09.328343 [INF]   ID:       NDNN25GLZ2HRNNN35IAAFNPB46JGULYHDPYBQ3M6JBW2TAXLFV4XAYIE
+[1] 2026/12/20 14:48:09.328352 [INF] Using configuration file: /etc/nats/nats-1.conf (sha256:4d5ad4f24e3a894e688d64413351bbbe0343f9fe6f49786f1174fdf08791f60e)
+[1] 2026/12/20 14:48:09.334506 [INF] Starting http monitor on 0.0.0.0:8222
+[1] 2026/12/20 14:48:09.334672 [INF] Starting JetStream
+[1] 2026/12/20 14:48:09.334944 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[1] 2026/12/20 14:48:09.334958 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[1] 2026/12/20 14:48:09.334959 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[1] 2026/12/20 14:48:09.334960 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[1] 2026/12/20 14:48:09.334960 [INF] 
+[1] 2026/12/20 14:48:09.334961 [INF]          https://docs.nats.io/jetstream
+[1] 2026/12/20 14:48:09.334962 [INF] 
+[1] 2026/12/20 14:48:09.334962 [INF] ---------------- JETSTREAM ----------------
+[1] 2026/12/20 14:48:09.334964 [INF]   Strict:          true
+[1] 2026/12/20 14:48:09.334969 [INF]   Max Memory:      128.00 MB
+[1] 2026/12/20 14:48:09.334969 [INF]   Max Storage:     1.00 GB
+[1] 2026/12/20 14:48:09.334970 [INF]   Store Directory: "/data/jetstream/jetstream"
+[1] 2026/12/20 14:48:09.334971 [INF]   API Level:       5
+[1] 2026/12/20 14:48:09.334971 [INF] -------------------------------------------
+[1] 2026/12/20 14:48:09.335473 [INF] Starting JetStream cluster
+[1] 2026/12/20 14:48:09.335479 [INF] Creating JetStream metadata controller
+[1] 2026/12/20 14:48:09.336479 [INF] JetStream cluster bootstrapping
+[1] 2026/12/20 14:48:09.344544 [INF] Took 9.854107ms to start JetStream
+[1] 2026/12/20 14:48:09.346379 [INF] Listening for client connections on 0.0.0.0:4222
+[1] 2026/12/20 14:48:09.348199 [INF] Server is ready
+[1] 2026/12/20 14:48:09.348259 [INF] Cluster name is P3-DOCKER
+[1] 2026/12/20 14:48:09.349527 [INF] Listening for route connections on 0.0.0.0:6222
+[1] 2026/12/20 14:48:09.350972 [INF] 172.31.0.4:6222 - rid:8 - Route connection created (p3-nats-3:6222)
+[1] 2026/12/20 14:48:09.351082 [INF] 172.31.0.3:6222 - rid:9 - Route connection created (p3-nats-2:6222)
+[1] 2026/12/20 14:48:09.351093 [INF] 172.31.0.3:6222 - rid:11 - Route connection created (p3-nats-2:6222)
+[1] 2026/12/20 14:48:09.351132 [INF] 172.31.0.4:6222 - rid:10 - Route connection created (p3-nats-3:6222)
+[1] 2026/12/20 14:48:09.352220 [INF] 172.31.0.4:6222 - rid:12 - Route connection created (p3-nats-3:6222)
+[1] 2026/12/20 14:48:09.352274 [INF] 172.31.0.3:6222 - rid:13 - Route connection created (p3-nats-2:6222)
+[1] 2026/12/20 14:48:09.353397 [INF] 172.31.0.3:6222 - rid:14 - Route connection created (p3-nats-2:6222)
+[1] 2026/12/20 14:48:09.353681 [INF] 172.31.0.4:6222 - rid:15 - Route connection created (p3-nats-3:6222)
+[1] 2026/12/20 14:48:09.445352 [WRN] Waiting for routing to be established...
+[1] 2026/12/20 14:48:09.456058 [INF] JetStream cluster new metadata leader: p3-nats-2/P3-DOCKER
+[1] 2026/12/20 14:48:14.065628 [INF] 172.31.0.3:43014 - rid:16 - Route connection created
+[1] 2026/12/20 14:48:14.065655 [INF] 172.31.0.3:43016 - rid:17 - Route connection created
+[1] 2026/12/20 14:48:14.065897 [INF] 172.31.0.3:43014 - rid:16 - Router connection closed: Client Closed
+[1] 2026/12/20 14:48:14.065979 [INF] 172.31.0.3:43016 - rid:17 - Router connection closed: Client Closed
+[1] 2026/12/20 14:48:14.173652 [INF] 172.31.0.4:37490 - rid:18 - Route connection created
+[1] 2026/12/20 14:48:14.173677 [INF] 172.31.0.4:37486 - rid:19 - Route connection created
+[1] 2026/12/20 14:48:14.174037 [INF] 172.31.0.4:37490 - rid:18 - Router connection closed: Client Closed
+[1] 2026/12/20 14:48:14.174087 [INF] 172.31.0.4:37486 - rid:19 - Router connection closed: Client Closed

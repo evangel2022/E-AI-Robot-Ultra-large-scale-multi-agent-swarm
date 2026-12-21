@@ -1,0 +1,258 @@
+function Get-CurrentCheckpointSnapshot {
+    <# Snapshot of the task's current checkpoint pointer + blob content + lease/task state (DB clock). #>
+    param([Parameter(Mandatory = $true)][string]$TaskId)
+    $t = $TaskId.Replace("'", "''")
+    $sql = @"
+SELECT json_build_object(
+ 'task_id', t.task_id,
+ 'task_status', t.status,
+ 'owner_node', (SELECT owner_node_id FROM p3_leases WHERE task_id=t.task_id),
+ 'lease_status', (SELECT status FROM p3_leases WHERE task_id=t.task_id),
+ 'lease_until_ms', (SELECT (extract(epoch from lease_until)*1000)::bigint FROM p3_leases WHERE task_id=t.task_id),
+ 'db_now_ms', (extract(epoch from clock_timestamp())*1000)::bigint,
+ 'checkpoint_id', t.current_checkpoint_id::text,
+ 'checkpoint_version', t.current_checkpoint_version,
+ 'checkpoint_count', (SELECT count(*) FROM p3_checkpoints WHERE task_id=t.task_id),
+ 'blob_sha256', (SELECT content_sha256 FROM p3_checkpoint_blobs WHERE checkpoint_id=t.current_checkpoint_id),
+ 'blob_content', (SELECT content FROM p3_checkpoint_blobs WHERE checkpoint_id=t.current_checkpoint_id),
+ 'blob_len', (SELECT length(content) FROM p3_checkpoint_blobs WHERE checkpoint_id=t.current_checkpoint_id)
+) FROM p3_tasks t WHERE t.task_id='$t'
+"@
+    return Invoke-PsqlJson -Sql $sql
+}
+
+function Invoke-Fault-C03 {
+    # node-1 HARD kill mid-workload with Docker auto-restart DISABLED; node held DOWN
+    # until its leases expire, other nodes take over + checkpoint-resume and the
+    # workflow COMPLETES. Only then is node-1 restarted and checked for old-token
+    # effective rows / duplicates.
+    $id = "DOCKER-C03"; $wf = "$($Ctx.Prefix)-c03"; $nodeId = "p3-node-1"; $node = "p3docker-node-1"; $total = 24
+    $wfq = $wf.Replace("'", "''")
+    $rec = New-Fault -Id $id -Name "node-1 hard kill (auto-restart disabled) mid-workload; node held DOWN until lease expiry + takeover + checkpoint resume + workflow completion; then restart -> no old-token effective rows, unique results" -Class "DOCKER_CONTAINER" -Command "docker update --restart=no p3docker-node-1; docker kill p3docker-node-1; hold DOWN until TAKEOVER + workflow SUCCEEDED; docker update --restart=unless-stopped + docker start p3docker-node-1; verify takeovers/checkpoints/old-token effective rows 0/unique results; validate"
+    $seed = Invoke-SeedWorkflow -Workflow $wf -Tasks $total -Steps 20 -DelayMs 160 -Prefix "$($Ctx.Prefix)-c03"
+    if (-not (Add-SeedEvidence -Rec $rec -Id $id -Seed $seed -Workflow $wf)) { return Complete-Fault -Rec $rec }
+    $globBefore = Get-GlobalSnapshot
+    $active = Wait-TasksActive -Workflow $wf -MinActive 8 -TimeoutSec 25 -OwnedByNode $nodeId
+    Add-Chk $rec "node1_holds_active_leases_before_kill" $active.ok ("active leases on p3-node-1={0} after {1} ms (of {2} seeded tasks; least-loaded/tie-by-agent-id scheduling puts the first 25 on node-1)" -f $active.count, $active.elapsed_ms, $total)
+    $oldLeases = @(Get-NodeLeaseSummary -NodeId $nodeId)
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-old-leases.json" -Object $oldLeases)
+    $oldTaskIds = @($oldLeases | ForEach-Object { $_.task_id })
+    $oldTokByTask = @{}
+    foreach ($l in $oldLeases) { $oldTokByTask[[string]$l.task_id] = [long]$l.fencing_token }
+    $inList = (@($oldTaskIds | ForEach-Object { "'" + ([string]$_).Replace("'", "''") + "'" }) -join ",")
+    $oldTokIn = (@($oldLeases | ForEach-Object { [string][long]$_.fencing_token } | Sort-Object -Unique) -join ",")
+    if (-not $oldTokIn) { $oldTokIn = "-1" }
+    Add-Chk $rec "old_active_leases_captured" ($oldTaskIds.Count -ge 8) ("old_active_leases={0}; old_fencing_tokens={1}" -f $oldTaskIds.Count, ($oldLeases | ForEach-Object { $_.fencing_token } | Sort-Object) -join ",")
+    $rec.before = ConvertTo-CompactWorkflow (Get-WorkflowSnapshot -Workflow $wf)
+    $stBefore = Get-ContainerState -Name $node
+    $injectMs = Get-UtcNowMs; $rec.injected_at = Format-UtcMs $injectMs
+    $upd = Set-ContainerRestartPolicy -Name $node -Policy "no"
+    $kill = Invoke-Docker -DockerArgs @("kill", $node)
+    $killedMs = Get-UtcNowMs
+    $stKilled = Get-ContainerState -Name $node
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-kill.txt" -Text ("docker update --restart=no {0} exit={1} err={2}; docker kill {3} exit={4} err={5}; old_pid={6}; state_after_kill={7}; kill_ms={8}; old_active_leases={9}" -f $node, $upd.ExitCode, $upd.Err, $node, $kill.ExitCode, $kill.Err, $stBefore.Pid, $stKilled.Status, ($killedMs - $injectMs), $oldTaskIds.Count))
+    Add-Chk $rec "node_hard_killed_restart_policy_disabled" ($upd.Ok -and $kill.Ok -and $stKilled.Status -eq "exited") ("update_exit={0}; kill_exit={1}; state_after_kill={2}; state_after_kill_pid={3}; restart_policy=no during hold-down" -f $upd.ExitCode, $kill.ExitCode, $stKilled.Status, $stKilled.Pid)
+
+    # ---- HOLD node-1 DOWN: wait for old leases gone + TAKEOVER events + workflow terminal ----
+    $swTo = [System.Diagnostics.Stopwatch]::StartNew()
+    $nodeStayedDown = $true; $takeoverSeen = $false; $takeoverEvents = 0; $expiredEvents = 0; $wfWhileDown = ""; $oldActiveLeft = -1; $oldActiveHistory = @()
+    while ($swTo.Elapsed.TotalSeconds -lt 75) {
+        $stNow = Get-ContainerState -Name $node
+        if ($stNow.Status -ne "exited") { $nodeStayedDown = $false }
+        $oldActiveLeft = @(Get-NodeLeaseSummary -NodeId $nodeId | Where-Object { $oldTaskIds -contains $_.task_id }).Count
+        $ev = Invoke-PsqlJson -Sql "SELECT json_build_object('takeovers',(SELECT count(*) FROM p3_events WHERE event_type='TAKEOVER' AND task_id IN ($inList)),'expired',(SELECT count(*) FROM p3_events WHERE event_type='LEASE_EXPIRED' AND task_id IN ($inList)),'wf',coalesce((SELECT status FROM p3_workflows WHERE workflow_id='$wfq'),'MISSING'),'old_active',(SELECT count(*) FROM p3_leases l WHERE l.owner_node_id='$nodeId' AND l.status='ACTIVE' AND l.task_id IN ($inList)))"
+        if ($ev.ok -and $null -ne $ev.data) {
+            $takeoverEvents = [int]$ev.data.takeovers
+            $expiredEvents = [int]$ev.data.expired
+            $wfWhileDown = [string]$ev.data.wf
+            $oldActiveLeft = [int]$ev.data.old_active
+        }
+        if ($oldActiveLeft -eq 0 -and $takeoverEvents -ge 1) { $takeoverSeen = $true }
+        $oldActiveHistory += $oldActiveLeft
+        if ($wfWhileDown -in @("SUCCEEDED", "FAILED", "CANCELLED")) { break }
+        Start-Sleep -Milliseconds 250
+    }
+    $downMs = [int]$swTo.ElapsedMilliseconds
+    $stDown = Get-ContainerState -Name $node
+    $termWhileDown = $wfWhileDown
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-hold-down.json" -Object ([ordered]@{ held_ms = $downMs; node_state = $stDown.Status; node_pid = $stDown.Pid; node_stayed_down = $nodeStayedDown; old_active_leases_left = $oldActiveLeft; old_active_leases_at_kill = $oldTaskIds.Count; takeover_events_for_old_leases = $takeoverEvents; lease_expired_events = $expiredEvents; workflow_status_while_node_down = $termWhileDown; old_active_left_samples = @($oldActiveHistory | Select-Object -Last 40); checked_at_ms = (Get-UtcNowMs) }))
+    Add-Chk $rec "node_held_down_until_workflow_terminal" ($nodeStayedDown -and $stDown.Status -eq "exited" -and $termWhileDown -eq "SUCCEEDED") ("node_state={0}; node_stayed_exited_throughout={1}; workflow_while_node_down={2}; held_ms={3}; old_leases={4}->{5}" -f $stDown.Status, $nodeStayedDown, $termWhileDown, $downMs, $oldTaskIds.Count, $oldActiveLeft)
+    Add-Chk $rec "lease_expiry_takeover_observed_while_node_down" ($takeoverSeen -and $takeoverEvents -ge 1 -and $oldActiveLeft -eq 0) ("TAKEOVER_events_for_old_leases={0}; LEASE_EXPIRED_events={1}; old_active_leases_at_kill={2}; old_active_left={3}; takeover_noticed={4}" -f $takeoverEvents, $expiredEvents, $oldTaskIds.Count, $oldActiveLeft, $takeoverSeen)
+    $recoveryMs = [int]((Get-UtcNowMs) - $injectMs)
+
+    # ---- only NOW restart node-1 (restore restart policy first) ----
+    $upd2 = Set-ContainerRestartPolicy -Name $node -Policy "unless-stopped"
+    $start = Invoke-Docker -DockerArgs @("start", $node)
+    $restart = Wait-ContainerHealthy -Name $node -TimeoutSec 25
+    $healthyMs = Get-UtcNowMs
+    $stAfter = Get-ContainerState -Name $node
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-manual-start.txt" -Text ("docker update --restart=unless-stopped {0} exit={1}; docker start {2} exit={3} err={4}; healthy={5}; healthy_after_ms={6}; total_held_ms_before_start={7}; workflow_status_when_started={8}; old_node_effective_leases_left={9}" -f $node, $upd2.ExitCode, $node, $start.ExitCode, $start.Err, $restart.ok, ($healthyMs - $injectMs), $downMs, $termWhileDown, $oldActiveLeft))
+    $endMs = Get-UtcNowMs; $rec.recovered_at = Format-UtcMs $endMs; $rec.recovery_ms = $recoveryMs
+    $val = Invoke-Tools -ToolArgs @("validate", "--workflow", $wf)
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-validate.json" -Text ([string]$val.Out))
+    $snapAfter = Get-WorkflowSnapshot -Workflow $wf
+    $rec.after = ConvertTo-CompactWorkflow $snapAfter
+    $globAfter = Get-GlobalSnapshot
+    Add-Ev $rec (Save-DbSnapshot -RunDir $Ctx.RunDir -Name "$id-after" -Workflow $wf)
+    Add-Ev $rec (Save-Inspect -RunDir $Ctx.RunDir -Id $id -Containers @($node))
+    Add-Ev $rec (Save-ContainerLogs -RunDir $Ctx.RunDir -Id $id -Containers @("p3docker-node-1", "p3docker-node-2", "p3docker-node-3", "p3docker-node-4", "p3docker-scheduler-1", "p3docker-scheduler-2", "p3docker-scheduler-3") -SinceIso (Format-UtcMs ($injectMs - 3000)))
+
+    # ---- per-task old-token -> new result / checkpoint resume evidence ----
+    $diags = @(); $affDiag = @()
+    $resumedOk = 0; $takeoverOk = 0; $oldTokenNotEffective = 0; $oldAllCompleted = 0; $oldSameTok = 0; $higherFenceCount = 0
+    foreach ($tid in $oldTaskIds) {
+        $d = Get-TaskDiagnostics -TaskId $tid
+        $diags += $d
+        $oldTok = [long]$oldTokByTask[$tid]
+        $trow = @($snapAfter.tasks | Where-Object { $_.task_id -eq $tid })[0]
+        $res = [int]$d.results; $eff = [int]$d.effects
+        $cpv = if ($null -ne $trow) { [int]$trow.checkpoint_version } else { 0 }
+        $newTok = if ($null -ne $trow) { [long]$trow.fencing_token } else { 0 }
+        $tk = [int]$d.event_types.TAKEOVER
+        if ($res -eq 1 -and $eff -eq 1) { $oldAllCompleted++ }
+        if ($newTok -gt $oldTok) { $higherFenceCount++ }
+        if ($tk -ge 1) {
+            $takeoverOk++
+            if ($res -eq 1 -and $newTok -gt $oldTok) { $oldTokenNotEffective++ }
+            if ($cpv -ge 1 -and $res -eq 1) { $resumedOk++ }
+        } elseif ($res -eq 1 -and $newTok -eq $oldTok) { $oldSameTok++ }
+        $affDiag += [ordered]@{ task_id = $tid; old_token = $oldTok; new_token = $newTok; higher_fence = ($newTok -gt $oldTok); status = $(if ($trow) { [string]$trow.status } else { "missing" }); results = $res; effects = $eff; takeover_events = $tk; checkpoint_version = $cpv; event_types = $d.event_types }
+    }
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-task-diagnostics.json" -Object $diags)
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-affected-tasks.json" -Object $affDiag)
+    $oldNodeRows = Invoke-PsqlJson -Sql "SELECT json_build_object('results_by_old_node',(SELECT count(*) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq' AND r.node_id='$nodeId'),'effects_by_old_node',(SELECT count(*) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq' AND e.owner_node_id='$nodeId'),'old_token_results',(SELECT count(*) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq' AND r.fencing_token IN ($oldTokIn)),'old_token_effects',(SELECT count(*) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq' AND e.fencing_token IN ($oldTokIn)),'results',(SELECT count(*) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq'),'distinct_result_tasks',(SELECT count(DISTINCT r.task_id) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq'),'effects',(SELECT count(*) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq'),'distinct_effect_tasks',(SELECT count(DISTINCT e.task_id) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq'),'checkpoints_from_other_nodes',(SELECT count(*) FROM p3_checkpoints cp JOIN p3_tasks t ON t.task_id=cp.task_id WHERE t.workflow_id='$wfq' AND cp.source_node_id<>'$nodeId'),'checkpoint_tasks',(SELECT count(DISTINCT cp.task_id) FROM p3_checkpoints cp JOIN p3_tasks t ON t.task_id=cp.task_id WHERE t.workflow_id='$wfq'),'result_owners',(SELECT coalesce(json_agg(json_build_object('node',r.node_id,'results',r.n) ORDER BY r.node_id),'[]'::json) FROM (SELECT r.node_id,count(*) n FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq' GROUP BY r.node_id) r))"
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-old-token-effective-rows.json" -Object $oldNodeRows.data)
+    $onr = $oldNodeRows.data
+
+    $counts = $snapAfter.counts
+    $et = $snapAfter.event_types
+    Add-Chk $rec "node_restarted_new_pid_after_takeover" ($upd2.Ok -and $start.Ok -and $stAfter.Status -eq "running" -and $stAfter.Pid -ne $stBefore.Pid -and $stAfter.Pid -gt 0) ("pid {0}->{1}; restart_policy_restored={2}; start_exit={3}; healthy={4}; healthy_after_ms={5}" -f $stBefore.Pid, $stAfter.Pid, $upd2.Ok, $start.ExitCode, $restart.ok, ($healthyMs - $injectMs))
+    Add-Chk $rec "workflow_succeeded" ($termWhileDown -eq "SUCCEEDED" -and $snapAfter.workflow.status -eq "SUCCEEDED") ("status_while_down={0}; status_after_restart={1}; (workflow completed with the old node held DOWN; recovery_ms measures kill -> workflow terminal while node down)" -f $termWhileDown, $snapAfter.workflow.status)
+    Add-Chk $rec "all_tasks_succeeded_no_failed" ([int]$counts.succeeded -eq $total -and [int]$counts.failed -eq 0 -and [int]$counts.pending -eq 0 -and [int]$counts.running -eq 0 -and [int]$counts.leased -eq 0) ("succeeded={0}/{1} failed={2} pending={3} running={4} leased={5}" -f $counts.succeeded, $total, $counts.failed, $counts.pending, $counts.running, $counts.leased)
+    Add-Chk $rec "one_result_per_task_unique" ([int]$onr.results -eq $total -and [int]$onr.distinct_result_tasks -eq $total) ("results={0} distinct_result_tasks={1}" -f $onr.results, $onr.distinct_result_tasks)
+    Add-Chk $rec "one_effect_per_task_unique" ([int]$onr.effects -eq $total -and [int]$onr.distinct_effect_tasks -eq $total) ("effects={0} distinct_effect_tasks={1}" -f $onr.effects, $onr.distinct_effect_tasks)
+    Add-Chk $rec "tools_validate_ok" ($val.Ok -and $val.Json.ok -eq $true) ("exit={0} ok={1} checks={2}/{3}" -f $val.ExitCode, $val.Json.ok, $val.Json.checks_passed, $val.Json.checks_total)
+    Add-Chk $rec "lease_expiry_and_takeover_events" ([int]$et.TAKEOVER -ge $oldTaskIds.Count -and [int]$et.TAKEOVER -ge 1) ("TAKEOVER={0} (old_active_leases={1}); LEASE_EXPIRED={2}; ACQUIRED={3}; RENEWED={4}; CHECKPOINT_SAVED={5}" -f $et.TAKEOVER, $oldTaskIds.Count, $et.LEASE_EXPIRED, $et.ACQUIRED, $et.RENEWED, $et.CHECKPOINT_SAVED)
+    Add-Chk $rec "old_active_tasks_all_completed_once" ($oldTaskIds.Count -gt 0 -and $oldAllCompleted -eq $oldTaskIds.Count) ("old_active_leases={0}; completed_with_one_result_one_effect={1}; completed_before_kill_under_old_token={2}" -f $oldTaskIds.Count, $oldAllCompleted, $oldSameTok)
+    Add-Chk $rec "affected_tasks_taken_over_with_higher_fence" ($takeoverOk -ge 1 -and $oldTokenNotEffective -eq $takeoverOk -and ($takeoverOk + $oldSameTok) -eq $oldTaskIds.Count -and $higherFenceCount -eq $oldTaskIds.Count) ("old_active_leases={0}; takeover_events={1}; higher_fence_one_result={2}; higher_fence_any={3}; completed_before_kill={4}" -f $oldTaskIds.Count, $takeoverOk, $oldTokenNotEffective, $higherFenceCount, $oldSameTok)
+    Add-Chk $rec "old_node_old_token_effective_rows_zero" ([int]$onr.results_by_old_node -eq 0 -and [int]$onr.effects_by_old_node -eq 0 -and [int]$onr.old_token_results -eq 0 -and [int]$onr.old_token_effects -eq 0) ("results_by_old_node={0}; effects_by_old_node={1}; old_token_results={2}; old_token_effects={3}; result_owners={4}" -f $onr.results_by_old_node, $onr.effects_by_old_node, $onr.old_token_results, $onr.old_token_effects, ($onr.result_owners | ConvertTo-Json -Compress))
+    Add-Chk $rec "checkpoint_resume_on_takeover" ($resumedOk -ge 1 -and [int]$onr.checkpoints_from_other_nodes -gt 0) ("taken_over_tasks_with_checkpoint_version>=1_and_result={0}/{1}; checkpoints_written_by_other_nodes={2}; checkpoint_tasks={3} (a task killed before its first checkpoint legitimately restarts from initial state)" -f $resumedOk, $takeoverOk, $onr.checkpoints_from_other_nodes, $onr.checkpoint_tasks)
+    Add-Chk $rec "node_restart_count_in_db" ((@($globAfter.nodes) | Where-Object { $_.node_id -eq $nodeId } | Select-Object -First 1).restart_count -ge 1) ("p3_nodes node={0} restart_count={1} (before={2})" -f $nodeId, (@($globAfter.nodes) | Where-Object { $_.node_id -eq $nodeId } | Select-Object -First 1).restart_count, (@($globBefore.nodes) | Where-Object { $_.node_id -eq $nodeId } | Select-Object -First 1).restart_count)
+    $rec.limitations = @("Single-host Docker Desktop: node container hard kill (SIGKILL after docker update --restart=no), not host power-off. Node was held DOWN until its old leases expired, other local containers completed all taken-over tasks (checkpoint resume), and the workflow reached SUCCEEDED; only then restarted. Lease expiry/takeover uses DB-clock TTL (3000 ms). Same-host only; no multi-host claim.")
+    return Complete-Fault -Rec $rec
+}
+
+function Invoke-Fault-C04 {
+    # node-2 graceful stop (docker stop -t 1, manual stop -> no auto-restart) during
+    # active workload; held DOWN until lease expiry/takeover + workflow completion;
+    # then started again -> old-token effective rows zero / unique results.
+    $id = "DOCKER-C04"; $wf = "$($Ctx.Prefix)-c04"; $nodeId = "p3-node-2"; $node = "p3docker-node-2"; $total = 40
+    $wfq = $wf.Replace("'", "''")
+    $rec = New-Fault -Id $id -Name "node-2 graceful stop (docker stop -t 1, no auto-restart) mid-workload; held DOWN until lease expiry + takeover + workflow completion; then restart -> no old-token effective rows, unique results" -Class "DOCKER_CONTAINER" -Command "docker stop -t 1 p3docker-node-2; hold DOWN until TAKEOVER + workflow SUCCEEDED; docker start p3docker-node-2; verify takeovers/checkpoints/old-token effective rows 0/unique results; validate"
+    $seed = Invoke-SeedWorkflow -Workflow $wf -Tasks $total -Steps 20 -DelayMs 160 -Prefix "$($Ctx.Prefix)-c04"
+    if (-not (Add-SeedEvidence -Rec $rec -Id $id -Seed $seed -Workflow $wf)) { return Complete-Fault -Rec $rec }
+    $globBefore = Get-GlobalSnapshot
+    $active = Wait-TasksActive -Workflow $wf -MinActive 6 -TimeoutSec 25 -OwnedByNode $nodeId
+    Add-Chk $rec "node2_holds_active_leases_before_stop" $active.ok ("active leases on p3-node-2={0} after {1} ms (of {2} seeded tasks; node-1 saturates at 25 then node-2 takes the next 15)" -f $active.count, $active.elapsed_ms, $total)
+    $oldLeases = @(Get-NodeLeaseSummary -NodeId $nodeId)
+    $oldTaskIds = @($oldLeases | ForEach-Object { $_.task_id })
+    $oldTokByTask = @{}
+    foreach ($l in $oldLeases) { $oldTokByTask[[string]$l.task_id] = [long]$l.fencing_token }
+    $inList = (@($oldTaskIds | ForEach-Object { "'" + ([string]$_).Replace("'", "''") + "'" }) -join ",")
+    $oldTokIn = (@($oldLeases | ForEach-Object { [string][long]$_.fencing_token } | Sort-Object -Unique) -join ",")
+    if (-not $oldTokIn) { $oldTokIn = "-1" }
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-old-leases.json" -Object $oldLeases)
+    Add-Chk $rec "old_active_leases_captured" ($oldTaskIds.Count -ge 6) ("old_active_leases={0}; old_fencing_tokens={1}" -f $oldTaskIds.Count, ($oldLeases | ForEach-Object { $_.fencing_token } | Sort-Object) -join ",")
+    $rec.before = ConvertTo-CompactWorkflow (Get-WorkflowSnapshot -Workflow $wf)
+    $stBefore = Get-ContainerState -Name $node
+    $injectMs = Get-UtcNowMs; $rec.injected_at = Format-UtcMs $injectMs
+    $stop = Invoke-Docker -DockerArgs @("stop", "-t", "1", $node)
+    $stoppedMs = Get-UtcNowMs
+    $stStopped = Get-ContainerState -Name $node
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-stop.txt" -Text ("docker stop -t 1 {0} exit={1} err={2}; old_pid={3}; state_after_stop={4}; stop_ms={5}; restart_policy={6} (manual stop; unless-stopped does NOT auto-restart); old_active_leases={7}" -f $node, $stop.ExitCode, $stop.Err, $stBefore.Pid, $stStopped.Status, ($stoppedMs - $injectMs), $stBefore.Policy, $oldTaskIds.Count))
+    Add-Chk $rec "node2_stopped_and_stays_exited" ($stop.Ok -and $stStopped.Status -eq "exited") ("stop_exit={0}; state_after_stop={1}; stop_ms={2}" -f $stop.ExitCode, $stStopped.Status, ($stoppedMs - $injectMs))
+
+    # ---- HOLD node-2 DOWN until old leases gone + TAKEOVER events + workflow terminal ----
+    $swTo = [System.Diagnostics.Stopwatch]::StartNew()
+    $nodeStayedDown = $true; $takeoverSeen = $false; $takeoverEvents = 0; $expiredEvents = 0; $wfWhileDown = ""; $oldActiveLeft = -1
+    while ($swTo.Elapsed.TotalSeconds -lt 75) {
+        $stNow = Get-ContainerState -Name $node
+        if ($stNow.Status -ne "exited") { $nodeStayedDown = $false }
+        $ev = Invoke-PsqlJson -Sql "SELECT json_build_object('takeovers',(SELECT count(*) FROM p3_events WHERE event_type='TAKEOVER' AND task_id IN ($inList)),'expired',(SELECT count(*) FROM p3_events WHERE event_type='LEASE_EXPIRED' AND task_id IN ($inList)),'wf',coalesce((SELECT status FROM p3_workflows WHERE workflow_id='$wfq'),'MISSING'),'old_active',(SELECT count(*) FROM p3_leases l WHERE l.owner_node_id='$nodeId' AND l.status='ACTIVE' AND l.task_id IN ($inList)))"
+        if ($ev.ok -and $null -ne $ev.data) {
+            $takeoverEvents = [int]$ev.data.takeovers
+            $expiredEvents = [int]$ev.data.expired
+            $wfWhileDown = [string]$ev.data.wf
+            $oldActiveLeft = [int]$ev.data.old_active
+        }
+        if ($oldActiveLeft -eq 0 -and $takeoverEvents -ge 1) { $takeoverSeen = $true }
+        if ($wfWhileDown -in @("SUCCEEDED", "FAILED", "CANCELLED")) { break }
+        Start-Sleep -Milliseconds 250
+    }
+    $downMs = [int]$swTo.ElapsedMilliseconds
+    $stDown = Get-ContainerState -Name $node
+    $termWhileDown = $wfWhileDown
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-hold-down.json" -Object ([ordered]@{ held_ms = $downMs; node_state = $stDown.Status; node_pid = $stDown.Pid; node_stayed_down = $nodeStayedDown; old_active_leases_left = $oldActiveLeft; old_active_leases_at_stop = $oldTaskIds.Count; takeover_events_for_old_leases = $takeoverEvents; lease_expired_events = $expiredEvents; workflow_status_while_node_down = $termWhileDown; checked_at_ms = (Get-UtcNowMs) }))
+    Add-Chk $rec "node_held_down_until_workflow_terminal" ($nodeStayedDown -and $stDown.Status -eq "exited" -and $termWhileDown -eq "SUCCEEDED") ("node_state={0}; node_stayed_exited_throughout={1}; workflow_while_node_down={2}; held_ms={3}; old_leases={4}->{5}" -f $stDown.Status, $nodeStayedDown, $termWhileDown, $downMs, $oldTaskIds.Count, $oldActiveLeft)
+    Add-Chk $rec "lease_expiry_takeover_observed_while_node_down" ($takeoverSeen -and $takeoverEvents -ge 1 -and $oldActiveLeft -eq 0) ("TAKEOVER_events_for_old_leases={0}; LEASE_EXPIRED_events={1}; old_active_leases_at_stop={2}; old_active_left={3}; takeover_noticed={4}" -f $takeoverEvents, $expiredEvents, $oldTaskIds.Count, $oldActiveLeft, $takeoverSeen)
+    $recoveryMs = [int]((Get-UtcNowMs) - $injectMs)
+
+    # ---- only NOW restart node-2 ----
+    $start = Invoke-Docker -DockerArgs @("start", $node)
+    $restart = Wait-ContainerHealthy -Name $node -TimeoutSec 25
+    $healthyMs = Get-UtcNowMs
+    $stAfter = Get-ContainerState -Name $node
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-stop-start.txt" -Text ("docker stop -t 1 {0} exit={1}; state_after_stop={2}; stop_ms={3}; held_down_ms={4}; docker start {5} exit={6} err={7}; healthy={8}; healthy_after_ms={9}; workflow_status_when_started={10}; old_node_active_leases_left={11}" -f $node, $stop.ExitCode, $stStopped.Status, ($stoppedMs - $injectMs), $downMs, $node, $start.ExitCode, $start.Err, $restart.ok, ($healthyMs - $injectMs), $termWhileDown, $oldActiveLeft))
+    $endMs = Get-UtcNowMs; $rec.recovered_at = Format-UtcMs $endMs; $rec.recovery_ms = $recoveryMs
+    $val = Invoke-Tools -ToolArgs @("validate", "--workflow", $wf)
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-validate.json" -Text ([string]$val.Out))
+    $snapAfter = Get-WorkflowSnapshot -Workflow $wf
+    $rec.after = ConvertTo-CompactWorkflow $snapAfter
+    $globAfter = Get-GlobalSnapshot
+    Add-Ev $rec (Save-DbSnapshot -RunDir $Ctx.RunDir -Name "$id-after" -Workflow $wf)
+    Add-Ev $rec (Save-Inspect -RunDir $Ctx.RunDir -Id $id -Containers @($node))
+    Add-Ev $rec (Save-ContainerLogs -RunDir $Ctx.RunDir -Id $id -Containers @("p3docker-node-2", "p3docker-node-1", "p3docker-node-3", "p3docker-node-4", "p3docker-scheduler-1", "p3docker-scheduler-2", "p3docker-scheduler-3") -SinceIso (Format-UtcMs ($injectMs - 3000)))
+
+    $diags = @(); $affDiag = @()
+    $resumedOk = 0; $takeoverOk = 0; $oldTokenNotEffective = 0; $oldAllCompleted = 0; $oldSameTok = 0; $higherFenceCount = 0
+    foreach ($tid in $oldTaskIds) {
+        $d = Get-TaskDiagnostics -TaskId $tid
+        $diags += $d
+        $oldTok = [long]$oldTokByTask[$tid]
+        $trow = @($snapAfter.tasks | Where-Object { $_.task_id -eq $tid })[0]
+        $res = [int]$d.results; $eff = [int]$d.effects
+        $cpv = if ($null -ne $trow) { [int]$trow.checkpoint_version } else { 0 }
+        $newTok = if ($null -ne $trow) { [long]$trow.fencing_token } else { 0 }
+        $tk = [int]$d.event_types.TAKEOVER
+        if ($res -eq 1 -and $eff -eq 1) { $oldAllCompleted++ }
+        if ($newTok -gt $oldTok) { $higherFenceCount++ }
+        if ($tk -ge 1) {
+            $takeoverOk++
+            if ($res -eq 1 -and $newTok -gt $oldTok) { $oldTokenNotEffective++ }
+            if ($cpv -ge 1 -and $res -eq 1) { $resumedOk++ }
+        } elseif ($res -eq 1 -and $newTok -eq $oldTok) { $oldSameTok++ }
+        $affDiag += [ordered]@{ task_id = $tid; old_token = $oldTok; new_token = $newTok; higher_fence = ($newTok -gt $oldTok); status = $(if ($trow) { [string]$trow.status } else { "missing" }); results = $res; effects = $eff; takeover_events = $tk; checkpoint_version = $cpv; event_types = $d.event_types }
+    }
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-task-diagnostics.json" -Object $diags)
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-affected-tasks.json" -Object $affDiag)
+    $oldNodeRows = Invoke-PsqlJson -Sql "SELECT json_build_object('results_by_old_node',(SELECT count(*) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq' AND r.node_id='$nodeId'),'effects_by_old_node',(SELECT count(*) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq' AND e.owner_node_id='$nodeId'),'old_token_results',(SELECT count(*) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq' AND r.fencing_token IN ($oldTokIn)),'old_token_effects',(SELECT count(*) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq' AND e.fencing_token IN ($oldTokIn)),'results',(SELECT count(*) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq'),'distinct_result_tasks',(SELECT count(DISTINCT r.task_id) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq'),'effects',(SELECT count(*) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq'),'distinct_effect_tasks',(SELECT count(DISTINCT e.task_id) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id='$wfq'),'checkpoints_from_other_nodes',(SELECT count(*) FROM p3_checkpoints cp JOIN p3_tasks t ON t.task_id=cp.task_id WHERE t.workflow_id='$wfq' AND cp.source_node_id<>'$nodeId'),'checkpoint_tasks',(SELECT count(DISTINCT cp.task_id) FROM p3_checkpoints cp JOIN p3_tasks t ON t.task_id=cp.task_id WHERE t.workflow_id='$wfq'),'result_owners',(SELECT coalesce(json_agg(json_build_object('node',r.node_id,'results',r.n) ORDER BY r.node_id),'[]'::json) FROM (SELECT r.node_id,count(*) n FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id='$wfq' GROUP BY r.node_id) r))"
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-old-token-effective-rows.json" -Object $oldNodeRows.data)
+    $onr = $oldNodeRows.data
+
+    $counts = $snapAfter.counts
+    $et = $snapAfter.event_types
+    Add-Chk $rec "node_restarted_new_pid_after_takeover" ($start.Ok -and $stAfter.Status -eq "running" -and $stAfter.Pid -ne $stBefore.Pid -and $stAfter.Pid -gt 0) ("pid {0}->{1}; start_exit={2}; healthy={3}; healthy_after_ms={4}" -f $stBefore.Pid, $stAfter.Pid, $start.ExitCode, $restart.ok, ($healthyMs - $injectMs))
+    Add-Chk $rec "workflow_succeeded" ($termWhileDown -eq "SUCCEEDED" -and $snapAfter.workflow.status -eq "SUCCEEDED") ("status_while_down={0}; status_after_restart={1}; (workflow completed with the old node held DOWN; recovery_ms measures stop -> workflow terminal while node down)" -f $termWhileDown, $snapAfter.workflow.status)
+    Add-Chk $rec "all_tasks_succeeded_no_failed" ([int]$counts.succeeded -eq $total -and [int]$counts.failed -eq 0 -and [int]$counts.pending -eq 0 -and [int]$counts.running -eq 0 -and [int]$counts.leased -eq 0) ("succeeded={0}/{1} failed={2} pending={3} running={4} leased={5}" -f $counts.succeeded, $total, $counts.failed, $counts.pending, $counts.running, $counts.leased)
+    Add-Chk $rec "one_result_per_task_unique" ([int]$onr.results -eq $total -and [int]$onr.distinct_result_tasks -eq $total) ("results={0} distinct_result_tasks={1}" -f $onr.results, $onr.distinct_result_tasks)
+    Add-Chk $rec "one_effect_per_task_unique" ([int]$onr.effects -eq $total -and [int]$onr.distinct_effect_tasks -eq $total) ("effects={0} distinct_effect_tasks={1}" -f $onr.effects, $onr.distinct_effect_tasks)
+    Add-Chk $rec "tools_validate_ok" ($val.Ok -and $val.Json.ok -eq $true) ("exit={0} ok={1} checks={2}/{3}" -f $val.ExitCode, $val.Json.ok, $val.Json.checks_passed, $val.Json.checks_total)
+    Add-Chk $rec "lease_expiry_and_takeover_events" ([int]$et.TAKEOVER -ge $oldTaskIds.Count -and [int]$et.TAKEOVER -ge 1) ("TAKEOVER={0} (old_active_leases={1}); LEASE_EXPIRED={2}; ACQUIRED={3}; RENEWED={4}; CHECKPOINT_SAVED={5}" -f $et.TAKEOVER, $oldTaskIds.Count, $et.LEASE_EXPIRED, $et.ACQUIRED, $et.RENEWED, $et.CHECKPOINT_SAVED)
+    Add-Chk $rec "old_active_tasks_all_completed_once" ($oldTaskIds.Count -gt 0 -and $oldAllCompleted -eq $oldTaskIds.Count) ("old_active_leases={0}; completed_with_one_result_one_effect={1}; completed_before_stop_under_old_token={2}" -f $oldTaskIds.Count, $oldAllCompleted, $oldSameTok)
+    Add-Chk $rec "affected_tasks_taken_over_with_higher_fence" ($takeoverOk -ge 1 -and $oldTokenNotEffective -eq $takeoverOk -and ($takeoverOk + $oldSameTok) -eq $oldTaskIds.Count -and $higherFenceCount -eq $oldTaskIds.Count) ("old_active_leases={0}; takeover_events={1}; higher_fence_one_result={2}; higher_fence_any={3}; completed_before_stop={4}" -f $oldTaskIds.Count, $takeoverOk, $oldTokenNotEffective, $higherFenceCount, $oldSameTok)
+    Add-Chk $rec "old_node_old_token_effective_rows_zero" ([int]$onr.results_by_old_node -eq 0 -and [int]$onr.effects_by_old_node -eq 0 -and [int]$onr.old_token_results -eq 0 -and [int]$onr.old_token_effects -eq 0) ("results_by_old_node={0}; effects_by_old_node={1}; old_token_results={2}; old_token_effects={3}; result_owners={4}" -f $onr.results_by_old_node, $onr.effects_by_old_node, $onr.old_token_results, $onr.old_token_effects, ($onr.result_owners | ConvertTo-Json -Compress))
+    Add-Chk $rec "checkpoint_resume_on_takeover" ($resumedOk -ge 1 -and [int]$onr.checkpoints_from_other_nodes -gt 0) ("taken_over_tasks_with_checkpoint_version>=1_and_result={0}/{1}; checkpoints_written_by_other_nodes={2}; checkpoint_tasks={3} (a task stopped before its first checkpoint legitimately restarts from initial state)" -f $resumedOk, $takeoverOk, $onr.checkpoints_from_other_nodes, $onr.checkpoint_tasks)
+    Add-Chk $rec "node_restart_count_in_db" ((@($globAfter.nodes) | Where-Object { $_.node_id -eq $nodeId } | Select-Object -First 1).restart_count -ge 1) ("p3_nodes node={0} restart_count={1} (before={2})" -f $nodeId, (@($globAfter.nodes) | Where-Object { $_.node_id -eq $nodeId } | Select-Object -First 1).restart_count, (@($globBefore.nodes) | Where-Object { $_.node_id -eq $nodeId } | Select-Object -First 1).restart_count)
+    $rec.limitations = @("Single-host Docker Desktop; graceful-request stop (docker stop -t 1 = SIGTERM; the runtime does not implement SIGTERM drain, so in-flight steps are interrupted) with the node held DOWN until lease expiry/takeover/workflow completion; only then restarted. No auto-restart (manual docker stop under unless-stopped). Same-host only; no multi-host claim.")
+    return Complete-Fault -Rec $rec
+}

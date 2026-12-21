@@ -1,0 +1,1 @@
+docker update --restart=unless-stopped p3docker-node-1 exit=0; docker start p3docker-node-1 exit=0 err=; healthy=True; healthy_after_ms=11327; total_held_ms_before_start=5402; workflow_status_when_started=SUCCEEDED; old_node_effective_leases_left=0

@@ -1,0 +1,1981 @@
+{
+  "schema_version": "p3-docker-rc2-verifier-1.0",
+  "generated_at": "2026-12-20T15:43:15Z",
+  "verifier": "independent Python verifier for RC.2 (stdlib only; recomputes chain/digests/fencing/workflows from raw tables; expected CHK01 fail-closed bounded to exactly one checkpoint_corrupt FAILED task)",
+  "run_dir": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "expected_runid": "p3docker-rc2-20261220-223800",
+  "profile": "docker",
+  "local_docker_verdict": "PASS",
+  "rc_verdict": "PASS_WITH_RESERVATIONS",
+  "verdict": "PASS_WITH_RESERVATIONS",
+  "local_verdict": "PASS",
+  "commit_review_verdict": "READY_WITH_RESERVATIONS",
+  "rc2": {
+    "expected_runid": "p3docker-rc2-20261220-223800",
+    "rc2_workspace": "<workspace>/p3-docker-rc2",
+    "rc2_candidate_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2",
+    "rc2_tar": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+    "rc2_tar_sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+    "rc1_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc",
+    "rc1_tar": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.1.tar.gz",
+    "rc1_sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+    "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2",
+    "extra_reservations": [
+      "Trivy image CVE scan NOT VERIFIED (vulnerability DB unavailable in this environment); only offline secret/misconfig/license scans ran",
+      "multi-stage source build was attempted but NOT verified; runtime image uses Dockerfile.fast prebuilt binaries"
+    ]
+  },
+  "checks_total": 54,
+  "checks_passed": 54,
+  "checks_failed": 0,
+  "critical_failed": 0,
+  "warning_failed": 0,
+  "categories": {
+    "baseline": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "artifacts": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "leases": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "fencing": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "checkpoints": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "results": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "effects": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "workflows": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "events": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "outbox": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "security": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "faults": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "build": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "container": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "scale": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "soak": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "perf": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "labels": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "verdict": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "failed_checks": [],
+  "reservations": [
+    "24h soak NOT_RUN: no 24-hour endurance run was executed; short Docker soak cannot substitute and is not a PASS for 24h.",
+    "Real multi-host (3 independent hosts/failure domains) NOT VERIFIED and out of scope for this single-host Docker RC; containers share one host/kernel/Docker engine.",
+    "Live TLS/mTLS NOT VERIFIED: security transport evidence is static-only unless the security summary explicitly proves a live handshake; base compose is plaintext on a private bridge network.",
+    "Real host power-off / kernel panic / disk loss / cross-host network partition / real NTP clock skew NOT RUN (container-scoped faults only).",
+    "PostgreSQL primary/standby and NATS 3-node cluster are same-host LOCAL_LAB only; no production automatic failover / RPO-RTO SLA.",
+    "Production auth/secret management not implemented; the RC.2 package/evidence is .env-free and local credentials are supplied at deploy time from a local-only .env (never committed); while running they are visible via docker inspect; NATS is not in the fenced result path (outbox relay is bench/tools-side).",
+    "Short Docker soak was 744 s (12.4 min, NOT 24h) and is labelled as such; it is not a 24-hour endurance result.",
+    "DOCKER-CHK01 expected fail-closed: the single FAILED checkpoint_corrupt task (with its own FAILED workflow, no result/effect) is the intended fault-injection outcome, not an unexplained task failure; all other tasks are expected to succeed. Corrupt checkpoint content is isolated to that FAILED task.",
+    "Docker container-fault coverage is PARTIAL: 10/18 faults PASS, 8 NOT_RUN (0 harness-partial); the executed local container faults cover core/lease/checkpoint/duplicate/outbox scenarios, while remaining network/HA/PG/NATS end-to-end faults were NOT_RUN in the Docker RC run. Those areas rely on external evidence (core/tools, fault-extra, isolated PG/NATS labs; 4 item(s)) and P3 local evidence, not on an independent Docker e2e replay in this run.",
+    "Security: DB least-privilege roles NOT applied (application uses DB owner/superuser role); security audit overall is PASS_WITH_FINDINGS, not a production security certification.",
+    "Security: TLS/mTLS is STATIC_ONLY (not enabled in the RC; sslmode=disable); no live handshake was verified.",
+    "Supply-chain scan (Trivy/vuln) NOT VERIFIED in this run (skipped by -SkipTrivy).",
+    "Source multi-stage build: Dockerfile is multi-stage (builder->runtime), but the source build attempt in this environment did NOT complete/verify (result=FAILED); the delivered runtime image is built via Dockerfile.fast from prebuilt Linux binaries compiled from the same vendored workspace. Multi-stage source-build path remains unverified here and is documented as such."
+  ],
+  "blocked_reasons": [],
+  "checks": [
+    {
+      "id": "baseline.p3_manifest_512_unchanged",
+      "category": "baseline",
+      "severity": "critical",
+      "passed": true,
+      "detail": "P3 final manifest: 512/512 entries match, missing 0, mismatched 0, sha256=99fbe8bddb6d6aa7f1b5ca9d40dd1a6563adc31603338036e561ad165db05d0d",
+      "evidence": {
+        "manifest_path": "<workspace>/p3/audit/p3-final-sha256.txt",
+        "entries": 512,
+        "matched": 512,
+        "missing": 0,
+        "mismatched": 0,
+        "issues": [],
+        "manifest_sha256": "99fbe8bddb6d6aa7f1b5ca9d40dd1a6563adc31603338036e561ad165db05d0d"
+      }
+    },
+    {
+      "id": "baseline.p0_p2_manifest_686_unchanged",
+      "category": "baseline",
+      "severity": "critical",
+      "passed": true,
+      "detail": "P0-P2 baseline manifest: 686/686 entries match, missing 0, mismatched 0, sha256=f560c4991ae2c07cdd0c47e9c08c21fb8cd8f0842baa8607f7027962f4f26f2a",
+      "evidence": {
+        "manifest_path": "<workspace>/p3/audit/p0-p2-baseline-sha256.txt",
+        "entries": 686,
+        "matched": 686,
+        "missing": 0,
+        "mismatched": 0,
+        "issues": [],
+        "manifest_sha256": "f560c4991ae2c07cdd0c47e9c08c21fb8cd8f0842baa8607f7027962f4f26f2a"
+      }
+    },
+    {
+      "id": "baseline.manifest_digests_known",
+      "category": "baseline",
+      "severity": "critical",
+      "passed": true,
+      "detail": "manifest digests unchanged (99fbe8bd…, f560c499…)",
+      "evidence": {
+        "p3-final": "99fbe8bddb6d6aa7f1b5ca9d40dd1a6563adc31603338036e561ad165db05d0d",
+        "p0-p2-baseline": "f560c4991ae2c07cdd0c47e9c08c21fb8cd8f0842baa8607f7027962f4f26f2a"
+      }
+    },
+    {
+      "id": "baseline.rc1_retention_sha256sums_8916_and_tar",
+      "category": "baseline",
+      "severity": "critical",
+      "passed": true,
+      "detail": "RC.1 retained: 8916/8916 checksums, SHA256SUMS sha=14da30e8d82d5174, tar sha=014d37384149bd91, 8918 files",
+      "evidence": {
+        "rc1_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc",
+        "issues": [],
+        "sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+        "checksums": {
+          "path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc/SHA256SUMS.txt",
+          "entries": 8916,
+          "verified": 8916,
+          "mismatched": 0,
+          "missing": 0,
+          "issues": []
+        },
+        "rc1_disk_files": 8918,
+        "manifest_version": "0.3.0-docker-rc.1",
+        "manifest_run_id": "p3docker-rc-20261220-192940",
+        "manifest_sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+        "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2",
+        "rc1_tar_bytes": 91805594
+      }
+    },
+    {
+      "id": "baseline.rc2_manifest_and_manifest_json",
+      "category": "baseline",
+      "severity": "critical",
+      "passed": true,
+      "detail": "RC.2 manifest: 9047/9047 checksums verified, MANIFEST.json version=0.3.0-docker-rc.2 run_id=p3docker-rc2-20261220-223800, coverage 9047 files, 437192733 bytes",
+      "evidence": {
+        "rc_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2",
+        "expected_version": "0.3.0-docker-rc.2",
+        "issues": [],
+        "sha256sums": {
+          "path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2/SHA256SUMS.txt",
+          "entries": 9047,
+          "verified": 9047,
+          "mismatched": 0,
+          "missing": 0,
+          "issues": []
+        },
+        "sha256sums_sha256": "47aba17fd98c968e1d78f6843541097b41288e1eb155c7271e1fcf43eb51eea3",
+        "manifest": {
+          "path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2/MANIFEST.json",
+          "keys": [
+            "created_at",
+            "file_count",
+            "name",
+            "notes",
+            "p0_p2_baseline_manifest_sha256",
+            "p3_baseline_manifest_sha256",
+            "rc1_manifest_sha256",
+            "rc1_tar_sha256",
+            "rc_verdict",
+            "run_id",
+            "sha256sums_excludes",
+            "sha256sums_sha256",
+            "total_bytes",
+            "version"
+          ]
+        },
+        "manifest_version": "0.3.0-docker-rc.2",
+        "manifest_run_id": "p3docker-rc2-20261220-223800",
+        "manifest_file_count": 9047,
+        "manifest_total_bytes": 437192733,
+        "manifest_rc_verdict": "READY_WITH_RESERVATIONS",
+        "rc_files": 9047,
+        "rc_total_bytes": 437192733,
+        "coverage_missing": [],
+        "coverage_extra": [],
+        "entries": 9047,
+        "verified": 9047
+      }
+    },
+    {
+      "id": "baseline.rc2_tar_sha256_and_structure",
+      "category": "baseline",
+      "severity": "critical",
+      "passed": true,
+      "detail": "RC.2 tar: sha256=cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b size=89.3MB members=10879 top=['p3-docker-rc.2']",
+      "evidence": {
+        "tar_path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+        "issues": [],
+        "sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+        "bytes": 93655039,
+        "sidecar_sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+        "sidecar_name": "p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+        "expected_sha256": null,
+        "members": 10879,
+        "top_level": [
+          "p3-docker-rc.2"
+        ],
+        "embedded_manifest_sha256": "e3f03211023a63744738f93bca3a36a4860a8cfe024dde36758f78ac48bce902",
+        "embedded_version": "0.3.0-docker-rc.2",
+        "embedded_run_id": "p3docker-rc2-20261220-223800",
+        "embedded_sums_sha256": "47aba17fd98c968e1d78f6843541097b41288e1eb155c7271e1fcf43eb51eea3"
+      }
+    },
+    {
+      "id": "baseline.rc2_workspace_hygiene_env_and_version",
+      "category": "baseline",
+      "severity": "critical",
+      "passed": true,
+      "detail": "RC.2 hygiene: VERSION=0.3.0-docker-rc.2, .env absent (0 outside .env.example), .env.example 12 keys placeholder-only",
+      "evidence": {
+        "workspace": "<workspace>/p3-docker-rc2",
+        "issues": [],
+        "version": "0.3.0-docker-rc.2",
+        "env_files": [],
+        "env_example_keys": [
+          "COMPOSE_PROJECT_NAME",
+          "P3_DB_NAME",
+          "P3_DB_PASSWORD",
+          "P3_DB_USER",
+          "P3_IMAGE_TAG",
+          "P3_LEASE_TTL_MS",
+          "P3_NODE_AGENTS",
+          "P3_RENEW_INTERVAL_MS",
+          "P3_REPL_PASSWORD",
+          "P3_RUNTIME_DOCKERFILE",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_SCHED_TICK_MS"
+        ],
+        "forbidden_rc1_secret_count": 2,
+        "secret_placeholder_check": {
+          "P3_DB_PASSWORD": "placeholder",
+          "P3_REPL_PASSWORD": "placeholder"
+        }
+      }
+    },
+    {
+      "id": "artifacts.required_tables",
+      "category": "artifacts",
+      "severity": "critical",
+      "passed": true,
+      "detail": "16 logical tables: all present; counts=tasks=2449,leases=2449,events=20003,rejections=2091,checkpoints=11287,checkpoint_blobs=11287,results=2448,side_effect_ledger=2448,workflows=71,workflow_results=71,outbox=2519,nodes=4,agents=1000,schedulers=3,fencing_counter=1,run_meta=0",
+      "evidence": {
+        "counts": {
+          "tasks": 2449,
+          "leases": 2449,
+          "events": 20003,
+          "rejections": 2091,
+          "checkpoints": 11287,
+          "checkpoint_blobs": 11287,
+          "results": 2448,
+          "side_effect_ledger": 2448,
+          "workflows": 71,
+          "workflow_results": 71,
+          "outbox": 2519,
+          "nodes": 4,
+          "agents": 1000,
+          "schedulers": 3,
+          "fencing_counter": 1,
+          "run_meta": 0
+        },
+        "files": {
+          "tasks": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_tasks.jsonl",
+          "leases": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_leases.jsonl",
+          "events": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_events.jsonl",
+          "rejections": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_rejections.jsonl",
+          "checkpoints": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_checkpoints.jsonl",
+          "checkpoint_blobs": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_checkpoint_blobs.jsonl",
+          "results": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_results.jsonl",
+          "side_effect_ledger": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_side_effect_ledger.jsonl",
+          "workflows": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_workflows.jsonl",
+          "workflow_results": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_workflow_results.jsonl",
+          "outbox": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_outbox.jsonl",
+          "nodes": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_nodes.jsonl",
+          "agents": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_agents.jsonl",
+          "schedulers": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_schedulers.jsonl",
+          "fencing_counter": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_fencing_counter.jsonl",
+          "run_meta": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/db_export/p3_run_meta.jsonl"
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "artifacts.stats_consistency",
+      "category": "artifacts",
+      "severity": "critical",
+      "passed": true,
+      "detail": "stats.json: 16 table counts reconciled, task/outbox/counter aggregates consistent",
+      "evidence": {
+        "tables_checked": 16,
+        "issues": []
+      }
+    },
+    {
+      "id": "artifacts.schema_hashes_and_guards",
+      "category": "artifacts",
+      "severity": "critical",
+      "passed": true,
+      "detail": "schema_hashes: 16 tables, 12 triggers; all required DB guards present",
+      "evidence": {
+        "tables": 16,
+        "triggers": 12,
+        "missing_triggers": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "artifacts.run_summary_and_times",
+      "category": "artifacts",
+      "severity": "critical",
+      "passed": true,
+      "detail": "run summary: run_id=p3docker-rc2-20261220-223800 label=DOCKER_CONTAINER_SINGLE_HOST wall=1169023ms duration=1169023ms",
+      "evidence": {
+        "keys": [
+          "checks",
+          "core",
+          "core_checks_failed",
+          "core_checks_total",
+          "faults",
+          "final_rc_verdict",
+          "generated_at",
+          "label",
+          "run_id",
+          "run_meta",
+          "scale",
+          "scale_checks_failed",
+          "scale_checks_total",
+          "scope",
+          "security"
+        ],
+        "run_id": "p3docker-rc2-20261220-223800",
+        "duration_derived": true,
+        "started_at_ms": 1797778060000,
+        "finished_at_ms": 1797779229023,
+        "duration_ms": 1169023,
+        "wall_ms": 1169023,
+        "label": "DOCKER_CONTAINER_SINGLE_HOST"
+      }
+    },
+    {
+      "id": "artifacts.run_dir_checksums",
+      "category": "artifacts",
+      "severity": "warning",
+      "passed": true,
+      "detail": "no run-dir checksums manifest (optional in Docker layout; DB recomputation is primary)",
+      "evidence": {
+        "present": false
+      }
+    },
+    {
+      "id": "leases.unique_tokens_and_rows",
+      "category": "leases",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2449 lease rows, 2449 unique tokens, 2449 unique lease_ids",
+      "evidence": {
+        "issues": []
+      }
+    },
+    {
+      "id": "leases.renewals_valid_before_expiry",
+      "category": "leases",
+      "severity": "critical",
+      "passed": true,
+      "detail": "1006 RENEWED events valid: current owner/token, before expiry, extending lease",
+      "evidence": {
+        "renewals_checked": 1006,
+        "renewals_after_expiry": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "leases.rows_positive_ttl_and_status",
+      "category": "leases",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2449 lease rows: positive TTL, valid status, generation>=1; active_at_export=0",
+      "evidence": {
+        "issues": [],
+        "warnings": [],
+        "active_at_export": 0
+      }
+    },
+    {
+      "id": "fencing.counter_equals_grants_and_max_token",
+      "category": "fencing",
+      "severity": "critical",
+      "passed": true,
+      "detail": "fencing counter=2515 == grants=2515 == max token=2515, no token above counter",
+      "evidence": {
+        "counter": 2515,
+        "grant_events": 2515,
+        "max_grant_token": 2515,
+        "max_all_tokens": 2515
+      }
+    },
+    {
+      "id": "fencing.grant_tokens_strictly_monotonic",
+      "category": "fencing",
+      "severity": "critical",
+      "passed": true,
+      "detail": "grant token sequences strictly increasing for 2449 tasks; task events monotonic",
+      "evidence": {
+        "stale_events": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "fencing.final_owner_matches_grant_task_lease",
+      "category": "fencing",
+      "severity": "critical",
+      "passed": true,
+      "detail": "final grant == task == lease (token/id/owner/node/generation) for 2449 tasks",
+      "evidence": {
+        "tasks_checked": 2449,
+        "issues": []
+      }
+    },
+    {
+      "id": "fencing.event_fence_consistency",
+      "category": "fencing",
+      "severity": "critical",
+      "passed": true,
+      "detail": "19772 task events match a grant token/lease/owner; commit/fail events use final token",
+      "evidence": {
+        "events_checked": 19772,
+        "issues": []
+      }
+    },
+    {
+      "id": "fencing.old_tokens_no_effective_result_or_effect",
+      "category": "fencing",
+      "severity": "critical",
+      "passed": true,
+      "detail": "no effective result/effect under an old token; all commit rows use final grant token",
+      "evidence": {
+        "old_token_effective_rows": 0,
+        "issues": []
+      }
+    },
+    {
+      "id": "fencing.old_token_rejections_recorded",
+      "category": "fencing",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2091 rejections (ops=acquire:2082,checkpoint_load:1,checkpoint_save:2,effect_commit:4,result_commit:2); 8 old-token rejections recorded; stats/evidence refs consistent",
+      "evidence": {
+        "old_token_rejections": [
+          {
+            "seq": 96,
+            "task": "p3docker-rc2-20261220-223800-stale-task-1",
+            "op": "effect_commit",
+            "token": 38,
+            "new_token": 39,
+            "reason": "stale_fencing_token"
+          },
+          {
+            "seq": 97,
+            "task": "p3docker-rc2-20261220-223800-stale-task-1",
+            "op": "result_commit",
+            "token": 38,
+            "new_token": 39,
+            "reason": "stale_fencing_token"
+          },
+          {
+            "seq": 98,
+            "task": "p3docker-rc2-20261220-223800-stale-task-1",
+            "op": "effect_commit",
+            "token": 38,
+            "new_token": 39,
+            "reason": "task_terminal"
+          },
+          {
+            "seq": 99,
+            "task": "p3docker-rc2-20261220-223800-takeover-task-1",
+            "op": "checkpoint_save",
+            "token": 40,
+            "new_token": 41,
+            "reason": "stale_fencing_token"
+          },
+          {
+            "seq": 811,
+            "task": "rc2df-2249-lease01",
+            "op": "effect_commit",
+            "token": 455,
+            "new_token": 456,
+            "reason": "stale_fencing_token"
+          },
+          {
+            "seq": 812,
+            "task": "rc2df-2249-lease01",
+            "op": "result_commit",
+            "token": 455,
+            "new_token": 456,
+            "reason": "stale_fencing_token"
+          },
+          {
+            "seq": 813,
+            "task": "rc2df-2249-lease01",
+            "op": "effect_commit",
+            "token": 455,
+            "new_token": 456,
+            "reason": "task_terminal"
+          },
+          {
+            "seq": 837,
+            "task": "rc2df-2249-lease03",
+            "op": "checkpoint_save",
+            "token": 458,
+            "new_token": 459,
+            "reason": "stale_fencing_token"
+          }
+        ],
+        "old_token_rejection_count": 8,
+        "ops": {
+          "acquire": 2082,
+          "effect_commit": 4,
+          "result_commit": 2,
+          "checkpoint_save": 2,
+          "checkpoint_load": 1
+        },
+        "issues": [],
+        "missing_evidence_refs": []
+      }
+    },
+    {
+      "id": "checkpoints.versions_contiguous_and_pointer",
+      "category": "checkpoints",
+      "severity": "critical",
+      "passed": true,
+      "detail": "checkpoint versions contiguous 1..N and task current pointer matches latest for 2445 checkpointed tasks",
+      "evidence": {
+        "tasks": 2445,
+        "issues": []
+      }
+    },
+    {
+      "id": "checkpoints.blobs_digest_content_state_chain",
+      "category": "checkpoints",
+      "severity": "critical",
+      "passed": true,
+      "detail": "11287 checkpoint blobs: content sha256 == state_digest == sha256(recomputed canonical state); 1 documented corrupt fail-closed blob(s)",
+      "evidence": {
+        "checked": 11287,
+        "corrupt_evidence": [
+          {
+            "task": "rc2df-2249-chk01-task-001",
+            "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+            "version": 17,
+            "content_sha256": "5bfcbc65ec57983ec8a46076645d71c52a7dcb93d52bb271e3f9a581c54e9c84",
+            "state_digest": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+            "content_sha256_field": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+            "kind": "failclosed",
+            "task_status": "FAILED",
+            "content_parse": "corrupted-prefix"
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "checkpoints.documented_corruption_only",
+      "category": "checkpoints",
+      "severity": "critical",
+      "passed": true,
+      "detail": "1 corrupt checkpoint blob(s): 1 expected fail-closed on FAILED task(s), 0 anomalous on SUCCEEDED/other tasks",
+      "evidence": {
+        "corrupt": [
+          {
+            "task": "rc2df-2249-chk01-task-001",
+            "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+            "version": 17,
+            "task_status": "FAILED",
+            "kind": "failclosed"
+          }
+        ],
+        "anomalous": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "checkpoints.step_recompute_and_fields",
+      "category": "checkpoints",
+      "severity": "critical",
+      "passed": true,
+      "detail": "checkpoint steps in range, executor/input/workflow fields valid, recomputed chain values checked for 11287 checkpoints",
+      "evidence": {
+        "checked": 11287,
+        "issues": []
+      }
+    },
+    {
+      "id": "checkpoints.fence_window",
+      "category": "checkpoints",
+      "severity": "critical",
+      "passed": true,
+      "detail": "checkpoint fence metadata matches grant token/lease/node; old-token checkpoints precede takeover for 11287 checkpoints",
+      "evidence": {
+        "checked": 11287,
+        "issues": []
+      }
+    },
+    {
+      "id": "checkpoints.resume_evidence",
+      "category": "checkpoints",
+      "severity": "critical",
+      "passed": true,
+      "detail": "64 multi-grant tasks: 63 continued checkpoint chain under final token; 0 old-token checkpoints not carried forward (direct full recompute/commit); rest had no checkpoints",
+      "evidence": {
+        "takeover_tasks_checked": 64,
+        "resumed": [
+          {
+            "task": "p3docker-rc2-20261220-223800-takeover-task-1",
+            "grants": 2,
+            "old_checkpoints": 1,
+            "new_checkpoints": 1,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-003",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-014",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-015",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-006",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-002",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-007",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-012",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-004",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-008",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-010",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-020",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-013",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-011",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-001",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-016",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-005",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-017",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-021",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          },
+          {
+            "task": "rc2df-2249-c03-task-009",
+            "grants": 2,
+            "old_checkpoints": 6,
+            "new_checkpoints": 14,
+            "status": "SUCCEEDED",
+            "resumed_from_checkpoint": true
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "checkpoints.failclosed_cases",
+      "category": "checkpoints",
+      "severity": "critical",
+      "passed": true,
+      "detail": "CHK01 expected fail-closed: 1 FAILED task(s) [rc2df-2249-chk01-task-001], corrupt checkpoint isolated to FAILED task, no result/effect, workflow FAILED; other tasks succeeded",
+      "evidence": {
+        "mode": "expected_failclosed",
+        "expected_task": "rc2df-2249-chk01-task-001",
+        "failed_tasks": [
+          "rc2df-2249-chk01-task-001"
+        ],
+        "corrupt_failed": [
+          "rc2df-2249-chk01-task-001"
+        ],
+        "failclosed_cases": [
+          {
+            "task": "rc2df-2249-chk01-task-001",
+            "reason": "checkpoint_corrupt",
+            "workflow": "rc2df-2249-chk01",
+            "rejection_seq": 838,
+            "latest_checkpoint_corrupt": true,
+            "checkpoint_version": 17
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "results.exactly_one_per_succeeded",
+      "category": "results",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2448 results == 2448 SUCCEEDED tasks; no result for 1 FAILED/0 CANCELLED; non-terminal=0",
+      "evidence": {
+        "results": 2448,
+        "succeeded": 2448,
+        "failed": 1,
+        "cancelled": 0,
+        "nonterminal": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "results.output_recomputed_and_digests",
+      "category": "results",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2448 results: output recomputed from chain (SplitMix64/sha256), output/input digests match",
+      "evidence": {
+        "checked": 2448,
+        "mismatches": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "results.fields_and_idempotency",
+      "category": "results",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2448 results: lease/task fields, idempotency keys, DB-time window match",
+      "evidence": {
+        "checked": 2448,
+        "issues": []
+      }
+    },
+    {
+      "id": "effects.one_final_effect_per_result",
+      "category": "effects",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2448 final_result effects == 2448 results; payload digest/fence/timing valid; keys unique",
+      "evidence": {
+        "effects": 2448,
+        "checked": 2448,
+        "issues": []
+      }
+    },
+    {
+      "id": "workflows.status_counts_aggregate_recomputed",
+      "category": "workflows",
+      "severity": "critical",
+      "passed": true,
+      "detail": "71 workflows: status/counts/aggregate_digest/summary_json recomputed from raw tasks+results; 71 workflow_results",
+      "evidence": {
+        "workflows": 71,
+        "issues": []
+      }
+    },
+    {
+      "id": "workflows.referential_integrity",
+      "category": "workflows",
+      "severity": "critical",
+      "passed": true,
+      "detail": "referential integrity tasks->workflows, results/effects/checkpoints->tasks, outbox envelope event_id",
+      "evidence": {
+        "issues": []
+      }
+    },
+    {
+      "id": "events.seq_ids_counts_and_timeline",
+      "category": "events",
+      "severity": "critical",
+      "passed": true,
+      "detail": "20003 events: unique monotonic seq/event_id, per-task timeline sane; counts RESULT=2448 FAILED=1 CP=11287 WF=71 match tables; EFFECT_COMMITTED=0 (separate events only)",
+      "evidence": {
+        "event_counts": {
+          "NODE_REGISTERED": 27,
+          "SCHEDULER_REGISTERED": 31,
+          "AGENTS_REGISTERED": 27,
+          "WORKFLOW_CREATED": 71,
+          "ACQUIRED": 2449,
+          "STARTED": 2515,
+          "CHECKPOINT_SAVED": 11287,
+          "RESULT_COMMITTED": 2448,
+          "WORKFLOW_FINALIZED": 71,
+          "RENEWED": 1006,
+          "TAKEOVER": 66,
+          "NODE_STALE": 4,
+          "TASK_FAILED": 1
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "outbox.records_envelope_and_published",
+      "category": "outbox",
+      "severity": "critical",
+      "passed": true,
+      "detail": "2519 outbox rows == RESULT_COMMITTED+WORKFLOW_FINALIZED events; envelopes/publisher/subject/timestamps valid; pending=2495 (runtime has no publisher; pending is expected unless an outbox relay/evidence states otherwise)",
+      "evidence": {
+        "outbox_rows": 2519,
+        "pending": 2495,
+        "expected_events": 2519,
+        "issues": []
+      }
+    },
+    {
+      "id": "security.secret_scan_rc2_and_evidence",
+      "category": "security",
+      "severity": "critical",
+      "passed": true,
+      "detail": "secret scan: 1039 text files / 145.0 MB scanned across RC.2 workspace+evidence+candidate; exact secret hits=0, generic credential hits=0, forbidden=2",
+      "evidence": {
+        "roots": [
+          {
+            "label": "rc2_workspace",
+            "root": "<workspace>/p3-docker-rc2"
+          },
+          {
+            "label": "rc2_artifacts",
+            "root": "<workspace>/p3-docker-rc2/artifacts"
+          },
+          {
+            "label": "rc2_candidate",
+            "root": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2"
+          }
+        ],
+        "files_scanned": 1039,
+        "bytes_scanned": 152085497,
+        "issues": [],
+        "forbidden_secret_values_checked": 2,
+        "rc2_workspace_files": 174,
+        "rc2_artifacts_files": 352,
+        "rc2_candidate_files": 513,
+        "exact_hits": [],
+        "exact_hit_count": 0,
+        "generic_hits": [],
+        "generic_hit_count": 0
+      }
+    },
+    {
+      "id": "security.trivy_vuln_scan_high_critical",
+      "category": "security",
+      "severity": "critical",
+      "passed": true,
+      "detail": "Trivy image CVE scan NOT VERIFIED (honest; skipped by -SkipTrivy); no clean/CVE coverage is claimed; offline scan files=35 (secret/misconfig/license, not counted as CVE scan); supply-chain CVE coverage remains a reservation",
+      "evidence": {
+        "issues": [],
+        "not_verified": true,
+        "summary_path": "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/summary.json",
+        "summary_trivy": {
+          "available": true,
+          "run": false,
+          "reason": "skipped by -SkipTrivy",
+          "raw": "",
+          "db_ok": null
+        },
+        "files": [
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/fs-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/p3-nats-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/p3-postgres-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/runtime-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/container-facts.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/db-roles.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/effective-uids.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-facts.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-nats_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-netfault_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-postgres_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-runtime_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-nats_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-netfault_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-postgres_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-runtime_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/input-limits-node-help.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/inspect-all.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-db-primary.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-db-standby.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-nats-1.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-nats-2.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-nats-3.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-1.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-2.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-3.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-4.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-scheduler-1.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-scheduler-2.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-scheduler-3.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/network-inspect.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/pg-hba.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/secrets-scan.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/tls-static.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/summary.json"
+        ],
+        "counts_source": "none",
+        "json_counts": {},
+        "text_counts": {},
+        "summary_counts": {},
+        "counts": {},
+        "image_scan_files": [],
+        "offline_scan_files": [
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/fs-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/p3-nats-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/p3-postgres-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/trivy/runtime-secret-misconfig.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/container-facts.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/db-roles.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/effective-uids.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-facts.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-nats_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-netfault_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-postgres_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-history-p3-runtime_local.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-nats_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-netfault_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-postgres_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/image-inspect-p3-runtime_local.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/input-limits-node-help.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/inspect-all.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-db-primary.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-db-standby.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-nats-1.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-nats-2.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-nats-3.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-1.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-2.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-3.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-node-4.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-scheduler-1.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-scheduler-2.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/logs/p3docker-scheduler-3.tail.redacted.log",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/network-inspect.redacted.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/pg-hba.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/secrets-scan.json",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/raw/tls-static.txt",
+          "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/summary.json"
+        ],
+        "artifact_names": [],
+        "high": 0,
+        "critical": 0,
+        "ran": false,
+        "reason": "skipped by -SkipTrivy",
+        "db_ok": null,
+        "not_verified_reason": "skipped by -SkipTrivy",
+        "runtime_image_scanned": false,
+        "triaged_high_critical": 0,
+        "unresolved_high_critical": 0,
+        "triage": []
+      }
+    },
+    {
+      "id": "faults.summary_present_and_honest",
+      "category": "faults",
+      "severity": "critical",
+      "passed": true,
+      "detail": "fault summary: 18 items, statuses=NOT_RUN:8, PASS:10; PASS items have passing checks; 24h/multi-host not overclaimed",
+      "evidence": {
+        "fault_dir": "<workspace>/p3-docker-rc2/artifacts/faults/p3docker-rc2-20261220-223800",
+        "statuses": {
+          "PASS": 10,
+          "NOT_RUN": 8
+        },
+        "issues": [],
+        "item_ids": [
+          "DOCKER-C01",
+          "DOCKER-C02",
+          "DOCKER-C03",
+          "DOCKER-C04",
+          "DOCKER-LEASE01",
+          "DOCKER-LEASE02",
+          "DOCKER-LEASE03",
+          "DOCKER-CHK01",
+          "DOCKER-OUTBOX01",
+          "DOCKER-DUP01",
+          "DOCKER-NET01",
+          "DOCKER-NET02",
+          "DOCKER-NET03",
+          "DOCKER-NET04",
+          "DOCKER-PG01",
+          "DOCKER-PG02",
+          "DOCKER-PG03",
+          "DOCKER-NATS01"
+        ]
+      }
+    },
+    {
+      "id": "faults.summary_counts_consistent",
+      "category": "faults",
+      "severity": "critical",
+      "passed": true,
+      "detail": "fault counts reconciled: {'PASS': 10, 'FAIL': 0, 'NOT_RUN': 8, 'BLOCKED': 0, 'total': 18, 'harness_partial': 0, 'external_evidence_items': 4}",
+      "evidence": {
+        "claimed_counts": {
+          "total": 18,
+          "PASS": 10,
+          "FAIL": 0,
+          "NOT_RUN": 8,
+          "BLOCKED": 0,
+          "harness_partial": 0,
+          "external_evidence_items": 4
+        },
+        "recomputed": {
+          "PASS": 10,
+          "FAIL": 0,
+          "NOT_RUN": 8,
+          "BLOCKED": 0,
+          "total": 18,
+          "harness_partial": 0,
+          "external_evidence_items": 4
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "faults.no_failed_local_faults",
+      "category": "faults",
+      "severity": "critical",
+      "passed": true,
+      "detail": "no local fault FAIL items in fault suite (18 items)",
+      "evidence": {
+        "failed_faults": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "faults.recovery_times_and_before_after",
+      "category": "faults",
+      "severity": "critical",
+      "passed": true,
+      "detail": "10 PASS faults with measured recovery times (recovery_ms == recovered-injected); 10 faults with before/after DB counts reconciled (cumulative counts never decrease)",
+      "evidence": {
+        "recovery": [
+          {
+            "id": "DOCKER-C01",
+            "recovery_ms": 6290,
+            "measured_ms": 6290
+          },
+          {
+            "id": "DOCKER-C02",
+            "recovery_ms": 12604,
+            "measured_ms": 12604
+          },
+          {
+            "id": "DOCKER-C03",
+            "recovery_ms": 5817,
+            "measured_ms": 5817
+          },
+          {
+            "id": "DOCKER-C04",
+            "recovery_ms": 6023,
+            "measured_ms": 6023
+          },
+          {
+            "id": "DOCKER-LEASE01",
+            "recovery_ms": 1243,
+            "measured_ms": 1243
+          },
+          {
+            "id": "DOCKER-LEASE02",
+            "recovery_ms": 640,
+            "measured_ms": 640
+          },
+          {
+            "id": "DOCKER-LEASE03",
+            "recovery_ms": 1240,
+            "measured_ms": 1240
+          },
+          {
+            "id": "DOCKER-CHK01",
+            "recovery_ms": 12845,
+            "measured_ms": 12845
+          },
+          {
+            "id": "DOCKER-OUTBOX01",
+            "recovery_ms": 325,
+            "measured_ms": 325
+          },
+          {
+            "id": "DOCKER-DUP01",
+            "recovery_ms": 1231,
+            "measured_ms": 1231
+          }
+        ],
+        "before_after_ids": [
+          "DOCKER-C01",
+          "DOCKER-C02",
+          "DOCKER-C03",
+          "DOCKER-C04",
+          "DOCKER-LEASE01",
+          "DOCKER-LEASE02",
+          "DOCKER-LEASE03",
+          "DOCKER-CHK01",
+          "DOCKER-OUTBOX01",
+          "DOCKER-DUP01"
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "faults.evidence_references_present",
+      "category": "faults",
+      "severity": "critical",
+      "passed": true,
+      "detail": "129 fault evidence file references resolved, 18 standalone per-fault JSON files",
+      "evidence": {
+        "evidence_files_resolved": 129,
+        "standalone": 18,
+        "missing": [],
+        "issues": []
+      }
+    },
+    {
+      "id": "faults.external_evidence_integrity",
+      "category": "faults",
+      "severity": "critical",
+      "passed": true,
+      "detail": "4 external evidence item(s) (separate from local fault counts): copies resolved and check counts reconciled",
+      "evidence": {
+        "items": [
+          {
+            "id": "EXTERNAL-LEAD-CORE-SUITE",
+            "status": "PASS_EXTERNAL",
+            "checks_passed": 52,
+            "checks_total": 52,
+            "copy": "external/lead-core-suite/core.json",
+            "resolved": true,
+            "copy_checks": [
+              52,
+              52
+            ]
+          },
+          {
+            "id": "EXTERNAL-LAB-NATS-LAB-SUMMARY",
+            "status": "PASS_EXTERNAL_CARRIED_FORWARD_FROM_RC1",
+            "checks_passed": 25,
+            "checks_total": 25,
+            "copy": "external/labs/pg-nats-lab/nats-lab-summary.json",
+            "resolved": true,
+            "copy_checks": [
+              25,
+              25
+            ]
+          },
+          {
+            "id": "EXTERNAL-LAB-PG-BACKUP-RESTORE-SUMMARY",
+            "status": "PASS_EXTERNAL_CARRIED_FORWARD_FROM_RC1",
+            "checks_passed": 6,
+            "checks_total": 6,
+            "copy": "external/labs/pg-nats-lab/pg-backup-restore-summary.json",
+            "resolved": true
+          },
+          {
+            "id": "EXTERNAL-LAB-PG-ISOLATED-LAB-SUMMARY",
+            "status": "PASS_EXTERNAL_CARRIED_FORWARD_FROM_RC1",
+            "checks_passed": 10,
+            "checks_total": 10,
+            "copy": "external/labs/pg-nats-lab/pg-isolated-lab-summary.json",
+            "resolved": true,
+            "copy_checks": [
+              10,
+              10
+            ]
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "build.source_multistage_evidence",
+      "category": "build",
+      "severity": "critical",
+      "passed": true,
+      "detail": "multi-stage Dockerfile: 2 stages, builder=True, cargo_build=True, copy_from=True, non_root_user=True; multi-stage source build attempt FAILED -> NOT verified; runtime image uses Dockerfile.fast (prebuilt) and is disclosed (<workspace>/p3-docker-rc2/artifacts/logs/source-build.log)",
+      "evidence": {
+        "issues": [],
+        "workspace": "<workspace>/p3-docker-rc2",
+        "static": {
+          "present": true,
+          "stages": [
+            {
+              "image": "debian:bookworm-slim",
+              "alias": "builder"
+            },
+            {
+              "image": "debian:bookworm-slim",
+              "alias": "runtime"
+            }
+          ],
+          "stage_count": 2,
+          "has_builder_stage": true,
+          "copies_from_builder": true,
+          "cargo_build": true,
+          "has_user": true,
+          "non_root_user": true,
+          "locked_offline": false
+        },
+        "evidence": {
+          "logs": [
+            "<workspace>/p3-docker-rc2/artifacts/logs/source-build.log"
+          ],
+          "json_paths": []
+        },
+        "derived_result": "FAILED",
+        "log_bytes": 2626,
+        "docs": {
+          "mentions_source": true,
+          "claims_success": false,
+          "states_attempt_problem": true
+        },
+        "source_build_verified": false,
+        "tbd_source_lines": []
+      }
+    },
+    {
+      "id": "container.services_and_health",
+      "category": "container",
+      "severity": "critical",
+      "passed": true,
+      "detail": "12 containers; 12/13 required services (pg primary+standby, 3 nats, 3 schedulers, 4 nodes) running & healthy on hosts=1",
+      "evidence": {
+        "container_count": 12,
+        "found": [
+          "postgres-primary",
+          "postgres-standby",
+          "nats-1",
+          "nats-2",
+          "nats-3",
+          "scheduler-1",
+          "scheduler-2",
+          "scheduler-3",
+          "node-1",
+          "node-2",
+          "node-3",
+          "node-4"
+        ],
+        "unhealthy": []
+      }
+    },
+    {
+      "id": "security.isolation_controls_verified",
+      "category": "security",
+      "severity": "critical",
+      "passed": true,
+      "detail": "security isolation evidenced: non-root node/scheduler/nats, cap_drop=ALL, no-new-privileges, resource limits; 20 checks, 32 raw files; path=<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/summary.json",
+      "evidence": {
+        "found": {
+          "nonroot": {
+            "checks": [
+              "all p3docker containers run service processes as non-root",
+              "image runs as non-root user; image config carries no secret values"
+            ],
+            "verified": true
+          },
+          "caps": {
+            "checks": [
+              "no container is privileged",
+              "cap_drop ALL for runtime + NATS containers; PG only keeps entrypoint-required caps",
+              "no-new-privileges:true on every p3docker container",
+              "PostgreSQL role separation / least privilege for app user"
+            ],
+            "verified": true
+          },
+          "no_new_privileges": {
+            "checks": [
+              "no-new-privileges:true on every p3docker container"
+            ],
+            "verified": true
+          },
+          "resource_limits": {
+            "checks": [
+              "CPU and memory limits set on all containers",
+              "P3 runtime input/size limits exposed and documented (defaults from p3-node --help)"
+            ],
+            "verified": true
+          },
+          "published_ports": {
+            "checks": [],
+            "verified": null
+          },
+          "inspect_containers": 12,
+          "privileged": [],
+          "host_network": [],
+          "docker_sock_mounts": [],
+          "ports_published_containers": [],
+          "postgres_containers": [
+            "p3docker-db-primary",
+            "p3docker-db-standby"
+          ],
+          "raw_files": 32
+        },
+        "issues": [],
+        "checks": 20,
+        "raw_files": 32,
+        "path": "<workspace>/p3-docker-rc2/artifacts/security/p3docker-rc2-20261220-223800/summary.json"
+      }
+    },
+    {
+      "id": "security.roles_tls_and_secrets_honest",
+      "category": "security",
+      "severity": "critical",
+      "passed": true,
+      "detail": "security scope honest: TLS/mTLS status=STATIC_ONLY (not live), DB least-privilege limitation recorded, overall=PASS_WITH_FINDINGS, 3 findings/5 limitations, secrets scan pass",
+      "evidence": {
+        "counts": {
+          "total": 20,
+          "VERIFIED": 16,
+          "STATIC_ONLY": 2,
+          "NOT_VERIFIED": 1,
+          "FINDING": 1,
+          "FAIL": 0
+        },
+        "statuses": {
+          "NOT_VERIFIED": 1,
+          "FINDING": 1,
+          "VERIFIED": 16,
+          "STATIC_ONLY": 2
+        },
+        "overall": "PASS_WITH_FINDINGS",
+        "tls": {
+          "status": "STATIC_ONLY",
+          "enabled": null,
+          "live_verified": null
+        },
+        "db_roles": {
+          "current_user": "p3",
+          "session_user": "p3",
+          "server_version": "16.15 (Debian 16.15-1.pgdg13+2)",
+          "ssl": "off",
+          "is_superuser": true,
+          "has_create_db_priv": true,
+          "has_create_schema_priv": true,
+          "roles": [
+            {
+              "rolname": "p3",
+              "rolsuper": true,
+              "rolcreaterole": true,
+              "rolcreatedb": true,
+              "rolbypassrls": true,
+              "rolcanlogin": true
+            },
+            {
+              "rolname": "replicator",
+              "rolsuper": false,
+              "rolcreaterole": false,
+              "rolcreatedb": false,
+              "rolbypassrls": false,
+              "rolcanlogin": true
+            }
+          ],
+          "table_owner": "p3",
+          "tables_not_owned_by_current_user": 0
+        },
+        "secret_hits": null,
+        "env_file_present": false,
+        "findings": 3
+      }
+    },
+    {
+      "id": "scale.100_300_1000_agents_with_results",
+      "category": "scale",
+      "severity": "critical",
+      "passed": true,
+      "detail": "scale 100/300/1000 recomputed from raw DB: distinct agents with results == tasks succeeded == expected n, zero failures",
+      "evidence": {
+        "scales": {
+          "100": {
+            "workflow_ids": [
+              "p3docker-rc2-20261220-223800-scale4-100"
+            ],
+            "db_tasks": 100,
+            "db_succeeded": 100,
+            "db_failed": 0,
+            "db_agents_with_results": 100,
+            "db_results": 100,
+            "db_checkpoints": 300,
+            "claimed": {
+              "agents_expected": 100,
+              "agents_registered": null,
+              "agents_with_results": 100,
+              "tasks": 100,
+              "succeeded": 100,
+              "failed": 0,
+              "results": null,
+              "workflow_id": null,
+              "workflow": "p3docker-rc2-20261220-223800-scale4-100",
+              "duplicate_results": 0,
+              "checkpoints": 300
+            }
+          },
+          "300": {
+            "workflow_ids": [
+              "p3docker-rc2-20261220-223800-scale4-300"
+            ],
+            "db_tasks": 300,
+            "db_succeeded": 300,
+            "db_failed": 0,
+            "db_agents_with_results": 300,
+            "db_results": 300,
+            "db_checkpoints": 900,
+            "claimed": {
+              "agents_expected": 300,
+              "agents_registered": null,
+              "agents_with_results": 300,
+              "tasks": 300,
+              "succeeded": 300,
+              "failed": 0,
+              "results": null,
+              "workflow_id": null,
+              "workflow": "p3docker-rc2-20261220-223800-scale4-300",
+              "duplicate_results": 0,
+              "checkpoints": 900
+            }
+          },
+          "1000": {
+            "workflow_ids": [
+              "p3docker-rc2-20261220-223800-scale4-1000"
+            ],
+            "db_tasks": 1000,
+            "db_succeeded": 1000,
+            "db_failed": 0,
+            "db_agents_with_results": 1000,
+            "db_results": 1000,
+            "db_checkpoints": 3000,
+            "claimed": {
+              "agents_expected": 1000,
+              "agents_registered": null,
+              "agents_with_results": 1000,
+              "tasks": 1000,
+              "succeeded": 1000,
+              "failed": 0,
+              "results": null,
+              "workflow_id": null,
+              "workflow": "p3docker-rc2-20261220-223800-scale4-1000",
+              "duplicate_results": 0,
+              "checkpoints": 3000
+            }
+          },
+          "tuning": {
+            "scale": {
+              "100": {
+                "schedulers": 1,
+                "node_procs": 4
+              },
+              "300": {
+                "schedulers": 1,
+                "node_procs": 4
+              },
+              "1000": {
+                "schedulers": 1,
+                "node_procs": 4
+              }
+            },
+            "core": {
+              "scheduler_stats_count": 3,
+              "scheduler_ids": [
+                "p3-scheduler-2",
+                "p3-scheduler-1",
+                "p3-scheduler-3"
+              ]
+            },
+            "notes": [
+              "scale 100/300/1000: schedulers={'100': 1, '300': 1, '1000': 1}, batch values=['50'], ttl values=['5000', '600'] (expected tuning: single scheduler + batch=n + long 30s TTL for scale runs)",
+              "scale check details record claim batch by scale: {'100': '100', '300': '300', '1000': '1000'} (batch=n); docs record scale 30s TTL / core 3s TTL: yes",
+              "core: 3 schedulers (scheduler_stats=['p3-scheduler-2', 'p3-scheduler-1', 'p3-scheduler-3']), expected 3 schedulers + 3s TTL for the core/lease fault window"
+            ],
+            "ttl_values_seen": [
+              "5000",
+              "600"
+            ],
+            "batch_values_seen": [
+              "50"
+            ],
+            "batch_claims_by_scale": {
+              "100": "100",
+              "300": "300",
+              "1000": "1000"
+            },
+            "doc_ttl_mentions": [
+              "TTL\\s*30\\s*s",
+              "3\\s*s\\s*TTL",
+              "30\\s*s\\s*/\\s*renew"
+            ]
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "scale.single_host_docker_label",
+      "category": "scale",
+      "severity": "critical",
+      "passed": true,
+      "detail": "scale 100/300/1000 are single-host Docker scope (hosts=1, label*=DOCKER, not multi-host)",
+      "evidence": {
+        "scales": {
+          "100": {
+            "hosts": 1,
+            "label": "DOCKER_CONTAINER_SINGLE_HOST",
+            "nodes": null,
+            "containers": null
+          },
+          "300": {
+            "hosts": 1,
+            "label": "DOCKER_CONTAINER_SINGLE_HOST",
+            "nodes": null,
+            "containers": null
+          },
+          "1000": {
+            "hosts": 1,
+            "label": "DOCKER_CONTAINER_SINGLE_HOST",
+            "nodes": null,
+            "containers": null
+          }
+        },
+        "issues": []
+      }
+    },
+    {
+      "id": "soak.short_soak_10_30min_db_samples_restarts",
+      "category": "soak",
+      "severity": "critical",
+      "passed": true,
+      "detail": "short soak: 744s (12.4 min; label='DOCKER_SHORT_SOAK_NOT_24H', NOT 24h); 50 workflows / 600 tasks/600 succeeded, 0 failed, 0 dup results, 2400 checkpoints; restarts=5; CPU/mem samples=51 (cpu=51, mem=51)",
+      "evidence": {
+        "issues": [],
+        "source": "summary.scale.short_soak",
+        "dict_keys": [
+          "actual_duration_ms",
+          "actual_duration_s",
+          "all_pass",
+          "batches",
+          "db_stats",
+          "db_stats_note",
+          "failed_workflows",
+          "is_24h",
+          "label",
+          "note",
+          "requested_seconds",
+          "restarts",
+          "sample_count",
+          "samples",
+          "samples_span_ms",
+          "validated_batches",
+          "workflows"
+        ],
+        "workflows": [
+          "p3docker-rc2-20261220-223800-soak-01",
+          "p3docker-rc2-20261220-223800-soak-02",
+          "p3docker-rc2-20261220-223800-soak-03",
+          "p3docker-rc2-20261220-223800-soak-04",
+          "p3docker-rc2-20261220-223800-soak-05",
+          "p3docker-rc2-20261220-223800-soak-06",
+          "p3docker-rc2-20261220-223800-soak-07",
+          "p3docker-rc2-20261220-223800-soak-08",
+          "p3docker-rc2-20261220-223800-soak-09",
+          "p3docker-rc2-20261220-223800-soak-10",
+          "p3docker-rc2-20261220-223800-soak-11",
+          "p3docker-rc2-20261220-223800-soak-12",
+          "p3docker-rc2-20261220-223800-soak-13",
+          "p3docker-rc2-20261220-223800-soak-14",
+          "p3docker-rc2-20261220-223800-soak-15",
+          "p3docker-rc2-20261220-223800-soak-16",
+          "p3docker-rc2-20261220-223800-soak-17",
+          "p3docker-rc2-20261220-223800-soak-18",
+          "p3docker-rc2-20261220-223800-soak-19",
+          "p3docker-rc2-20261220-223800-soak-20",
+          "p3docker-rc2-20261220-223800-soak-21",
+          "p3docker-rc2-20261220-223800-soak-22",
+          "p3docker-rc2-20261220-223800-soak-23",
+          "p3docker-rc2-20261220-223800-soak-24",
+          "p3docker-rc2-20261220-223800-soak-25",
+          "p3docker-rc2-20261220-223800-soak-26",
+          "p3docker-rc2-20261220-223800-soak-27",
+          "p3docker-rc2-20261220-223800-soak-28",
+          "p3docker-rc2-20261220-223800-soak-29",
+          "p3docker-rc2-20261220-223800-soak-30",
+          "p3docker-rc2-20261220-223800-soak-31",
+          "p3docker-rc2-20261220-223800-soak-32",
+          "p3docker-rc2-20261220-223800-soak-33",
+          "p3docker-rc2-20261220-223800-soak-34",
+          "p3docker-rc2-20261220-223800-soak-35",
+          "p3docker-rc2-20261220-223800-soak-36",
+          "p3docker-rc2-20261220-223800-soak-37",
+          "p3docker-rc2-20261220-223800-soak-38",
+          "p3docker-rc2-20261220-223800-soak-39",
+          "p3docker-rc2-20261220-223800-soak-40",
+          "p3docker-rc2-20261220-223800-soak-41",
+          "p3docker-rc2-20261220-223800-soak-42",
+          "p3docker-rc2-20261220-223800-soak-43",
+          "p3docker-rc2-20261220-223800-soak-44",
+          "p3docker-rc2-20261220-223800-soak-45",
+          "p3docker-rc2-20261220-223800-soak-46",
+          "p3docker-rc2-20261220-223800-soak-47",
+          "p3docker-rc2-20261220-223800-soak-48",
+          "p3docker-rc2-20261220-223800-soak-49",
+          "p3docker-rc2-20261220-223800-soak-50"
+        ],
+        "samples_source": "soak.samples",
+        "sample_files": [
+          "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800/soak-samples.jsonl"
+        ],
+        "db": {
+          "workflows": 50,
+          "tasks": 600,
+          "succeeded": 600,
+          "failed": 0,
+          "other_status": 0,
+          "results": 600,
+          "distinct_result_tasks": 600,
+          "duplicate_result_rows": 0,
+          "effects": 600,
+          "duplicate_effect_rows": 0,
+          "distinct_agents_with_results": 12,
+          "checkpoints": 2400
+        },
+        "duration": {
+          "claimed_ms": 743788,
+          "sample_span_ms": 650399.0,
+          "db_span_ms": 648089,
+          "effective_ms": 743788
+        },
+        "restarts": [
+          {
+            "at_s": 12.8,
+            "at": "2026-12-20T22:55:23.5385672+08:00",
+            "container": "p3docker-node-4",
+            "action": "node restart",
+            "health_before": "healthy",
+            "health_after": "healthy",
+            "recovery_ms": 25613
+          },
+          {
+            "at_s": 70.7,
+            "at": "2026-12-20T22:56:16.5403868+08:00",
+            "container": "p3docker-scheduler-2",
+            "action": "scheduler restart",
+            "health_before": "healthy",
+            "health_after": "healthy",
+            "recovery_ms": 20699
+          },
+          {
+            "at_s": 145.5,
+            "at": "2026-12-20T22:57:36.2140785+08:00",
+            "container": "p3docker-node-2",
+            "action": "node restart",
+            "health_before": "healthy",
+            "health_after": "healthy",
+            "recovery_ms": 25627
+          },
+          {
+            "at_s": 278.9,
+            "at": "2026-12-20T22:59:44.6590798+08:00",
+            "container": "p3docker-scheduler-1",
+            "action": "scheduler restart",
+            "health_before": "healthy",
+            "health_after": "healthy",
+            "recovery_ms": 20672
+          },
+          {
+            "at_s": 461.4,
+            "at": "2026-12-20T23:02:52.1233151+08:00",
+            "container": "p3docker-node-3",
+            "action": "node restart",
+            "health_before": "healthy",
+            "health_after": "healthy",
+            "recovery_ms": 25612
+          }
+        ],
+        "restart_count": 5,
+        "restart_db": [
+          {
+            "container": "p3docker-node-4",
+            "table": "nodes",
+            "restart_count": 5
+          },
+          {
+            "container": "p3docker-scheduler-2",
+            "table": "schedulers",
+            "restart_count": 8
+          },
+          {
+            "container": "p3docker-node-2",
+            "table": "nodes",
+            "restart_count": 6
+          },
+          {
+            "container": "p3docker-scheduler-1",
+            "table": "schedulers",
+            "restart_count": 12
+          },
+          {
+            "container": "p3docker-node-3",
+            "table": "nodes",
+            "restart_count": 5
+          }
+        ],
+        "samples": {
+          "count": 51,
+          "with_time": 51,
+          "with_cpu": 51,
+          "with_mem": 51,
+          "cpu_min": 12.78,
+          "cpu_max": 44.11,
+          "cpu_mean": 21.857,
+          "mem_min": 325637374.0,
+          "mem_max": 477487956.0,
+          "cpu_positive_samples": 51
+        },
+        "label": "DOCKER_SHORT_SOAK_NOT_24H"
+      }
+    },
+    {
+      "id": "perf.recomputed_from_db",
+      "category": "perf",
+      "severity": "critical",
+      "passed": true,
+      "detail": "performance recomputed from DB task timestamps: 3 scale(s) latency percentiles + throughput checked; perf source=scale claims",
+      "evidence": {
+        "perf_path": null,
+        "scale_latency": [
+          {
+            "scale": 100,
+            "latency_samples": 100,
+            "recomputed": {
+              "n": 100,
+              "min": 358.0,
+              "max": 1294.0,
+              "p50": 804.0,
+              "p95": 1234.0,
+              "p99": 1293.0,
+              "mean": 830.6
+            }
+          },
+          {
+            "scale": 300,
+            "latency_samples": 300,
+            "recomputed": {
+              "n": 300,
+              "min": 306.0,
+              "max": 2811.0,
+              "p50": 1657.0,
+              "p95": 2720.0,
+              "p99": 2810.0,
+              "mean": 1598.56
+            }
+          },
+          {
+            "scale": 1000,
+            "latency_samples": 1000,
+            "recomputed": {
+              "n": 1000,
+              "min": 473.0,
+              "max": 9399.0,
+              "p50": 5221.0,
+              "p95": 9084.0,
+              "p99": 9342.0,
+              "mean": 5141.962
+            }
+          }
+        ],
+        "issues": []
+      }
+    },
+    {
+      "id": "labels.honest_no_overclaim_24h_multihost",
+      "category": "labels",
+      "severity": "critical",
+      "passed": true,
+      "detail": "scope labels honest: no 24h/multi-host PASS claim, no overall PASS overclaim; 24h NOT_RUN and multi-host out-of-scope stated",
+      "evidence": {
+        "issues": [],
+        "label": "DOCKER_CONTAINER_SINGLE_HOST"
+      }
+    },
+    {
+      "id": "verdict.rc_verdict_consistent",
+      "category": "verdict",
+      "severity": "critical",
+      "passed": true,
+      "detail": "verdict policy: local=PASS -> rc=PASS_WITH_RESERVATIONS (PASS_WITH_RESERVATIONS requires reservations; PASS is never emitted; summary final_rc_verdict=TBD_AFTER_INDEPENDENT_VERIFY)",
+      "evidence": {
+        "computed_local": "PASS",
+        "issues": []
+      }
+    }
+  ]
+}

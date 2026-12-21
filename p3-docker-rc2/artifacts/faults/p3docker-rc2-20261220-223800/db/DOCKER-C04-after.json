@@ -1,0 +1,1666 @@
+{
+  "global": {
+    "captured_at": "2026-12-20T22:50:07.748296+08:00",
+    "counter": 454,
+    "tasks": {
+      "total": 403,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 403,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "workflows": {
+      "total": 10,
+      "running": 0,
+      "succeeded": 10,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": 403,
+    "effects": 403,
+    "checkpoints": 4338,
+    "leases": {
+      "total": 403,
+      "active": 0,
+      "expired": 403,
+      "released": 0
+    },
+    "outbox": {
+      "total": 413,
+      "pending": 413,
+      "published": 0
+    },
+    "rejections": 810,
+    "events": 6643,
+    "schedulers": [
+      {
+        "id": "p3-scheduler-1",
+        "status": "ACTIVE",
+        "restart_count": 2,
+        "boot_id": "e71d552c-f90e-4d9b-b7c4-af7f990928ff",
+        "last_seen_at": "2026-12-20T22:50:07.592474+08:00"
+      },
+      {
+        "id": "p3-scheduler-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "d49ffecc-60fb-4653-bbcf-11130f135c2d",
+        "last_seen_at": "2026-12-20T22:50:07.486339+08:00"
+      },
+      {
+        "id": "p3-scheduler-3",
+        "status": "ACTIVE",
+        "restart_count": 2,
+        "boot_id": "4f95babd-2b66-4163-b6b9-201d16227a16",
+        "last_seen_at": "2026-12-20T22:50:07.71537+08:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "p3-node-1",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+        "last_seen_at": "2026-12-20T22:50:07.705866+08:00"
+      },
+      {
+        "node_id": "p3-node-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+        "last_seen_at": "2026-12-20T22:50:07.578597+08:00"
+      },
+      {
+        "node_id": "p3-node-3",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+        "last_seen_at": "2026-12-20T22:50:07.576826+08:00"
+      },
+      {
+        "node_id": "p3-node-4",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+        "last_seen_at": "2026-12-20T22:50:07.578613+08:00"
+      }
+    ]
+  },
+  "workflow": {
+    "captured_at": "2026-12-20T22:50:07.847437+08:00",
+    "workflow_id": "rc2df-2249-c04",
+    "workflow": {
+      "status": "SUCCEEDED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:50:00.942566+08:00",
+      "created_at": "2026-12-20T22:49:54.171791+08:00"
+    },
+    "counts": {
+      "total": 80,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 80,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "tasks": [
+      {
+        "task_id": "rc2df-2249-c04-task-001",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 350,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-001",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-002",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 351,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-002",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-003",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 352,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-003",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-004",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 353,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-004",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-005",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 354,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-005",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-006",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 355,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-006",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-007",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 356,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-007",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-008",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 357,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-008",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-009",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 358,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-009",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-010",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 359,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-010",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-011",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 360,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-011",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-012",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 361,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-012",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-013",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 362,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-013",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-014",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 363,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-014",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-015",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 364,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-015",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-016",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 365,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-016",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-017",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 366,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-017",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-018",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 367,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-018",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-019",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 368,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-019",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-020",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 369,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-020",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-021",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 370,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-021",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-022",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 371,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-022",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-023",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 372,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-023",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-024",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 373,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-024",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-025",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 374,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-025",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-026",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 430,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-026",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-027",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 431,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-027",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-028",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 432,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-028",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-029",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 433,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-029",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-030",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 434,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-030",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-031",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 435,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-031",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-032",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 436,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-032",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-033",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 437,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-033",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-034",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 438,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-034",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-035",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 439,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-035",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-036",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 440,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-036",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-037",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 441,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-037",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-038",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 442,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-038",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-039",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 443,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-039",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-040",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 444,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-040",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-041",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 445,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-041",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-042",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 446,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-042",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-043",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 447,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-043",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-044",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 448,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-044",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-045",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 449,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-045",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-046",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 450,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-046",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-047",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 451,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-047",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-048",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 452,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-048",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-049",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 453,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-049",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-050",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 454,
+        "lease_generation": 2,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-050",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-051",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 400,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-051",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-052",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 401,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-052",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-053",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 402,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-053",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-054",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 403,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-054",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-055",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 404,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-055",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-056",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 405,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-056",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-057",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 406,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-057",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-058",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 407,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-058",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-059",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 408,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-059",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-060",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 409,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-060",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-061",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 410,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-061",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-062",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 411,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-062",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-063",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 412,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-063",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-064",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 413,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-064",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-065",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 414,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-065",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-066",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 415,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-066",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-067",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 416,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-067",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-068",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 417,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-068",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-069",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 418,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-069",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-070",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 419,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-070",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-071",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 420,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-071",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-072",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 421,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-072",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-073",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 422,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-073",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-074",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 423,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-074",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-075",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 424,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-075",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-076",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 425,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-076",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-077",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 426,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-077",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-078",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 427,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-078",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-079",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 428,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-079",
+        "last_error": ""
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-080",
+        "status": "SUCCEEDED",
+        "attempt": 1,
+        "fencing_token": 429,
+        "lease_generation": 1,
+        "checkpoint_version": 20,
+        "result_ref": "rc2df-2249-c04-task-080",
+        "last_error": ""
+      }
+    ],
+    "leases": [
+      {
+        "task_id": "rc2df-2249-c04-task-001",
+        "owner": "agent-p3-node-1-000",
+        "node": "p3-node-1",
+        "token": 350,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-002",
+        "owner": "agent-p3-node-1-001",
+        "node": "p3-node-1",
+        "token": 351,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-003",
+        "owner": "agent-p3-node-1-002",
+        "node": "p3-node-1",
+        "token": 352,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-004",
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "token": 353,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-005",
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "token": 354,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-006",
+        "owner": "agent-p3-node-1-005",
+        "node": "p3-node-1",
+        "token": 355,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-007",
+        "owner": "agent-p3-node-1-006",
+        "node": "p3-node-1",
+        "token": 356,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-008",
+        "owner": "agent-p3-node-1-007",
+        "node": "p3-node-1",
+        "token": 357,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-009",
+        "owner": "agent-p3-node-1-008",
+        "node": "p3-node-1",
+        "token": 358,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-010",
+        "owner": "agent-p3-node-1-009",
+        "node": "p3-node-1",
+        "token": 359,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-011",
+        "owner": "agent-p3-node-1-010",
+        "node": "p3-node-1",
+        "token": 360,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-012",
+        "owner": "agent-p3-node-1-011",
+        "node": "p3-node-1",
+        "token": 361,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-013",
+        "owner": "agent-p3-node-1-012",
+        "node": "p3-node-1",
+        "token": 362,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-014",
+        "owner": "agent-p3-node-1-013",
+        "node": "p3-node-1",
+        "token": 363,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-015",
+        "owner": "agent-p3-node-1-014",
+        "node": "p3-node-1",
+        "token": 364,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-016",
+        "owner": "agent-p3-node-1-015",
+        "node": "p3-node-1",
+        "token": 365,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-017",
+        "owner": "agent-p3-node-1-016",
+        "node": "p3-node-1",
+        "token": 366,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-018",
+        "owner": "agent-p3-node-1-017",
+        "node": "p3-node-1",
+        "token": 367,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-019",
+        "owner": "agent-p3-node-1-018",
+        "node": "p3-node-1",
+        "token": 368,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-020",
+        "owner": "agent-p3-node-1-019",
+        "node": "p3-node-1",
+        "token": 369,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-021",
+        "owner": "agent-p3-node-1-020",
+        "node": "p3-node-1",
+        "token": 370,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-022",
+        "owner": "agent-p3-node-1-021",
+        "node": "p3-node-1",
+        "token": 371,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-023",
+        "owner": "agent-p3-node-1-022",
+        "node": "p3-node-1",
+        "token": 372,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-024",
+        "owner": "agent-p3-node-1-023",
+        "node": "p3-node-1",
+        "token": 373,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-025",
+        "owner": "agent-p3-node-1-024",
+        "node": "p3-node-1",
+        "token": 374,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-026",
+        "owner": "agent-p3-node-1-000",
+        "node": "p3-node-1",
+        "token": 430,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-027",
+        "owner": "agent-p3-node-1-001",
+        "node": "p3-node-1",
+        "token": 431,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-028",
+        "owner": "agent-p3-node-1-002",
+        "node": "p3-node-1",
+        "token": 432,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-029",
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "token": 433,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-030",
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "token": 434,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-031",
+        "owner": "agent-p3-node-1-005",
+        "node": "p3-node-1",
+        "token": 435,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-032",
+        "owner": "agent-p3-node-1-006",
+        "node": "p3-node-1",
+        "token": 436,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-033",
+        "owner": "agent-p3-node-1-007",
+        "node": "p3-node-1",
+        "token": 437,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-034",
+        "owner": "agent-p3-node-1-008",
+        "node": "p3-node-1",
+        "token": 438,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-035",
+        "owner": "agent-p3-node-1-009",
+        "node": "p3-node-1",
+        "token": 439,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-036",
+        "owner": "agent-p3-node-1-010",
+        "node": "p3-node-1",
+        "token": 440,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-037",
+        "owner": "agent-p3-node-1-011",
+        "node": "p3-node-1",
+        "token": 441,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-038",
+        "owner": "agent-p3-node-1-012",
+        "node": "p3-node-1",
+        "token": 442,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-039",
+        "owner": "agent-p3-node-1-013",
+        "node": "p3-node-1",
+        "token": 443,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-040",
+        "owner": "agent-p3-node-1-014",
+        "node": "p3-node-1",
+        "token": 444,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-041",
+        "owner": "agent-p3-node-1-015",
+        "node": "p3-node-1",
+        "token": 445,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-042",
+        "owner": "agent-p3-node-1-016",
+        "node": "p3-node-1",
+        "token": 446,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-043",
+        "owner": "agent-p3-node-1-017",
+        "node": "p3-node-1",
+        "token": 447,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-044",
+        "owner": "agent-p3-node-1-018",
+        "node": "p3-node-1",
+        "token": 448,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-045",
+        "owner": "agent-p3-node-1-019",
+        "node": "p3-node-1",
+        "token": 449,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-046",
+        "owner": "agent-p3-node-1-020",
+        "node": "p3-node-1",
+        "token": 450,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-047",
+        "owner": "agent-p3-node-1-021",
+        "node": "p3-node-1",
+        "token": 451,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-048",
+        "owner": "agent-p3-node-1-022",
+        "node": "p3-node-1",
+        "token": 452,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-049",
+        "owner": "agent-p3-node-1-023",
+        "node": "p3-node-1",
+        "token": 453,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-050",
+        "owner": "agent-p3-node-1-024",
+        "node": "p3-node-1",
+        "token": 454,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-051",
+        "owner": "agent-p3-node-3-000",
+        "node": "p3-node-3",
+        "token": 400,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-052",
+        "owner": "agent-p3-node-3-001",
+        "node": "p3-node-3",
+        "token": 401,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-053",
+        "owner": "agent-p3-node-3-002",
+        "node": "p3-node-3",
+        "token": 402,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-054",
+        "owner": "agent-p3-node-3-003",
+        "node": "p3-node-3",
+        "token": 403,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-055",
+        "owner": "agent-p3-node-3-004",
+        "node": "p3-node-3",
+        "token": 404,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-056",
+        "owner": "agent-p3-node-3-005",
+        "node": "p3-node-3",
+        "token": 405,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-057",
+        "owner": "agent-p3-node-3-006",
+        "node": "p3-node-3",
+        "token": 406,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-058",
+        "owner": "agent-p3-node-3-007",
+        "node": "p3-node-3",
+        "token": 407,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-059",
+        "owner": "agent-p3-node-3-008",
+        "node": "p3-node-3",
+        "token": 408,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-060",
+        "owner": "agent-p3-node-3-009",
+        "node": "p3-node-3",
+        "token": 409,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-061",
+        "owner": "agent-p3-node-3-010",
+        "node": "p3-node-3",
+        "token": 410,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-062",
+        "owner": "agent-p3-node-3-011",
+        "node": "p3-node-3",
+        "token": 411,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-063",
+        "owner": "agent-p3-node-3-012",
+        "node": "p3-node-3",
+        "token": 412,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-064",
+        "owner": "agent-p3-node-3-013",
+        "node": "p3-node-3",
+        "token": 413,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-065",
+        "owner": "agent-p3-node-3-014",
+        "node": "p3-node-3",
+        "token": 414,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-066",
+        "owner": "agent-p3-node-3-015",
+        "node": "p3-node-3",
+        "token": 415,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-067",
+        "owner": "agent-p3-node-3-016",
+        "node": "p3-node-3",
+        "token": 416,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-068",
+        "owner": "agent-p3-node-3-017",
+        "node": "p3-node-3",
+        "token": 417,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-069",
+        "owner": "agent-p3-node-3-018",
+        "node": "p3-node-3",
+        "token": 418,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-070",
+        "owner": "agent-p3-node-3-019",
+        "node": "p3-node-3",
+        "token": 419,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-071",
+        "owner": "agent-p3-node-3-020",
+        "node": "p3-node-3",
+        "token": 420,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-072",
+        "owner": "agent-p3-node-3-021",
+        "node": "p3-node-3",
+        "token": 421,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-073",
+        "owner": "agent-p3-node-3-022",
+        "node": "p3-node-3",
+        "token": 422,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-074",
+        "owner": "agent-p3-node-3-023",
+        "node": "p3-node-3",
+        "token": 423,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-075",
+        "owner": "agent-p3-node-3-024",
+        "node": "p3-node-3",
+        "token": 424,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-076",
+        "owner": "agent-p3-node-4-000",
+        "node": "p3-node-4",
+        "token": 425,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-077",
+        "owner": "agent-p3-node-4-001",
+        "node": "p3-node-4",
+        "token": 426,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-078",
+        "owner": "agent-p3-node-4-002",
+        "node": "p3-node-4",
+        "token": 427,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-079",
+        "owner": "agent-p3-node-4-003",
+        "node": "p3-node-4",
+        "token": 428,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      },
+      {
+        "task_id": "rc2df-2249-c04-task-080",
+        "owner": "agent-p3-node-4-004",
+        "node": "p3-node-4",
+        "token": 429,
+        "generation": 1,
+        "status": "EXPIRED",
+        "attempt": 1
+      }
+    ],
+    "results": {
+      "count": 80,
+      "distinct_tasks": 80,
+      "min_token": 350,
+      "max_token": 454
+    },
+    "effects": {
+      "count": 80,
+      "distinct_tasks": 80
+    },
+    "checkpoints": {
+      "count": 1600,
+      "tasks_with_checkpoint": 80,
+      "max_version": 20
+    },
+    "outbox": {
+      "count": 81,
+      "pending": 81,
+      "published": 0
+    },
+    "rejections": 209,
+    "events": 2212,
+    "event_types": {
+      "ACQUIRED": 80,
+      "CHECKPOINT_SAVED": 1600,
+      "RENEWED": 320,
+      "RESULT_COMMITTED": 80,
+      "STARTED": 105,
+      "TAKEOVER": 25,
+      "WORKFLOW_CREATED": 1,
+      "WORKFLOW_FINALIZED": 1
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# p3-netfault:local
+CMD ["exec sh"]
+ENTRYPOINT ["/bin/sh" "-c"]
+RUN /bin/sh -c apk add --no-cache iproute2 iptables curl bash iputils     && adduser -D -u 10001 netfault # buildkit
+CMD ["/bin/sh"]
+ADD alpine-minirootfs-3.20.10-x86_64.tar.gz / # buildkit

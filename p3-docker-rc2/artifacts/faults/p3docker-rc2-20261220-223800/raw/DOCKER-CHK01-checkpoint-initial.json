@@ -1,0 +1,14 @@
+{
+  "task_id": "rc2df-2249-chk01-task-001",
+  "task_status": "RUNNING",
+  "owner_node": "p3-node-1",
+  "lease_status": "ACTIVE",
+  "lease_until_ms": 1797778248285,
+  "db_now_ms": 1797778245733,
+  "checkpoint_id": "a73d8003-ed24-44a4-9dff-26578b86c0b8",
+  "checkpoint_version": 4,
+  "checkpoint_count": 4,
+  "blob_sha256": "1a7766c25ab435686729ea1b56fe529177242331e6c86b7154abc0ad47cfdc9c",
+  "blob_content": "{\"step\":4,\"value\":3637110447280750532}",
+  "blob_len": 38
+}

@@ -1,0 +1,18 @@
+
+container            exists state   health
+---------            ------ -----   ------
+p3docker-db-primary    True running healthy
+p3docker-db-standby    True running healthy
+p3docker-nats-1        True running healthy
+p3docker-nats-2        True running healthy
+p3docker-nats-3        True running healthy
+p3docker-scheduler-1   True running healthy
+p3docker-scheduler-2   True running healthy
+p3docker-scheduler-3   True running healthy
+p3docker-node-1        True running healthy
+p3docker-node-2        True running healthy
+p3docker-node-3        True running healthy
+p3docker-node-4        True running healthy
+
+[health] db: {"tasks" : 2449, "results" : 2448, "effects" : 2448, "leases" : 2449, "counter" : 2515, "outbox_pending" : 2495}
+[health] all expected containers healthy

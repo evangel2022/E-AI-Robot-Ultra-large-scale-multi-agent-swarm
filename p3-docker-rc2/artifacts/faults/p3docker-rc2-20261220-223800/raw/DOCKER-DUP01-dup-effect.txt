@@ -1,0 +1,3 @@
+INSERT duplicate p3_side_effect_ledger effect=423e5334-80fc-4331-9f81-afeed67275cb exit=1
+ERROR:  p3_fencing_rejected: effect for terminal/non-active task rc2df-2249-dup01-task-001 status=SUCCEEDED
+CONTEXT:  PL/pgSQL function p3_effect_fence_guard() line 12 at RAISE

@@ -1,0 +1,526 @@
+[
+  {
+    "name": "p3docker-db-primary",
+    "image": "p3-postgres:local",
+    "image_id": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+    "user_config": "",
+    "exec_uid": 0,
+    "exec_user": "root(entrypoint)",
+    "service_uid": 999,
+    "uid_note": "entrypoint starts as root to chown/initdb then drops server processes to postgres uid 999",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      "CAP_CHOWN",
+      "CAP_DAC_OVERRIDE",
+      "CAP_FOWNER",
+      "CAP_SETGID",
+      "CAP_SETUID"
+    ],
+    "no_new_privileges": true,
+    "read_only": false,
+    "mem_limit": 1073741824,
+    "nano_cpus": 2000000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-pg-primary-data",
+        "destination": "/var/lib/postgresql/data",
+        "rw": true,
+        "source": "p3rc2-pg-primary-data"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-db-standby",
+    "image": "p3-postgres:local",
+    "image_id": "sha256:c31ef0840dfd05affb75ed8a5291206ae8142f3a022e8883996675c3dcf05426",
+    "user_config": "",
+    "exec_uid": 0,
+    "exec_user": "root(entrypoint)",
+    "service_uid": 999,
+    "uid_note": "entrypoint starts as root to chown/initdb then drops server processes to postgres uid 999",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      "CAP_CHOWN",
+      "CAP_DAC_OVERRIDE",
+      "CAP_FOWNER",
+      "CAP_SETGID",
+      "CAP_SETUID"
+    ],
+    "no_new_privileges": true,
+    "read_only": false,
+    "mem_limit": 805306368,
+    "nano_cpus": 1000000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-pg-standby-data",
+        "destination": "/var/lib/postgresql/data",
+        "rw": true,
+        "source": "p3rc2-pg-standby-data"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-nats-1",
+    "image": "p3-nats:local",
+    "image_id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+    "user_config": "10002:10002",
+    "exec_uid": 10002,
+    "exec_user": "nats",
+    "service_uid": 10002,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": false,
+    "mem_limit": 268435456,
+    "nano_cpus": 500000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-nats-1-data",
+        "destination": "/data",
+        "rw": true,
+        "source": "p3rc2-nats-1-data"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-nats-2",
+    "image": "p3-nats:local",
+    "image_id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+    "user_config": "10002:10002",
+    "exec_uid": 10002,
+    "exec_user": "nats",
+    "service_uid": 10002,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": false,
+    "mem_limit": 268435456,
+    "nano_cpus": 500000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-nats-2-data",
+        "destination": "/data",
+        "rw": true,
+        "source": "p3rc2-nats-2-data"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-nats-3",
+    "image": "p3-nats:local",
+    "image_id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+    "user_config": "10002:10002",
+    "exec_uid": 10002,
+    "exec_user": "nats",
+    "service_uid": 10002,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": false,
+    "mem_limit": 268435456,
+    "nano_cpus": 500000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-nats-3-data",
+        "destination": "/data",
+        "rw": true,
+        "source": "p3rc2-nats-3-data"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-scheduler-1",
+    "image": "p3-runtime:local",
+    "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user_config": "10001:10001",
+    "exec_uid": 10001,
+    "exec_user": null,
+    "service_uid": 10001,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": true,
+    "mem_limit": 335544320,
+    "nano_cpus": 750000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-scheduler-2",
+    "image": "p3-runtime:local",
+    "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user_config": "10001:10001",
+    "exec_uid": 10001,
+    "exec_user": null,
+    "service_uid": 10001,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": true,
+    "mem_limit": 335544320,
+    "nano_cpus": 750000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-scheduler-3",
+    "image": "p3-runtime:local",
+    "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user_config": "10001:10001",
+    "exec_uid": 10001,
+    "exec_user": null,
+    "service_uid": 10001,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": true,
+    "mem_limit": 335544320,
+    "nano_cpus": 750000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-node-1",
+    "image": "p3-runtime:local",
+    "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user_config": "10001:10001",
+    "exec_uid": 10001,
+    "exec_user": null,
+    "service_uid": 10001,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": true,
+    "mem_limit": 1610612736,
+    "nano_cpus": 1500000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-node-2",
+    "image": "p3-runtime:local",
+    "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user_config": "10001:10001",
+    "exec_uid": 10001,
+    "exec_user": null,
+    "service_uid": 10001,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": true,
+    "mem_limit": 1610612736,
+    "nano_cpus": 1500000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-node-3",
+    "image": "p3-runtime:local",
+    "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user_config": "10001:10001",
+    "exec_uid": 10001,
+    "exec_user": null,
+    "service_uid": 10001,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": true,
+    "mem_limit": 1610612736,
+    "nano_cpus": 1500000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  },
+  {
+    "name": "p3docker-node-4",
+    "image": "p3-runtime:local",
+    "image_id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+    "user_config": "10001:10001",
+    "exec_uid": 10001,
+    "exec_user": null,
+    "service_uid": 10001,
+    "uid_note": "",
+    "non_root": true,
+    "privileged": false,
+    "cap_drop": [
+      "ALL"
+    ],
+    "cap_add": [
+      null
+    ],
+    "no_new_privileges": true,
+    "read_only": true,
+    "mem_limit": 1610612736,
+    "nano_cpus": 1500000000,
+    "restart_policy": "unless-stopped",
+    "ports_published": [],
+    "health": "healthy",
+    "status": "running",
+    "networks": [
+      "p3docker-net"
+    ],
+    "mounts": [
+      {
+        "type": "volume",
+        "name": "p3rc2-evidence",
+        "destination": "/evidence",
+        "rw": true,
+        "source": "p3rc2-evidence"
+      }
+    ],
+    "security_opt": [
+      "no-new-privileges:true"
+    ],
+    "pid_mode": "",
+    "ipc_mode": "private",
+    "user_ns_mode": "",
+    "tty": false
+  }
+]

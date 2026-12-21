@@ -1,0 +1,34 @@
+=== isolated p3pgtest PG lab start 2026-12-20T11:24:29Z ===
+primary healthy in 1631 ms
+standby healthy in 3072 ms
+primary sync settings=*|on|replica
+pg_stat_replication=walreceiver|streaming|sync|1
+standby in_recovery=t wal_receiver=streaming|p3-postgres-primary:5432
+--- committed row replicated to standby (2026-12-20T11:24:32Z) ---
+CREATE TABLE
+INSERT 0 1
+standby sees committed row id=1: 1
+--- stop standby; bounded client write should block in SyncRep (2026-12-20T11:24:32Z) ---
+standby running=false
+write while standby stopped: rc=124 (124=blocked until timeout) output=
+pg_stat_replication while stopped: NONE
+--- restart standby; sync resumes; blocked-window write retried (2026-12-20T11:24:41Z) ---
+standby healthy + sync restored in 199 ms
+ERROR:  duplicate key value violates unique constraint "p3_lab_probe_pkey"
+DETAIL:  Key (id)=(2) already exists.
+standby rows after restart + new commit: 2
+--- primary stop + MANUAL promotion of standby (2026-12-20T11:24:41Z) ---
+INSERT 0 1
+UPDATE 1
+before failover: fencing_counter=10 rows=3 lsn=0/302C190
+primary running=false
+standby in_recovery before promote: t
+promote rc=0 output=waiting for server to promote.... done
+server promoted
+[pg-promote] standby promoted to read-write primary; synchronous_standby_names reset (async until a new standby is configured)
+promoted in_recovery=f; new write rc=0; rto_ms=644; post fencing_counter=20 rows=4 sync_names=''
+old primary remains stopped (no dual primary, no rejoin tested); promoted standby is the only writer. DNS p3-postgres-primary NOT switched: application DSN switch is manual/NOT_RUN.
+--- final container state ---
+p3pgtest-standby|Up 1 second
+p3pgtest-primary|Exited (0) Less than a second ago
+=== isolated p3pgtest PG lab done 2026-12-20T11:24:43Z ===

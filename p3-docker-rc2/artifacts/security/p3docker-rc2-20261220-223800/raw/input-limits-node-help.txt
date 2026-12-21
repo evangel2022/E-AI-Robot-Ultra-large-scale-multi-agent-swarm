@@ -1,0 +1,47 @@
+P3 worker node: hosts logical agents, polls active leases, runs checkpointable chain workers, fenced commit, admin HTTP
+
+Usage: p3-node [OPTIONS] --node-id <NODE_ID> --dsn <DSN>
+
+Options:
+      --node-id <NODE_ID>
+          Unique node id (e.g. node-a)
+      --dsn <DSN>
+          PostgreSQL DSN (p3swarm / p3test / p3test_runtime* only)
+      --host-label <HOST_LABEL>
+          Human-readable host label recorded in the registry [default: local-host]
+      --agents <AGENTS>
+          Number of logical agents registered by this process (concurrency_limit=1 each) [default: 10]
+      --agent-prefix <AGENT_PREFIX>
+          Agent id prefix: ids are `{prefix}-{node_id}-{i:03}`, i = 0..agents-1 [default: agent]
+      --lease-ttl-ms <LEASE_TTL_MS>
+          Lease TTL requested on acquire/renew (milliseconds, DB clock) [default: 3000]
+      --renew-interval-ms <RENEW_INTERVAL_MS>
+          Lease renewal interval (milliseconds) [default: 700]
+      --heartbeat-ms <HEARTBEAT_MS>
+          Node/agent registry heartbeat interval (milliseconds) [default: 300]
+      --poll-ms <POLL_MS>
+          Lease poll interval (milliseconds) [default: 100]
+      --admin-bind <ADMIN_BIND>
+          Admin HTTP bind address [default: 127.0.0.1:19201]
+      --executor-version <EXECUTOR_VERSION>
+          Executor version passed to checkpoint save/load (supported: 1.0) [default: 1.0]
+      --clock-offset-ms <CLOCK_OFFSET_MS>
+          Client-side simulated clock offset in milliseconds (logging/admin only; never used for lease authority) [default: 0]
+      --fault-marker-dir <FAULT_MARKER_DIR>
+          Directory for crash-hook marker files `<task_id>.json` (also `P3_FAULT_MARKER_DIR`). When set, crash hooks are one-shot per task
+      --drain-timeout-ms <DRAIN_TIMEOUT_MS>
+          Maximum number of worker tasks drained gracefully on shutdown [default: 15000]
+      --max-steps <MAX_STEPS>
+          Resource cap: reject (fail-closed) tasks whose payload requests more steps [default: 10000]
+      --max-step-delay-ms <MAX_STEP_DELAY_MS>
+          Resource cap: reject tasks whose per-step delay exceeds this many ms [default: 60000]
+      --max-payload-bytes <MAX_PAYLOAD_BYTES>
+          Resource cap: task payload JSON bytes (fail-closed `payload_too_large`) [default: 1048576]
+      --max-checkpoint-bytes <MAX_CHECKPOINT_BYTES>
+          Resource cap: checkpoint state JSON bytes (fail-closed `checkpoint_too_large`) [default: 524288]
+      --max-output-bytes <MAX_OUTPUT_BYTES>
+          Resource cap: final output JSON bytes (fail-closed `output_too_large`) [default: 262144]
+  -h, --help
+          Print help
+  -V, --version
+          Print version

@@ -1,0 +1,8 @@
+{
+  "operation": "checkpoint_save",
+  "reason": "stale_fencing_token",
+  "token": 458,
+  "owner": "takeover-agent-a",
+  "node": "takeover-node-a",
+  "occurred_at": "2026-12-20T22:50:36.34781+08:00"
+}

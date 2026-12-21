@@ -1,0 +1,1 @@
+docker stop -t 3 schedulers exit=0 err=; elapsed_ms=3667

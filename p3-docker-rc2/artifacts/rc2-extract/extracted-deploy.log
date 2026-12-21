@@ -1,0 +1,49 @@
+[deploy] docker compose -p p3docker --env-file .env -f compose.yaml up -d
+ Container p3docker-db-standby Running 
+ Container p3docker-scheduler-3 Running 
+ Container p3docker-db-primary Running 
+ Container p3docker-scheduler-1 Running 
+ Container p3docker-node-3 Running 
+ Container p3docker-nats-3 Running 
+ Container p3docker-node-4 Running 
+ Container p3docker-nats-2 Running 
+ Container p3docker-nats-1 Running 
+ Container p3docker-node-2 Running 
+ Container p3docker-node-1 Running 
+ Container p3docker-scheduler-2 Running 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Waiting 
+ Container p3docker-db-primary Healthy 
+ Container p3docker-db-primary Healthy 
+ Container p3docker-db-primary Healthy 
+ Container p3docker-db-primary Healthy 
+ Container p3docker-db-primary Healthy 
+ Container p3docker-db-primary Healthy 
+ Container p3docker-db-primary Healthy 
+ Container p3docker-db-primary Healthy 
+
+container            exists state   health
+---------            ------ -----   ------
+p3docker-db-primary    True running healthy
+p3docker-db-standby    True running healthy
+p3docker-nats-1        True running healthy
+p3docker-nats-2        True running healthy
+p3docker-nats-3        True running healthy
+p3docker-scheduler-1   True running healthy
+p3docker-scheduler-2   True running healthy
+p3docker-scheduler-3   True running healthy
+p3docker-node-1        True running healthy
+p3docker-node-2        True running healthy
+p3docker-node-3        True running healthy
+p3docker-node-4        True running healthy
+
+[health] db: {"tasks" : 2449, "results" : 2448, "effects" : 2448, "leases" : 2449, "counter" : 2515, "outbox_pending" : 2495}
+[health] all expected containers healthy
+[deploy] done. Containers: p3docker-db-primary, p3docker-db-standby, p3docker-nats-1..3, p3docker-scheduler-1..3, p3docker-node-1..4
+[deploy] next: pwsh -File scripts/health.ps1 ; tests: tests/container-suite.ps1

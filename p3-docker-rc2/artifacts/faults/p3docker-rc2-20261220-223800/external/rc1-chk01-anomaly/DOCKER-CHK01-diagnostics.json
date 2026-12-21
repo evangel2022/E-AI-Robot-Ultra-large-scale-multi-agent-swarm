@@ -1,0 +1,114 @@
+{
+  "task_id": "p3df2-193310-chk01-task-001",
+  "task": {
+    "status": "SUCCEEDED",
+    "attempt": 2,
+    "fencing_token": 708,
+    "lease_generation": 2,
+    "checkpoint_version": 10,
+    "last_error": null,
+    "result_ref": "p3df2-193310-chk01-task-001"
+  },
+  "lease_rows": [
+    {
+      "owner": "agent-p3-node-2-000",
+      "node": "p3-node-2",
+      "token": 708,
+      "generation": 2,
+      "status": "EXPIRED",
+      "attempt": 2
+    }
+  ],
+  "results": 1,
+  "effects": 1,
+  "checkpoints": [
+    {
+      "version": 1,
+      "state_digest": "8fdea307f1de41d87bd95ae9ddd207536cf619c25e204773b921d7b7f8047e22",
+      "source_node": "p3-node-1",
+      "fencing_token": 707,
+      "created_at": "2026-12-20T19:34:11.848081+08:00"
+    },
+    {
+      "version": 2,
+      "state_digest": "4b5814f148ddb209344a6001c404da1ba01992ffedac03a496985ff171a0d204",
+      "source_node": "p3-node-1",
+      "fencing_token": 707,
+      "created_at": "2026-12-20T19:34:12.102608+08:00"
+    },
+    {
+      "version": 3,
+      "state_digest": "24b6087570ea748478326a56a69c5ee57ee9674b8dbe0fb88a3bfab9932afa0f",
+      "source_node": "p3-node-1",
+      "fencing_token": 707,
+      "created_at": "2026-12-20T19:34:12.35803+08:00"
+    },
+    {
+      "version": 4,
+      "state_digest": "16c16a927948625c54eb8c7984bf9bf2d8d89a0baee9daa5fdeb254d0ca5dfb1",
+      "source_node": "p3-node-1",
+      "fencing_token": 707,
+      "created_at": "2026-12-20T19:34:12.613876+08:00"
+    },
+    {
+      "version": 5,
+      "state_digest": "b6b8a7130c2cfeb5a7b762db24593e4471084f69d1d4f1d23ce59fe7ebfcfb8c",
+      "source_node": "p3-node-2",
+      "fencing_token": 708,
+      "created_at": "2026-12-20T19:34:15.638858+08:00"
+    },
+    {
+      "version": 6,
+      "state_digest": "5e408769c61815e44dc91614301a97478bee0968a681c1aeccb585f199aafb88",
+      "source_node": "p3-node-2",
+      "fencing_token": 708,
+      "created_at": "2026-12-20T19:34:15.89776+08:00"
+    },
+    {
+      "version": 7,
+      "state_digest": "cca484ea016444bf01fd475ad24ae71c62d30db5409c50f9f6496f200305a42b",
+      "source_node": "p3-node-2",
+      "fencing_token": 708,
+      "created_at": "2026-12-20T19:34:16.154141+08:00"
+    },
+    {
+      "version": 8,
+      "state_digest": "38dc2c778bc801adfab2669e3135f5282381863e094082405c06a5c16b09205b",
+      "source_node": "p3-node-2",
+      "fencing_token": 708,
+      "created_at": "2026-12-20T19:34:16.408224+08:00"
+    },
+    {
+      "version": 9,
+      "state_digest": "2c4e9121afdf79ba71637a9de8e25d045d9350ac30e2109995e6d1bb2ccb7a39",
+      "source_node": "p3-node-2",
+      "fencing_token": 708,
+      "created_at": "2026-12-20T19:34:16.662797+08:00"
+    },
+    {
+      "version": 10,
+      "state_digest": "4bc92c909cab0afc06ff42b606855f4804ee3c05e66b8dbdc993c61f6707eace",
+      "source_node": "p3-node-2",
+      "fencing_token": 708,
+      "created_at": "2026-12-20T19:34:16.918367+08:00"
+    }
+  ],
+  "rejections": [
+    {
+      "operation": "acquire",
+      "reason": "lease_held",
+      "token": null,
+      "owner": "agent-p3-node-2-000",
+      "node": "p3-node-2",
+      "occurred_at": "2026-12-20T19:34:15.304541+08:00"
+    }
+  ],
+  "event_types": {
+    "ACQUIRED": 1,
+    "CHECKPOINT_SAVED": 10,
+    "RENEWED": 3,
+    "RESULT_COMMITTED": 1,
+    "STARTED": 2,
+    "TAKEOVER": 1
+  }
+}

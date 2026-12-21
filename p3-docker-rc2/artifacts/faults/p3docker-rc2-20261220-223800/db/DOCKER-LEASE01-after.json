@@ -1,0 +1,163 @@
+{
+  "global": {
+    "captured_at": "2026-12-20T22:50:21.552578+08:00",
+    "counter": 456,
+    "tasks": {
+      "total": 404,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 404,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "workflows": {
+      "total": 11,
+      "running": 0,
+      "succeeded": 11,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": 404,
+    "effects": 404,
+    "checkpoints": 4338,
+    "leases": {
+      "total": 404,
+      "active": 0,
+      "expired": 404,
+      "released": 0
+    },
+    "outbox": {
+      "total": 415,
+      "pending": 415,
+      "published": 0
+    },
+    "rejections": 813,
+    "events": 6653,
+    "schedulers": [
+      {
+        "id": "p3-scheduler-1",
+        "status": "ACTIVE",
+        "restart_count": 3,
+        "boot_id": "1838e7fe-3c2e-4253-8b48-3390953b7f8b",
+        "last_seen_at": "2026-12-20T22:50:21.543649+08:00"
+      },
+      {
+        "id": "p3-scheduler-2",
+        "status": "ACTIVE",
+        "restart_count": 2,
+        "boot_id": "fb695e8f-e0fd-4d8b-90de-27d1235fedad",
+        "last_seen_at": "2026-12-20T22:50:21.361267+08:00"
+      },
+      {
+        "id": "p3-scheduler-3",
+        "status": "ACTIVE",
+        "restart_count": 3,
+        "boot_id": "9c4974b4-cacb-40b3-a223-e72e5eb985d4",
+        "last_seen_at": "2026-12-20T22:50:21.482157+08:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "p3-node-1",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+        "last_seen_at": "2026-12-20T22:50:21.39243+08:00"
+      },
+      {
+        "node_id": "p3-node-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+        "last_seen_at": "2026-12-20T22:50:21.296454+08:00"
+      },
+      {
+        "node_id": "p3-node-3",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+        "last_seen_at": "2026-12-20T22:50:21.297456+08:00"
+      },
+      {
+        "node_id": "p3-node-4",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+        "last_seen_at": "2026-12-20T22:50:21.296818+08:00"
+      }
+    ]
+  },
+  "workflow": {
+    "captured_at": "2026-12-20T22:50:21.655927+08:00",
+    "workflow_id": "fault-stale-rc2df-2249-lease01",
+    "workflow": {
+      "status": "SUCCEEDED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:50:15.091035+08:00",
+      "created_at": "2026-12-20T22:50:14.437878+08:00"
+    },
+    "counts": {
+      "total": 1,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 1,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "tasks": [
+      {
+        "task_id": "rc2df-2249-lease01",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 456,
+        "lease_generation": 2,
+        "checkpoint_version": 0,
+        "result_ref": "rc2df-2249-lease01",
+        "last_error": ""
+      }
+    ],
+    "leases": [
+      {
+        "task_id": "rc2df-2249-lease01",
+        "owner": "stale-agent-b",
+        "node": "stale-node-b",
+        "token": 456,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": {
+      "count": 1,
+      "distinct_tasks": 1,
+      "min_token": 456,
+      "max_token": 456
+    },
+    "effects": {
+      "count": 1,
+      "distinct_tasks": 1
+    },
+    "checkpoints": {
+      "count": 0,
+      "tasks_with_checkpoint": 0,
+      "max_version": 0
+    },
+    "outbox": {
+      "count": 2,
+      "pending": 2,
+      "published": 0
+    },
+    "rejections": 3,
+    "events": 7,
+    "event_types": {
+      "ACQUIRED": 1,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1,
+      "WORKFLOW_CREATED": 1,
+      "WORKFLOW_FINALIZED": 1
+    }
+  }
+}

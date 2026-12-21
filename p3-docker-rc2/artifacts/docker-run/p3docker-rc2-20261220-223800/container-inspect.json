@@ -1,0 +1,445 @@
+[
+  {
+    "Name": "/p3docker-node-2",
+    "Image": "p3-runtime:local",
+    "ConfiguredUser": "10001:10001",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": true,
+      "Memory": 1610612736,
+      "NanoCpus": 1500000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-evidence",
+        "Destination": "/evidence",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-node-3",
+    "Image": "p3-runtime:local",
+    "ConfiguredUser": "10001:10001",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": true,
+      "Memory": 1610612736,
+      "NanoCpus": 1500000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-evidence",
+        "Destination": "/evidence",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-node-1",
+    "Image": "p3-runtime:local",
+    "ConfiguredUser": "10001:10001",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": true,
+      "Memory": 1610612736,
+      "NanoCpus": 1500000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-evidence",
+        "Destination": "/evidence",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-node-4",
+    "Image": "p3-runtime:local",
+    "ConfiguredUser": "10001:10001",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": true,
+      "Memory": 1610612736,
+      "NanoCpus": 1500000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-evidence",
+        "Destination": "/evidence",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-scheduler-3",
+    "Image": "p3-runtime:local",
+    "ConfiguredUser": "10001:10001",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": true,
+      "Memory": 335544320,
+      "NanoCpus": 750000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-scheduler-1",
+    "Image": "p3-runtime:local",
+    "ConfiguredUser": "10001:10001",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": true,
+      "Memory": 335544320,
+      "NanoCpus": 750000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-scheduler-2",
+    "Image": "p3-runtime:local",
+    "ConfiguredUser": "10001:10001",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": true,
+      "Memory": 335544320,
+      "NanoCpus": 750000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-db-standby",
+    "Image": "p3-postgres:local",
+    "ConfiguredUser": "",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_CHOWN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_FOWNER",
+        "CAP_SETGID",
+        "CAP_SETUID"
+      ],
+      "ReadonlyRootfs": false,
+      "Memory": 805306368,
+      "NanoCpus": 1000000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-pg-standby-data",
+        "Destination": "/var/lib/postgresql/data",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-db-primary",
+    "Image": "p3-postgres:local",
+    "ConfiguredUser": "",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        "CAP_CHOWN",
+        "CAP_DAC_OVERRIDE",
+        "CAP_FOWNER",
+        "CAP_SETGID",
+        "CAP_SETUID"
+      ],
+      "ReadonlyRootfs": false,
+      "Memory": 1073741824,
+      "NanoCpus": 2000000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-pg-primary-data",
+        "Destination": "/var/lib/postgresql/data",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-nats-1",
+    "Image": "p3-nats:local",
+    "ConfiguredUser": "10002:10002",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": false,
+      "Memory": 268435456,
+      "NanoCpus": 500000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-nats-1-data",
+        "Destination": "/data",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-nats-2",
+    "Image": "p3-nats:local",
+    "ConfiguredUser": "10002:10002",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": false,
+      "Memory": 268435456,
+      "NanoCpus": 500000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-nats-2-data",
+        "Destination": "/data",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  },
+  {
+    "Name": "/p3docker-nats-3",
+    "Image": "p3-nats:local",
+    "ConfiguredUser": "10002:10002",
+    "State": {
+      "Status": "running",
+      "Running": true,
+      "ExitCode": 0,
+      "Health": "healthy",
+      "RestartCount": 0
+    },
+    "HostConfig": {
+      "Privileged": false,
+      "CapDrop": [
+        "ALL"
+      ],
+      "CapAdd": [
+        null
+      ],
+      "ReadonlyRootfs": false,
+      "Memory": 268435456,
+      "NanoCpus": 500000000,
+      "RestartPolicy": "unless-stopped",
+      "PublishedPorts": [],
+      "NetworkMode": "p3docker-net"
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "p3rc2-nats-3-data",
+        "Destination": "/data",
+        "RW": true
+      }
+    ],
+    "Networks": [
+      "p3docker-net"
+    ]
+  }
+]

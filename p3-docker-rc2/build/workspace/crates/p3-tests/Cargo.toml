@@ -1,0 +1,16 @@
+[package]
+name = "p3-tests"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dev-dependencies]
+p3-core = { path = "../p3-core" }
+p3-store = { path = "../p3-store" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+tokio = { workspace = true }
+tokio-postgres = { workspace = true }
+uuid = { workspace = true }

@@ -1,0 +1,160 @@
+function Invoke-Fault-CHK01 {
+    # Deterministic end-to-end checkpoint-corruption fail-closed:
+    #   1) seed ONE fresh long checkpointable task (20 steps x 250 ms);
+    #   2) wait until RUNNING with checkpoint_version >= 3;
+    #   3) pause all 3 schedulers (docker stop -t 1, verified exited);
+    #   4) disable owner auto-restart + stop owner (docker update --restart=no; docker stop -t 1);
+    #   5) confirm task still RUNNING and its CURRENT checkpoint id/version/blob stable;
+    #   6) corrupt THAT current checkpoint blob (metadata/content_sha256 unchanged);
+    #   7) wait for DB-clock lease expiry; restart schedulers ONLY (owner kept DOWN);
+    #   8) another node takes over -> load_checkpoint fails closed checkpoint_corrupt
+    #      -> task FAILED, 0 result, 0 effect; workflow FAILED; corrupt blob preserved/isolated;
+    #   9) restore owner restart policy + start owner, healthy; fresh follow-up workflow SUCCEEDS.
+    $id = "DOCKER-CHK01"; $wf = "$($Ctx.Prefix)-chk01"; $tid = "$($Ctx.Prefix)-chk01-task-001"
+    $wfq = $wf.Replace("'", "''"); $tq = $tid.Replace("'", "''")
+    $rec = New-Fault -Id $id -Name "checkpoint corruption fail-closed (deterministic): schedulers paused; task RUNNING on current checkpoint; owner restart=no + stopped; CURRENT checkpoint corrupted; takeover by another node fails closed checkpoint_corrupt -> task FAILED, 0 result/effect; owner kept DOWN through takeover; corrupt blob isolated" -Class "DOCKER_CONTAINER" -Command "seed single checkpointable task (20 steps); wait RUNNING cpv>=3; docker stop -t 1 schedulers (verify exited); docker update --restart=no <owner>; docker stop -t 1 <owner>; confirm task RUNNING + current checkpoint stable; p3-docker-tools corrupt-checkpoint --task-id <tid>; wait lease expiry; docker start schedulers (owner kept stopped); wait workflow FAILED; restore owner restart policy + start owner; follow-up workflow; validate"
+    $globBefore = Get-GlobalSnapshot
+    $failedBefore = [int](Invoke-PsqlJson -Sql "SELECT count(*)::bigint FROM p3_tasks WHERE status='FAILED'").data
+    $seed = Invoke-SeedWorkflow -Workflow $wf -Tasks 1 -Steps 20 -DelayMs 250 -Prefix "$($Ctx.Prefix)-chk01"
+    if (-not (Add-SeedEvidence -Rec $rec -Id $id -Seed $seed -Workflow $wf)) { return Complete-Fault -Rec $rec }
+
+    # ---- wait until the single task is RUNNING with checkpoint_version >= 3 ----
+    $sw = [System.Diagnostics.Stopwatch]::StartNew(); $okcp = $false; $cpv = 0; $ownerNode = ""; $lastStatus = ""
+    while ($sw.Elapsed.TotalSeconds -lt 25) {
+        $st = Invoke-PsqlJson -Sql "SELECT json_build_object('status',status,'cpv',current_checkpoint_version,'owner',(SELECT owner_node_id FROM p3_leases WHERE task_id='$tq')) FROM p3_tasks WHERE task_id='$tq'"
+        if ($st.ok -and $null -ne $st.data) {
+            $cpv = [int]$st.data.cpv; $ownerNode = [string]$st.data.owner; $lastStatus = [string]$st.data.status
+            if ($st.data.status -eq "RUNNING" -and $cpv -ge 3) { $okcp = $true; break }
+            if ($st.data.status -in @("SUCCEEDED", "FAILED", "CANCELLED")) { break }
+        }
+        Start-Sleep -Milliseconds 100
+    }
+    Add-Chk $rec "task_checkpointed_before_corruption" $okcp ("status={0}; checkpoint_version={1}; owner_node={2}; wait_ms={3}" -f $lastStatus, $cpv, $ownerNode, [int]$sw.ElapsedMilliseconds)
+    if (-not $okcp) { return Complete-Fault -Rec $rec }
+    $ownerContainer = Get-NodeContainerForNodeId -NodeId $ownerNode
+    if (-not $ownerContainer) { Add-Chk $rec "owner_node_container_resolved" $false ("unknown owner node '{0}'" -f $ownerNode); return Complete-Fault -Rec $rec }
+    $rec.before = ConvertTo-CompactWorkflow (Get-WorkflowSnapshot -Workflow $wf)
+    $stOwnerBefore = Get-ContainerState -Name $ownerContainer
+    $cpInitial = Get-CurrentCheckpointSnapshot -TaskId $tid
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-checkpoint-initial.json" -Object $cpInitial.data)
+
+    # ---- 1) pause all schedulers (manual stop -> no auto-restart) ----
+    $injectMs = Get-UtcNowMs; $rec.injected_at = Format-UtcMs $injectMs
+    $pauseFile = Pause-Schedulers -RunDir $Ctx.RunDir -Id $id
+    Add-Ev $rec $pauseFile
+    $schedPausedOk = [bool]$script:LastPauseSchedulersOk
+    $schedPausedMs = Get-UtcNowMs
+    Add-Chk $rec "schedulers_paused_verified_exited" $schedPausedOk ("all 3 schedulers docker stop -t 1; exited and stayed exited (no auto-restart)={0}; elapsed_ms={1}" -f $schedPausedOk, ($schedPausedMs - $injectMs))
+
+    # ---- 2) disable owner auto-restart, then stop owner ----
+    $upd = Set-ContainerRestartPolicy -Name $ownerContainer -Policy "no"
+    $stop = Invoke-Docker -DockerArgs @("stop", "-t", "1", $ownerContainer)
+    $stoppedMs = Get-UtcNowMs
+    $stOwnerStopped = Get-ContainerState -Name $ownerContainer
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-owner-stopped.txt" -Text ("owner_node={0}; container={1}; docker update --restart=no exit={2} err={3}; docker stop -t 1 exit={4} err={5}; old_pid={6}; state_after_stop={7}; restart_policy_after={8}; elapsed_ms={9}" -f $ownerNode, $ownerContainer, $upd.ExitCode, $upd.Err, $stop.ExitCode, $stop.Err, $stOwnerBefore.Pid, $stOwnerStopped.Status, $stOwnerStopped.Policy, ($stoppedMs - $injectMs)))
+    Add-Chk $rec "owner_stopped_restart_policy_disabled" ($upd.Ok -and $stop.Ok -and $stOwnerStopped.Status -eq "exited" -and $stOwnerStopped.Policy -eq "no") ("update_exit={0}; stop_exit={1}; state_after_stop={2}; restart_policy={3}; old_pid={4}" -f $upd.ExitCode, $stop.ExitCode, $stOwnerStopped.Status, $stOwnerStopped.Policy, $stOwnerBefore.Pid)
+
+    # ---- 3) confirm task still RUNNING and its CURRENT checkpoint pointer/blob stable while owner is stopped ----
+    $cpBefore = Get-CurrentCheckpointSnapshot -TaskId $tid
+    Start-Sleep -Milliseconds 650
+    $cpStable = Get-CurrentCheckpointSnapshot -TaskId $tid
+    $stOwnerHeld = Get-ContainerState -Name $ownerContainer
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-checkpoint-before.json" -Object ([ordered]@{ first_read = $cpBefore.data; second_read_after_650ms = $cpStable.data; owner_state = $stOwnerHeld.Status; owner_policy = $stOwnerHeld.Policy }))
+    $cB = $cpBefore.data; $cS = $cpStable.data
+    $stableOk = ($cpBefore.ok -and $cpStable.ok -and $cB.task_status -eq "RUNNING" -and $cS.task_status -eq "RUNNING" -and $cB.checkpoint_id -and $cB.checkpoint_id -eq $cS.checkpoint_id -and [int]$cB.checkpoint_version -eq [int]$cS.checkpoint_version -and [int]$cB.checkpoint_version -ge 3 -and $cB.blob_sha256 -eq $cS.blob_sha256 -and $cB.blob_content -eq $cS.blob_content -and $stOwnerHeld.Status -eq "exited")
+    Add-Chk $rec "task_running_current_checkpoint_pointer_stable" $stableOk ("task_status={0}->{1}; current_checkpoint_id={2}=={3}; current_checkpoint_version={4}=={5}; blob_sha256_unchanged={6}; blob_content_unchanged={7}; owner_state={8}; owner_policy={9}; db_lease_status={10}" -f $cB.task_status, $cS.task_status, $cB.checkpoint_id, $cS.checkpoint_id, $cB.checkpoint_version, $cS.checkpoint_version, ($cB.blob_sha256 -eq $cS.blob_sha256), ($cB.blob_content -eq $cS.blob_content), $stOwnerHeld.Status, $stOwnerHeld.Policy, $cS.lease_status)
+
+    # ---- 4) corrupt THAT current checkpoint (blob content only; metadata/content_sha256 untouched) ----
+    $corrupt = Invoke-Tools -ToolArgs @("corrupt-checkpoint", "--task-id", $tid)
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-corrupt-checkpoint.json" -Text ([string]$corrupt.Out))
+    if ($corrupt.Err) { Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-corrupt-checkpoint.stderr.txt" -Text ([string]$corrupt.Err)) }
+    $cpAfter = Get-CurrentCheckpointSnapshot -TaskId $tid
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-checkpoint-after.json" -Object $cpAfter.data)
+    $stOwnerAfterTS = Get-ContainerState -Name $ownerContainer
+    $cA = $cpAfter.data
+    $corruptOk = ($corrupt.Ok -and $null -ne $corrupt.Json -and $corrupt.Json.ok -eq $true)
+    $cidMatch = ($null -ne $corrupt.Json -and [string]$corrupt.Json.checkpoint_id -eq [string]$cB.checkpoint_id -and [int]$corrupt.Json.checkpoint_version -eq [int]$cB.checkpoint_version)
+    $contentChanged = ($null -ne $cA -and [string]$cB.blob_content -ne [string]$cA.blob_content)
+    $shaUnchanged = ($null -ne $cA -and [string]$cB.blob_sha256 -eq [string]$cA.blob_sha256)
+    $pointerUnchanged = ($null -ne $cA -and [string]$cA.checkpoint_id -eq [string]$cB.checkpoint_id -and [int]$cA.checkpoint_version -eq [int]$cB.checkpoint_version -and $cA.task_status -eq "RUNNING")
+    $corruptOldNewSha = ($null -ne $corrupt.Json -and [string]$corrupt.Json.old_sha256 -ne [string]$corrupt.Json.new_sha256 -and [string]$corrupt.Json.metadata_state_digest -eq [string]$cB.blob_sha256)
+    Add-Chk $rec "corrupt_checkpoint_tool_ok" $corruptOk ("exit={0} ok={1}; tool checks passed={2}/{3}" -f $corrupt.ExitCode, $(if ($corrupt.Json) { $corrupt.Json.ok } else { "no-json" }), $(if ($corrupt.Json) { @($corrupt.Json.checks | Where-Object { $_.pass -eq $true }).Count } else { 0 }), $(if ($corrupt.Json) { @($corrupt.Json.checks).Count } else { 0 }))
+    Add-Chk $rec "corrupt_target_is_the_stable_current_checkpoint" ($cidMatch -and $pointerUnchanged) ("tool checkpoint_id={0}/v{1} == pre-tamper current {2}/v{3}; task current pointer unchanged={4}; task_status={5}; owner_state={6}" -f $(if ($corrupt.Json) { $corrupt.Json.checkpoint_id } else { "" }), $(if ($corrupt.Json) { $corrupt.Json.checkpoint_version } else { "" }), $cB.checkpoint_id, $cB.checkpoint_version, $pointerUnchanged, $cA.task_status, $stOwnerAfterTS.Status)
+    Add-Chk $rec "blob_content_changed_metadata_sha_unchanged" ($contentChanged -and $shaUnchanged -and $corruptOldNewSha) ("content_changed={0}; blob_content_sha256_unchanged={1}; metadata_state_digest={2}==old blob sha {3}; old_sha256->new_sha256={4}->{5}; sha256(content)!=metadata (corrupt)" -f $contentChanged, $shaUnchanged, $(if ($corrupt.Json) { $corrupt.Json.metadata_state_digest } else { "" }), $cB.blob_sha256, $(if ($corrupt.Json) { $corrupt.Json.old_sha256 } else { "" }), $(if ($corrupt.Json) { $corrupt.Json.new_sha256 } else { "" }))
+
+    # ---- 5) wait for DB-clock lease expiry, owner still DOWN; restart schedulers only ----
+    $nowMs = [long]$cA.db_now_ms; $untilMs = [long]$cA.lease_until_ms
+    $waitMs = [int]([Math]::Max(0, ($untilMs - $nowMs)) + 350)
+    if ($waitMs -gt 0) { Start-Sleep -Milliseconds $waitMs }
+    $cpPreStart = Get-CurrentCheckpointSnapshot -TaskId $tid
+    $stOwnerPreStart = Get-ContainerState -Name $ownerContainer
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-pre-takeover.json" -Object ([ordered]@{ waited_ms = $waitMs; lease_until_ms = $untilMs; db_now_ms_before_wait = $nowMs; task = $cpPreStart.data; owner_state = $stOwnerPreStart.Status; owner_policy = $stOwnerPreStart.Policy; schedulers_paused = $schedPausedOk }))
+    Add-Chk $rec "owner_kept_down_while_lease_expired" ($stOwnerPreStart.Status -eq "exited" -and $stOwnerPreStart.Policy -eq "no" -and $cpPreStart.data.task_status -eq "RUNNING" -and [long]$cpPreStart.data.db_now_ms -gt $untilMs) ("owner_state={0}; owner_policy={1}; waited_ms={2}; db_now_ms={3} > lease_until_ms={4}; task_status={5}; lease_status={6}" -f $stOwnerPreStart.Status, $stOwnerPreStart.Policy, $waitMs, $cpPreStart.data.db_now_ms, $untilMs, $cpPreStart.data.task_status, $cpPreStart.data.lease_status)
+
+    $start = Invoke-Docker -DockerArgs @("start", "p3docker-scheduler-1", "p3docker-scheduler-2", "p3docker-scheduler-3")
+    $startedMs = Get-UtcNowMs
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-schedulers-started.txt" -Text ("docker start schedulers 1..3 (owner {0} kept stopped) exit={1} err={2}" -f $ownerContainer, $start.ExitCode, $start.Err))
+    $schedHealthy = $true
+    foreach ($s in $script:SchedulerContainers) {
+        $h = Wait-ContainerHealthy -Name $s -TimeoutSec 25
+        if (-not $h.ok) { $schedHealthy = $false; Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-sched-not-healthy-$s.json" -Object $h.state) }
+    }
+    $stOwnerDuring = Get-ContainerState -Name $ownerContainer
+    Add-Chk $rec "schedulers_restarted_owner_kept_down" ($start.Ok -and $schedHealthy -and $stOwnerDuring.Status -eq "exited") ("schedulers_healthy={0}; start_exit={1}; owner_state_during_takeover={2}; owner_policy={3}; restarted_after_ms={4}" -f $schedHealthy, $start.ExitCode, $stOwnerDuring.Status, $stOwnerDuring.Policy, ($startedMs - $injectMs))
+
+    # ---- 6) wait for takeover -> fail closed -> workflow FAILED ----
+    $term = Wait-WorkflowTerminal -Workflow $wf -TimeoutSec 75
+    $endMs = Get-UtcNowMs; $rec.recovered_at = Format-UtcMs $endMs; $rec.recovery_ms = [int]($endMs - $injectMs)
+    $diag = Get-TaskDiagnostics -TaskId $tid
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-diagnostics.json" -Object $diag)
+    $rejs = @(Get-RejectionRows -TaskId $tid)
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-rejections.json" -Object $rejs)
+    $snapAfter = Get-WorkflowSnapshot -Workflow $wf
+    $rec.after = ConvertTo-CompactWorkflow $snapAfter
+    $globAfter = Get-GlobalSnapshot
+    Add-Ev $rec (Save-DbSnapshot -RunDir $Ctx.RunDir -Name "$id-after" -Workflow $wf)
+    Add-Ev $rec (Save-ContainerLogs -RunDir $Ctx.RunDir -Id $id -Containers @("p3docker-node-1", "p3docker-node-2", "p3docker-node-3", "p3docker-node-4", "p3docker-scheduler-1", "p3docker-scheduler-2", "p3docker-scheduler-3") -SinceIso (Format-UtcMs ($injectMs - 3000)))
+    $val = Invoke-Tools -ToolArgs @("validate", "--workflow", $wf)
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-validate.json" -Text ([string]$val.Out))
+
+    $loadRejs = @($rejs | Where-Object { ($_.operation -match "checkpoint_load") -and ($_.reason -match "checkpoint_corrupt") })
+    $lastErr = if ($null -ne $diag.task) { [string]$diag.task.last_error } else { "" }
+    $nodeLogs = Get-ChildItem -Path (Join-Path $Ctx.RunDir "raw") -Filter "$id-p3docker-node-*.log" -ErrorAction SilentlyContinue | ForEach-Object { Get-Content -Raw -Path $_.FullName }
+    $logText = ($nodeLogs -join "`n")
+    $sawLoadFail = ($logText -match "checkpoint_load_failed") -and ($logText -match "checkpoint_corrupt")
+    $sawResume = ($logText -match "checkpoint_loaded")
+    $sawFailReason = ($logText -match "checkpoint_corrupt")
+
+    # corrupt-blob isolation: exactly one new FAILED task (this one), corrupt checkpoint belongs to it, blob preserved
+    $failedListAfter = Invoke-PsqlJson -Sql "SELECT coalesce(json_agg(task_id ORDER BY task_id),'[]'::json) FROM p3_tasks WHERE status='FAILED'"
+    $failedAfter = [int](Invoke-PsqlJson -Sql "SELECT count(*)::bigint FROM p3_tasks WHERE status='FAILED'").data
+    $iso = Invoke-PsqlJson -Sql "SELECT json_build_object('cp_task',(SELECT task_id FROM p3_checkpoints WHERE checkpoint_id='$([string]$cB.checkpoint_id)'::text::uuid),'cp_status',(SELECT t.status FROM p3_tasks t JOIN p3_checkpoints c ON c.task_id=t.task_id WHERE c.checkpoint_id='$([string]$cB.checkpoint_id)'::text::uuid'),'corrupt_blob_rows',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='$([string]$cB.checkpoint_id)'::text::uuid AND position('<<CORRUPTED_BY_P3_DOCKER_TOOLS>>' in content) > 0),'corrupt_blob_sha_mismatch',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='$([string]$cB.checkpoint_id)'::text::uuid AND content_sha256 <> encode(sha256(convert_to(content,'UTF8')),'hex')),'task_checkpoint_count',(SELECT count(*) FROM p3_checkpoints WHERE task_id='$tq'),'task_blob_count',(SELECT count(*) FROM p3_checkpoint_blobs b JOIN p3_checkpoints c ON c.checkpoint_id=b.checkpoint_id WHERE c.task_id='$tq'),'failed_task_ids',(SELECT coalesce(json_agg(task_id ORDER BY task_id),'[]'::json) FROM p3_tasks WHERE status='FAILED'),'failed_workflows',(SELECT count(*) FROM p3_workflows WHERE status='FAILED'),'task_workflow_status',(SELECT status FROM p3_workflows WHERE workflow_id='$wfq'))"
+    Add-Ev $rec (Save-RawJson -RunDir $Ctx.RunDir -Name "$id-corrupt-isolation.json" -Object $iso.data)
+    $isoD = $iso.data
+    $failedDeltaOk = ($failedAfter -eq ($failedBefore + 1) -and @($failedListAfter.data).Count -eq ($failedBefore + 1) -and @($failedListAfter.data) -contains $tid)
+    $isoOk = ($failedDeltaOk -and $isoD.cp_task -eq $tid -and $isoD.cp_status -eq "FAILED" -and [int]$isoD.corrupt_blob_rows -eq 1 -and [int]$isoD.corrupt_blob_sha_mismatch -eq 1 -and [int]$isoD.task_checkpoint_count -eq [int]$cB.checkpoint_count -and $isoD.task_workflow_status -eq "FAILED")
+
+    Add-Chk $rec "task_failed_closed" ($diag.task.status -eq "FAILED" -and $lastErr -match "checkpoint_corrupt" -and [int]$diag.task.attempt -ge 2) ("status={0}; last_error={1}; attempt={2}; fencing_token={3}; checkpoint_version={4}" -f $diag.task.status, $lastErr, $diag.task.attempt, $diag.task.fencing_token, $diag.task.checkpoint_version)
+    Add-Chk $rec "workflow_failed" ($term.status -eq "FAILED" -and -not $term.timed_out) ("status={0}; wait_ms={1}" -f $term.status, $term.elapsed_ms)
+    Add-Chk $rec "no_result_no_effect" ([int]$diag.results -eq 0 -and [int]$diag.effects -eq 0 -and [int]$snapAfter.results.count -eq 0 -and [int]$snapAfter.effects.count -eq 0) ("task results={0}; effects={1}; workflow results={2}; effects={3}" -f $diag.results, $diag.effects, $snapAfter.results.count, $snapAfter.effects.count)
+    Add-Chk $rec "checkpoint_load_rejection_checkpoint_corrupt" ($loadRejs.Count -ge 1) ("checkpoint_load/checkpoint_corrupt rejections={0}; all rejections={1}; ops={2}" -f $loadRejs.Count, $rejs.Count, (@($rejs | ForEach-Object { "$($_.operation):$($_.reason):$($_.node)" }) -join ","))
+    Add-Chk $rec "node_logs_show_checkpoint_load_failed_corrupt" ($sawLoadFail -and -not $sawResume -and $sawFailReason) ("checkpoint_load_failed_with_checkpoint_corrupt={0}; checkpoint_loaded_seen={1} (the current checkpoint was corrupt, so takeover must fail closed with NO successful resume); fail_reason_seen={2}" -f $sawLoadFail, $sawResume, $sawFailReason)
+    Add-Chk $rec "tools_validate_reports_failure_not_success" ($val.ExitCode -ne 0 -and $val.Json.ok -ne $true) ("exit={0} ok={1}; failed_checks={2}" -f $val.ExitCode, $(if ($val.Json) { $val.Json.ok } else { "no-json" }), $(if ($val.Json) { (@($val.Json.failed_checks) -join ",") } else { "" }))
+    Add-Chk $rec "corrupt_checkpoint_isolated_to_failed_task_preserved" $isoOk ("failed_tasks before={0} after={1} newly_failed={2}; corrupt_checkpoint_task={3} status={4}; corrupt_blob_rows={5}; sha_mismatch_rows={6}; task_checkpoint_count={7}=={8}; failed_workflows={9}; task_workflow_status={10}" -f $failedBefore, $failedAfter, ($failedListAfter.data -join ","), $isoD.cp_task, $isoD.cp_status, $isoD.corrupt_blob_rows, $isoD.corrupt_blob_sha_mismatch, $isoD.task_checkpoint_count, $cB.checkpoint_count, $isoD.failed_workflows, $isoD.task_workflow_status)
+
+    # ---- 7) restore owner restart policy + start owner; follow-up workflow proves stack healthy ----
+    $upd2 = Set-ContainerRestartPolicy -Name $ownerContainer -Policy "unless-stopped"
+    $ostart = Invoke-Docker -DockerArgs @("start", $ownerContainer)
+    $ohealth = Wait-ContainerHealthy -Name $ownerContainer -TimeoutSec 25
+    $stOwnerRestored = Get-ContainerState -Name $ownerContainer
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-owner-restored.txt" -Text ("docker update --restart=unless-stopped {0} exit={1} err={2}; docker start exit={3} err={4}; healthy={5}; healthy_ms={6}; state={7}; policy={8}" -f $ownerContainer, $upd2.ExitCode, $upd2.Err, $ostart.ExitCode, $ostart.Err, $ohealth.ok, $ohealth.elapsed_ms, $stOwnerRestored.Status, $stOwnerRestored.Policy))
+    Add-Chk $rec "owner_node_restored_healthy" ($upd2.Ok -and $ostart.Ok -and $ohealth.ok -and $stOwnerRestored.Policy -eq "unless-stopped") ("container={0}; policy_restored={1}; healthy={2}; healthy_ms={3}" -f $ownerContainer, $stOwnerRestored.Policy, $ohealth.ok, $ohealth.elapsed_ms)
+    $wf2 = "$($Ctx.Prefix)-chk01-followup"
+    $seed2 = Invoke-SeedWorkflow -Workflow $wf2 -Tasks 8 -Steps 3 -DelayMs 80 -Prefix "$($Ctx.Prefix)-chk01f"
+    $term2 = Wait-WorkflowTerminal -Workflow $wf2 -TimeoutSec 75
+    $val2 = Invoke-Tools -ToolArgs @("validate", "--workflow", $wf2)
+    Add-Ev $rec (Save-Raw -RunDir $Ctx.RunDir -Name "$id-followup-validate.json" -Text ([string]$val2.Out))
+    Add-Chk $rec "fresh_followup_workflow_passes" ($seed2.Ok -and $term2.status -eq "SUCCEEDED" -and $val2.Ok -and $val2.Json.ok -eq $true) ("followup={0}; seed_ok={1}; exit={2}; ok={3}" -f $term2.status, $seed2.Ok, $val2.ExitCode, $(if ($val2.Json) { $val2.Json.ok } else { "no-json" }))
+    $rec.limitations = @("Single-host Docker desktop; node stop is a process stop, not host failure. Schedulers were stopped briefly (docker stop -t 1) only to hold a deterministic tamper window; the owner node was held DOWN (restart policy no) through lease expiry and takeover so the other node had to load the corrupted CURRENT checkpoint. Checkpoint blob content was tampered while metadata/content_sha256 stayed unchanged; fail-closed verified end-to-end by a real node takeover. Only this unique task/workflow ends FAILED by design (0 result/effect); the corrupt blob is preserved (never deleted) and belongs only to that FAILED task; no other existing task/workflow is corrupted or failed.")
+    return Complete-Fault -Rec $rec
+}

@@ -1,0 +1,44 @@
+=== P3 Docker fault suite: run p3docker-rc2-20261220-223800; phase=core ===
+[preflight] all expected containers healthy; netfault ready
+--- C01 ---
+[PASS] DOCKER-C01 (9/9 checks) recovery_ms=6290
+  C01 took 9633 ms
+--- C02 ---
+[PASS] DOCKER-C02 (8/8 checks) recovery_ms=12604
+  C02 took 15093 ms
+--- C03 ---
+[PASS] DOCKER-C03 (18/18 checks) recovery_ms=5817
+  C03 took 17358 ms
+--- C04 ---
+[PASS] DOCKER-C04 (18/18 checks) recovery_ms=6023
+  C04 took 17982 ms
+--- LEASE01 ---
+[PASS] DOCKER-LEASE01 (9/9 checks) recovery_ms=1243
+  LEASE01 took 10766 ms
+--- LEASE02 ---
+[PASS] DOCKER-LEASE02 (7/7 checks) recovery_ms=640
+  LEASE02 took 10269 ms
+--- LEASE03 ---
+[PASS] DOCKER-LEASE03 (10/10 checks) recovery_ms=1240
+  LEASE03 took 11097 ms
+--- CHK01 ---
+[FAIL] DOCKER-CHK01 (18/19 checks) recovery_ms=12845
+  CHK01 took 24122 ms
+--- OUTBOX01 ---
+[PASS] DOCKER-OUTBOX01 (10/10 checks) recovery_ms=325
+  OUTBOX01 took 3191 ms
+--- DUP01 ---
+[FAIL] DOCKER-DUP01 (6/8 checks) recovery_ms=1231
+  DUP01 took 3332 ms
+[NOT_RUN] DOCKER-NET01 (0/0 checks) recovery_ms=
+[NOT_RUN] DOCKER-NET02 (0/0 checks) recovery_ms=
+[NOT_RUN] DOCKER-NET03 (0/0 checks) recovery_ms=
+[NOT_RUN] DOCKER-NET04 (0/0 checks) recovery_ms=
+[NOT_RUN] DOCKER-PG01 (0/0 checks) recovery_ms=
+[NOT_RUN] DOCKER-PG02 (0/0 checks) recovery_ms=
+[NOT_RUN] DOCKER-PG03 (0/0 checks) recovery_ms=
+[NOT_RUN] DOCKER-NATS01 (0/0 checks) recovery_ms=
+[export] p3-docker-tools export -> db/final-export ...
+
+=== fault suite complete: p3docker-rc2-20261220-223800  PASS=8 FAIL=2 NOT_RUN=8 BLOCKED=0  (125158 ms) ===
+summary: <workspace>\p3-docker-rc2\artifacts\faults\p3docker-rc2-20261220-223800\summary.json

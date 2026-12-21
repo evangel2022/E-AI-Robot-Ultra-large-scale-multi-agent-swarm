@@ -1,0 +1,200 @@
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+waiting for server to start....2026-12-20 14:48:09.802 UTC [48] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 14:48:09.806 UTC [48] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 14:48:09.812 UTC [51] LOG:  database system was shut down at 2026-12-20 14:48:09 UTC
+2026-12-20 14:48:09.816 UTC [48] LOG:  database system is ready to accept connections
+ done
+server started
+CREATE DATABASE
+
+
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/10-replication.sh
+CREATE ROLE
+ALTER ROLE
+[10-replication] replication role 'replicator' ready (password from P3_REPL_PASSWORD)
+ALTER SYSTEM
+ALTER SYSTEM
+[10-replication] ALTER SYSTEM: synchronous_standby_names='*', synchronous_commit='on' written to postgresql.auto.conf for the final server
+
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/20-p3-schema.sql
+CREATE TABLE
+CREATE TABLE
+INSERT 0 1
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+
+
+waiting for server to shut down...2026-12-20 14:48:10.113 UTC [48] LOG:  received fast shutdown request
+.2026-12-20 14:48:10.115 UTC [48] LOG:  aborting any active transactions
+2026-12-20 14:48:10.116 UTC [48] LOG:  background worker "logical replication launcher" (PID 54) exited with exit code 1
+2026-12-20 14:48:10.116 UTC [49] LOG:  shutting down
+2026-12-20 14:48:10.117 UTC [49] LOG:  checkpoint starting: shutdown immediate
+2026-12-20 14:48:10.186 UTC [49] LOG:  checkpoint complete: wrote 969 buffers (5.9%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.013 s, sync=0.053 s, total=0.071 s; sync files=389, longest=0.002 s, average=0.001 s; distance=4720 kB, estimate=4720 kB; lsn=0/198EBF0, redo lsn=0/198EBF0
+2026-12-20 14:48:10.189 UTC [48] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+[pg-entrypoint] role=primary db=p3swarm user=p3; synchronous replication is enabled from postgresql.auto.conf (set by init/10-replication.sh) once init finishes
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:34: NOTICE:  trigger "p3_fencing_counter_guard" for relation "p3_fencing_counter" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:277: NOTICE:  trigger "p3_tasks_guard" for relation "p3_tasks" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:293: NOTICE:  trigger "p3_workflows_guard" for relation "p3_workflows" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:313: NOTICE:  trigger "p3_leases_guard" for relation "p3_leases" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:347: NOTICE:  trigger "p3_checkpoints_guard" for relation "p3_checkpoints" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:369: NOTICE:  trigger "p3_checkpoints_immutable" for relation "p3_checkpoints" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:386: NOTICE:  trigger "p3_checkpoint_blob_guard" for relation "p3_checkpoint_blobs" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:414: NOTICE:  trigger "p3_results_fence_guard" for relation "p3_results" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:439: NOTICE:  trigger "p3_effects_fence_guard" for relation "p3_side_effect_ledger" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:447: NOTICE:  trigger "p3_results_append_only" for relation "p3_results" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:449: NOTICE:  trigger "p3_effects_append_only" for relation "p3_side_effect_ledger" does not exist, skipping
+psql:/docker-entrypoint-initdb.d/20-p3-schema.sql:451: NOTICE:  trigger "p3_events_append_only" for relation "p3_events" does not exist, skipping
+2026-12-20 14:48:10.226 UTC [1] LOG:  starting PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 14:48:10.228 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-20 14:48:10.229 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-20 14:48:10.233 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-20 14:48:10.236 UTC [71] LOG:  database system was shut down at 2026-12-20 14:48:10 UTC
+2026-12-20 14:48:10.239 UTC [1] LOG:  database system is ready to accept connections
+2026-12-20 14:48:15.383 UTC [69] LOG:  checkpoint starting: immediate force wait
+2026-12-20 14:48:15.402 UTC [69] LOG:  checkpoint complete: wrote 34 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.004 s, total=0.020 s; sync files=21, longest=0.001 s, average=0.001 s; distance=6597 kB, estimate=6597 kB; lsn=0/2000078, redo lsn=0/2000028
+2026-12-20 14:48:15.414 UTC [99] replicator@[unknown] LOG:  standby "pg_basebackup" is now a synchronous standby with priority 1
+2026-12-20 14:48:15.414 UTC [99] replicator@[unknown] STATEMENT:  START_REPLICATION SLOT "pg_basebackup_99" 0/2000000 TIMELINE 1
+2026-12-20 14:48:15.792 UTC [103] replicator@[unknown] LOG:  standby "walreceiver" is now a synchronous standby with priority 1
+2026-12-20 14:48:15.792 UTC [103] replicator@[unknown] STATEMENT:  START_REPLICATION 0/3000000 TIMELINE 1
+2026-12-20 14:48:30.662 UTC [183] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:49:12.222 UTC [373] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:49:21.769 UTC [502] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:49:38.029 UTC [185] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:49:38.029 UTC [186] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:49:38.029 UTC [187] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:49:38.029 UTC [186] p3@p3swarm LOG:  unexpected EOF on client connection with an open transaction
+2026-12-20 14:49:38.029 UTC [185] p3@p3swarm LOG:  unexpected EOF on client connection with an open transaction
+2026-12-20 14:49:38.030 UTC [187] p3@p3swarm LOG:  unexpected EOF on client connection with an open transaction
+2026-12-20 14:49:54.195 UTC [1044] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:50:15.105 UTC [1466] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:51:00.618 UTC [1924] p3@p3swarm ERROR:  syntax error at or near "'),'" at character 306
+2026-12-20 14:51:00.618 UTC [1924] p3@p3swarm STATEMENT:  SELECT json_build_object('cp_task',(SELECT task_id FROM p3_checkpoints WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid),'cp_status',(SELECT t.status FROM p3_tasks t JOIN p3_checkpoints c ON c.task_id=t.task_id WHERE c.checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid'),'corrupt_blob_rows',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND position('<<CORRUPTED_BY_P3_DOCKER_TOOLS>>' in content) > 0),'corrupt_blob_sha_mismatch',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND content_sha256 <> encode(sha256(convert_to(content,'UTF8')),'hex')),'task_checkpoint_count',(SELECT count(*) FROM p3_checkpoints WHERE task_id='rc2df-2249-chk01-task-001'),'task_blob_count',(SELECT count(*) FROM p3_checkpoint_blobs b JOIN p3_checkpoints c ON c.checkpoint_id=b.checkpoint_id WHERE c.task_id='rc2df-2249-chk01-task-001'),'failed_task_ids',(SELECT coalesce(json_agg(task_id ORDER BY task_id),'[]'::json) FROM p3_tasks WHERE status='FAILED'),'failed_workflows',(SELECT count(*) FROM p3_workflows WHERE status='FAILED'),'task_workflow_status',(SELECT status FROM p3_workflows WHERE workflow_id='rc2df-2249-chk01'))
+2026-12-20 14:51:10.956 UTC [2078] p3@p3swarm ERROR:  duplicate key value violates unique constraint "p3_outbox_pkey"
+2026-12-20 14:51:10.956 UTC [2078] p3@p3swarm DETAIL:  Key (event_id)=(25ee05e7-68f6-4b6a-b487-14e36e9297ed) already exists.
+2026-12-20 14:51:10.956 UTC [2078] p3@p3swarm STATEMENT:  INSERT INTO p3_outbox(event_id,publisher,subject,envelope_json) SELECT event_id,publisher,subject,envelope_json FROM p3_outbox WHERE event_id='25ee05e7-68f6-4b6a-b487-14e36e9297ed'::text::uuid
+2026-12-20 14:51:13.257 UTC [2138] p3@p3swarm ERROR:  p3_fencing_rejected: result for non-RUNNING task rc2df-2249-dup01-task-001 status=SUCCEEDED
+2026-12-20 14:51:13.257 UTC [2138] p3@p3swarm CONTEXT:  PL/pgSQL function p3_result_fence_guard() line 12 at RAISE
+2026-12-20 14:51:13.257 UTC [2138] p3@p3swarm STATEMENT:  INSERT INTO p3_results(task_id,workflow_id,agent_id,node_id,lease_id,lease_generation,fencing_token,idempotency_key,input_digest,output_digest,output_json,created_at) SELECT task_id,workflow_id,agent_id,node_id,lease_id,lease_generation,fencing_token,idempotency_key||'-dup',input_digest,output_digest,output_json,created_at FROM p3_results WHERE task_id='rc2df-2249-dup01-task-001'
+2026-12-20 14:51:13.359 UTC [2145] p3@p3swarm ERROR:  p3_fencing_rejected: effect for terminal/non-active task rc2df-2249-dup01-task-001 status=SUCCEEDED
+2026-12-20 14:51:13.359 UTC [2145] p3@p3swarm CONTEXT:  PL/pgSQL function p3_effect_fence_guard() line 12 at RAISE
+2026-12-20 14:51:13.359 UTC [2145] p3@p3swarm STATEMENT:  INSERT INTO p3_side_effect_ledger(effect_id,idempotency_key,task_id,lease_id,lease_owner,owner_node_id,lease_generation,fencing_token,effect_type,payload_digest,payload_json,committed_at) SELECT effect_id,idempotency_key,task_id,lease_id,lease_owner,owner_node_id,lease_generation,fencing_token,effect_type,payload_digest,payload_json,committed_at FROM p3_side_effect_ledger WHERE effect_id='423e5334-80fc-4331-9f81-afeed67275cb'::text::uuid
+2026-12-20 14:51:13.464 UTC [2152] p3@p3swarm ERROR:  duplicate key value violates unique constraint "p3_outbox_pkey"
+2026-12-20 14:51:13.464 UTC [2152] p3@p3swarm DETAIL:  Key (event_id)=(4da24a4d-081a-4a28-9d3d-69489b112506) already exists.
+2026-12-20 14:51:13.464 UTC [2152] p3@p3swarm STATEMENT:  INSERT INTO p3_outbox(event_id,publisher,subject,envelope_json,created_at) SELECT event_id,publisher,subject,envelope_json,created_at FROM p3_outbox WHERE event_id='4da24a4d-081a-4a28-9d3d-69489b112506'::text::uuid
+2026-12-20 14:51:34.101 UTC [2258] p3@p3swarm ERROR:  syntax error at or near "'),'" at character 306
+2026-12-20 14:51:34.101 UTC [2258] p3@p3swarm STATEMENT:  SELECT json_build_object('cp_task',(SELECT task_id FROM p3_checkpoints WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid),'cp_status',(SELECT t.status FROM p3_tasks t JOIN p3_checkpoints c ON c.task_id=t.task_id WHERE c.checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid'),'corrupt_blob_rows',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND position('<<CORRUPTED_BY_P3_DOCKER_TOOLS>>' in content) > 0),'corrupt_blob_sha_mismatch',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND content_sha256 <> encode(sha256(convert_to(content,'UTF8')),'hex')),'task_checkpoint_count',(SELECT count(*) FROM p3_checkpoints WHERE task_id='rc2df-2249-chk01-task-001'),'task_blob_count',(SELECT count(*) FROM p3_checkpoint_blobs b JOIN p3_checkpoints c ON c.checkpoint_id=b.checkpoint_id WHERE c.task_id='rc2df-2249-chk01-task-001'),'failed_task_ids',(SELECT coalesce(json_agg(task_id ORDER BY task_id),'[]'::json) FROM p3_tasks WHERE status='FAILED'),'failed_workflows',(SELECT count(*) FROM p3_workflows WHERE status='FAILED'),'task_workflow_status',(SELECT status FROM p3_workflows WHERE workflow_id='rc2df-2249-chk01'))
+2026-12-20 14:52:04.071 UTC [2432] p3@p3swarm ERROR:  syntax error at or near "'),'" at character 306
+2026-12-20 14:52:04.071 UTC [2432] p3@p3swarm STATEMENT:  SELECT json_build_object('cp_task',(SELECT task_id FROM p3_checkpoints WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid),'cp_status',(SELECT t.status FROM p3_tasks t JOIN p3_checkpoints c ON c.task_id=t.task_id WHERE c.checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid'),'corrupt_blob_rows',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND position('<<CORRUPTED_BY_P3_DOCKER_TOOLS>>' in content) > 0),'corrupt_blob_sha_mismatch',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND content_sha256 <> encode(sha256(convert_to(content,'UTF8')),'hex')),'task_checkpoint_count',(SELECT count(*) FROM p3_checkpoints WHERE task_id='rc2df-2249-chk01-task-001'),'task_blob_count',(SELECT count(*) FROM p3_checkpoint_blobs b JOIN p3_checkpoints c ON c.checkpoint_id=b.checkpoint_id WHERE c.task_id='rc2df-2249-chk01-task-001'),'failed_task_ids',(SELECT coalesce(json_agg(task_id ORDER BY task_id),'[]'::json) FROM p3_tasks WHERE status='FAILED'),'failed_workflows',(SELECT count(*) FROM p3_workflows WHERE status='FAILED'),'task_workflow_status',(SELECT status FROM p3_workflows WHERE workflow_id='rc2df-2249-chk01'))
+2026-12-20 14:52:08.129 UTC [2461] p3@p3swarm ERROR:  syntax error at or near "'),'" at character 306
+2026-12-20 14:52:08.129 UTC [2461] p3@p3swarm STATEMENT:  SELECT json_build_object('cp_task',(SELECT task_id FROM p3_checkpoints WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid),'cp_status',(SELECT t.status FROM p3_tasks t JOIN p3_checkpoints c ON c.task_id=t.task_id WHERE c.checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid'),'corrupt_blob_rows',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND position('<<CORRUPTED_BY_P3_DOCKER_TOOLS>>' in content) > 0),'corrupt_blob_sha_mismatch',(SELECT count(*) FROM p3_checkpoint_blobs WHERE checkpoint_id='0b6f54b4-67cf-4230-bd22-1eaace8e5f4d'::text::uuid AND content_sha256 <> encode(sha256(convert_to(content,'UTF8')),'hex')),'task_checkpoint_count',(SELECT count(*) FROM p3_checkpoints WHERE task_id='rc2df-2249-chk01-task-001'),'task_blob_count',(SELECT count(*) FROM p3_checkpoint_blobs b JOIN p3_checkpoints c ON c.checkpoint_id=b.checkpoint_id WHERE c.task_id='rc2df-2249-chk01-task-001'),'failed_task_ids',(SELECT coalesce(json_agg(task_id ORDER BY task_id),'[]'::json) FROM p3_tasks WHERE status='FAILED'),'failed_workflows',(SELECT count(*) FROM p3_workflows WHERE status='FAILED'),'task_workflow_status',(SELECT status FROM p3_workflows WHERE workflow_id='rc2df-2249-chk01'))
+2026-12-20 14:53:15.484 UTC [69] LOG:  checkpoint starting: time
+2026-12-20 14:55:44.855 UTC [3739] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:56:27.113 UTC [3894] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:57:41.243 UTC [69] LOG:  checkpoint complete: wrote 2681 buffers (16.4%); 1 WAL file(s) added, 0 removed, 0 recycled; write=265.731 s, sync=0.012 s, total=265.759 s; sync files=109, longest=0.002 s, average=0.001 s; distance=55919 kB, estimate=55919 kB; lsn=0/BE7C1C8, redo lsn=0/569BD60
+2026-12-20 14:58:08.383 UTC [4295] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 14:58:15.266 UTC [69] LOG:  checkpoint starting: time
+2026-12-20 15:01:32.141 UTC [4940] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:02:04.681 UTC [5034] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:02:15.464 UTC [5066] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:02:45.115 UTC [69] LOG:  checkpoint complete: wrote 3640 buffers (22.2%); 1 WAL file(s) added, 0 removed, 0 recycled; write=269.808 s, sync=0.024 s, total=269.850 s; sync files=89, longest=0.003 s, average=0.001 s; distance=116901 kB, estimate=116901 kB; lsn=0/11CD5640, redo lsn=0/C8C53A0
+2026-12-20 15:03:15.119 UTC [69] LOG:  checkpoint starting: time
+2026-12-20 15:05:47.766 UTC [5727] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:05:51.152 UTC [69] LOG:  checkpoint complete: wrote 1560 buffers (9.5%); 0 WAL file(s) added, 0 removed, 4 recycled; write=155.990 s, sync=0.011 s, total=156.034 s; sync files=83, longest=0.003 s, average=0.001 s; distance=95142 kB, estimate=114725 kB; lsn=0/1579DE48, redo lsn=0/125AECD0
+2026-12-20 15:06:05.466 UTC [5795] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:07.394 UTC [5812] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:14.472 UTC [5836] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:16.202 UTC [5838] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:23.993 UTC [5876] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:25.817 UTC [5878] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:35.454 UTC [5919] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:38.752 UTC [5938] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:45.235 UTC [5961] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:49.747 UTC [5982] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:51.293 UTC [5985] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:52.871 UTC [6002] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:55.988 UTC [6006] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:06:57.452 UTC [6014] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:07:03.344 UTC [6046] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:07:04.804 UTC [6048] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:07:06.328 UTC [6050] p3@p3swarm LOG:  could not receive data from client: Connection reset by peer
+2026-12-20 15:07:08.945 UTC [6075] p3@p3swarm ERROR:  column "status" does not exist at character 83
+2026-12-20 15:07:08.945 UTC [6075] p3@p3swarm STATEMENT:  SELECT json_build_object('soak_tasks',count(*),'succeeded',count(*) FILTER (WHERE status='SUCCEEDED'),'failed',count(*) FILTER (WHERE status='FAILED'),'nonterminal',count(*) FILTER (WHERE status NOT IN ('SUCCEEDED','FAILED','CANCELLED')),'results',(SELECT count(*) FROM p3_results r JOIN p3_tasks t ON t.task_id=r.task_id WHERE t.workflow_id LIKE 'p3docker-rc2-20261220-223800-soak-%'),'effects',(SELECT count(*) FROM p3_side_effect_ledger e JOIN p3_tasks t ON t.task_id=e.task_id WHERE t.workflow_id LIKE 'p3docker-rc2-20261220-223800-soak-%'),'duplicate_results',(SELECT count(*) FROM (SELECT task_id FROM p3_results GROUP BY task_id HAVING count(*)>1) d),'soak_workflows',(SELECT count(*) FROM p3_workflows WHERE workflow_id LIKE 'p3docker-rc2-20261220-223800-soak-%'),'soak_succeeded_workflows',(SELECT count(*) FROM p3_workflows WHERE workflow_id LIKE 'p3docker-rc2-20261220-223800-soak-%' AND status='SUCCEEDED'),'counter',(SELECT value FROM p3_fencing_counter),'db_size_bytes',(SELECT pg_database_size('p3swarm')),'outbox_pending',(SELECT count(*) FROM p3_outbox WHERE published_at IS NULL))
+2026-12-20 15:08:15.242 UTC [69] LOG:  checkpoint starting: time
+2026-12-20 15:10:13.908 UTC [69] LOG:  checkpoint complete: wrote 1190 buffers (7.3%); 0 WAL file(s) added, 0 removed, 4 recycled; write=118.615 s, sync=0.019 s, total=118.667 s; sync files=79, longest=0.004 s, average=0.001 s; distance=89262 kB, estimate=112179 kB; lsn=0/19C74950, redo lsn=0/17CDA750
+2026-12-20 15:13:16.000 UTC [69] LOG:  checkpoint starting: time
+2026-12-20 15:13:33.005 UTC [69] LOG:  checkpoint complete: wrote 174 buffers (1.1%); 0 WAL file(s) added, 0 removed, 4 recycled; write=16.939 s, sync=0.023 s, total=17.006 s; sync files=34, longest=0.007 s, average=0.001 s; distance=81353 kB, estimate=109096 kB; lsn=0/1D3E2710, redo lsn=0/1CC4CB60
+2026-12-20 15:13:40.457 UTC [7498] p3@p3swarm LOG:  could not send data to client: Broken pipe
+2026-12-20 15:13:40.457 UTC [7498] p3@p3swarm FATAL:  connection to client lost
+2026-12-20 15:13:41.851 UTC [7505] p3@p3swarm ERROR:  function dblink(text, unknown) does not exist at character 557
+2026-12-20 15:13:41.851 UTC [7505] p3@p3swarm HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+2026-12-20 15:13:41.851 UTC [7505] p3@p3swarm STATEMENT:  SELECT json_build_object('counter',(SELECT value FROM p3_fencing_counter WHERE id=1),'tables',(SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name LIKE 'p3_%'),'active_agents',(SELECT count(*) FROM p3_agents WHERE status='ACTIVE'),'active_schedulers',(SELECT count(*) FROM p3_schedulers WHERE status='ACTIVE'),'replication',(SELECT coalesce(json_agg(json_build_object('app',application_name,'state',state,'sync',sync_state)),'[]'::json) FROM pg_stat_replication),'standby_in_recovery',(SELECT pg_is_in_recovery() FROM dblink('dbname=p3swarm host=p3-postgres-standby user=p3 password=' || current_setting('p3.dummy','true') || '', 'SELECT pg_is_in_recovery()') AS t(x bool)));

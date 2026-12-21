@@ -1,0 +1,39 @@
+=== official p3docker PG replication check 2026-12-20T19:22:05+08:00 ===
+--- primary settings / pg_stat_replication ---
+*
+on
+replica
+on
+walreceiver|streaming|sync|1
+--- standby recovery / wal receiver ---
+in_recovery=true
+wal_receiver=streaming sender=p3-postgres-primary:5432
+receive_lsn=0/3066A70 replay_lsn=0/3066A70
+--- probe table: create + sync commit + standby visibility (2026-12-20T19:22:05+08:00) ---
+NOTICE:  table "p3_lab_probe" does not exist, skipping
+DROP TABLE
+CREATE TABLE
+INSERT 0 1
+commit_lsn=0/308FF30
+standby sees row id=1: 1 (poll 1)
+--- stop standby; write with statement_timeout=3000ms (expected SyncRep timeout) (2026-12-20T19:22:06+08:00) ---
+p3docker-db-standby
+write while standby stopped: rc=0 output=SET
+INSERT 0 1
+pg_stat_replication while standby stopped: walreceiver|streaming|sync
+--- restart standby; wait healthy + sync; retry write (2026-12-20T19:23:48+08:00) ---
+standby health=healthy sync_state=sync after 5s
+write after standby return: rc=3 output=ERROR:  duplicate key value violates unique constraint "p3_lab_probe_pkey"
+DETAIL:  Key (id)=(2) already exists.
+standby sees rows count: 2 (poll 1)
+--- cleanup probe table; verify drop replicated ---
+DROP TABLE
+standby probe table dropped (t=yes): t
+--- final state 2026-12-20T19:23:55+08:00 ---
+walreceiver|streaming|sync
+p3docker-db-standby|Up 7 seconds (healthy)
+p3docker-db-primary|Up 3 minutes (healthy)
+p3docker-nats-3|Up 3 minutes (healthy)
+p3docker-nats-1|Up 3 minutes (healthy)
+p3docker-nats-2|Up 3 minutes (healthy)
+=== done ===

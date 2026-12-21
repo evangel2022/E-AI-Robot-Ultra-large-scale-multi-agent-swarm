@@ -1,0 +1,251 @@
+{
+  "id": "DOCKER-LEASE01",
+  "name": "stale lease takeover: old fencing token result/effect attempts rejected; new owner commits; no old-token effective rows",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "DOCKER_CONTAINER",
+  "status": "PASS",
+  "passed": true,
+  "injected_at": "2026-12-20T14:50:14.056Z",
+  "recovered_at": "2026-12-20T14:50:15.299Z",
+  "recovery_ms": 1243,
+  "command": "p3-docker-tools fault-stale --task-id rc2df-2249-lease01 --ttl-ms 600",
+  "before": {
+    "captured_at": "2026-12-20T22:50:11.841602+08:00",
+    "counter": 454,
+    "tasks": {
+      "total": 403,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 403,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "workflows": {
+      "total": 10,
+      "running": 0,
+      "succeeded": 10,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": 403,
+    "effects": 403,
+    "checkpoints": 4338,
+    "leases": {
+      "total": 403,
+      "active": 0,
+      "expired": 403,
+      "released": 0
+    },
+    "outbox": {
+      "total": 413,
+      "pending": 413,
+      "published": 0
+    },
+    "rejections": 810,
+    "events": 6643,
+    "schedulers": [
+      {
+        "id": "p3-scheduler-1",
+        "status": "ACTIVE",
+        "restart_count": 2,
+        "boot_id": "e71d552c-f90e-4d9b-b7c4-af7f990928ff",
+        "last_seen_at": "2026-12-20T22:50:11.831045+08:00"
+      },
+      {
+        "id": "p3-scheduler-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "d49ffecc-60fb-4653-bbcf-11130f135c2d",
+        "last_seen_at": "2026-12-20T22:50:11.726228+08:00"
+      },
+      {
+        "id": "p3-scheduler-3",
+        "status": "ACTIVE",
+        "restart_count": 2,
+        "boot_id": "4f95babd-2b66-4163-b6b9-201d16227a16",
+        "last_seen_at": "2026-12-20T22:50:11.647993+08:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "p3-node-1",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+        "last_seen_at": "2026-12-20T22:50:11.660909+08:00"
+      },
+      {
+        "node_id": "p3-node-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+        "last_seen_at": "2026-12-20T22:50:11.542847+08:00"
+      },
+      {
+        "node_id": "p3-node-3",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+        "last_seen_at": "2026-12-20T22:50:11.543567+08:00"
+      },
+      {
+        "node_id": "p3-node-4",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+        "last_seen_at": "2026-12-20T22:50:11.54287+08:00"
+      }
+    ]
+  },
+  "after": {
+    "captured_at": "2026-12-20T22:50:21.456041+08:00",
+    "counter": 456,
+    "tasks": {
+      "total": 404,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 404,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "workflows": {
+      "total": 11,
+      "running": 0,
+      "succeeded": 11,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": 404,
+    "effects": 404,
+    "checkpoints": 4338,
+    "leases": {
+      "total": 404,
+      "active": 0,
+      "expired": 404,
+      "released": 0
+    },
+    "outbox": {
+      "total": 415,
+      "pending": 415,
+      "published": 0
+    },
+    "rejections": 813,
+    "events": 6653,
+    "schedulers": [
+      {
+        "id": "p3-scheduler-1",
+        "status": "ACTIVE",
+        "restart_count": 3,
+        "boot_id": "1838e7fe-3c2e-4253-8b48-3390953b7f8b",
+        "last_seen_at": "2026-12-20T22:50:21.240526+08:00"
+      },
+      {
+        "id": "p3-scheduler-2",
+        "status": "ACTIVE",
+        "restart_count": 2,
+        "boot_id": "fb695e8f-e0fd-4d8b-90de-27d1235fedad",
+        "last_seen_at": "2026-12-20T22:50:21.361267+08:00"
+      },
+      {
+        "id": "p3-scheduler-3",
+        "status": "ACTIVE",
+        "restart_count": 3,
+        "boot_id": "9c4974b4-cacb-40b3-a223-e72e5eb985d4",
+        "last_seen_at": "2026-12-20T22:50:21.179538+08:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "p3-node-1",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+        "last_seen_at": "2026-12-20T22:50:21.39243+08:00"
+      },
+      {
+        "node_id": "p3-node-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+        "last_seen_at": "2026-12-20T22:50:21.296454+08:00"
+      },
+      {
+        "node_id": "p3-node-3",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+        "last_seen_at": "2026-12-20T22:50:21.297456+08:00"
+      },
+      {
+        "node_id": "p3-node-4",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+        "last_seen_at": "2026-12-20T22:50:21.296818+08:00"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "tools_fault_stale_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True"
+    },
+    {
+      "name": "new_owner_has_higher_fencing_token",
+      "pass": true,
+      "detail": "old_token=455 new_token=456"
+    },
+    {
+      "name": "old_result_attempt_rejected",
+      "pass": true,
+      "detail": "outcome=rejected; error_kind=fencing_rejected"
+    },
+    {
+      "name": "old_effect_attempt_rejected",
+      "pass": true,
+      "detail": "outcome=rejected; error_kind=lease_lost"
+    },
+    {
+      "name": "old_token_effective_rows_zero",
+      "pass": true,
+      "detail": "result_effective_rows=0; effect_effective_rows=0"
+    },
+    {
+      "name": "one_result_one_effect_in_db",
+      "pass": true,
+      "detail": "results=1; effects=1"
+    },
+    {
+      "name": "db_stale_token_rejections_recorded",
+      "pass": true,
+      "detail": "result_commit_rejections=1; effect_commit_rejections=2; all_rejections=3"
+    },
+    {
+      "name": "effective_result_uses_new_token",
+      "pass": true,
+      "detail": "new_token=456; lease_rows=1"
+    },
+    {
+      "name": "tools_validate_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True checks=19/19"
+    }
+  ],
+  "evidence_files": [
+    "raw/DOCKER-LEASE01-schedulers-paused.txt",
+    "raw/DOCKER-LEASE01-fault-stale.json",
+    "raw/DOCKER-LEASE01-fault-stale.stderr.txt",
+    "raw/DOCKER-LEASE01-schedulers-resumed.txt",
+    "raw/DOCKER-LEASE01-schedulers-resume-state.json",
+    "raw/DOCKER-LEASE01-diagnostics.json",
+    "raw/DOCKER-LEASE01-rejections.json",
+    "db/DOCKER-LEASE01-after.json",
+    "raw/DOCKER-LEASE01-validate.json"
+  ],
+  "limitations": [
+    "Local DB-authoritative lease/fence probe inside containerized PG; single host; old-owner attempt is a deliberate stale-token call, not a multi-host split-brain."
+  ]
+}

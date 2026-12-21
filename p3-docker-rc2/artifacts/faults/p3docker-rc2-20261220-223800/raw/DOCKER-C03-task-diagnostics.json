@@ -1,0 +1,4930 @@
+[
+  {
+    "task_id": "rc2df-2249-c03-task-001",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 326,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-001"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "token": 326,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "70fd3afb557c04b3447d7789f74831b0aca026c7e5c6d681bdb321de659201e2",
+        "source_node": "p3-node-1",
+        "fencing_token": 302,
+        "created_at": "2026-12-20T22:49:37.034868+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "b32c8c350d44b2c70afedc47f36f2caae5cac52af626c758903f7d2e6ef95ddb",
+        "source_node": "p3-node-1",
+        "fencing_token": 302,
+        "created_at": "2026-12-20T22:49:37.200368+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "dfa1b2473bf57c6836c0f0d298b1b6687091896dfcaebdd374fb160bbcde6559",
+        "source_node": "p3-node-1",
+        "fencing_token": 302,
+        "created_at": "2026-12-20T22:49:37.364419+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "b2c997d04ac9b30a345d0fadce20c513b3412b44120f3a266f6f58114533c45a",
+        "source_node": "p3-node-1",
+        "fencing_token": 302,
+        "created_at": "2026-12-20T22:49:37.529132+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "19ef80c74f9183ed0e4692119f2087471ac7098d4b45386e82e7b129ba74f042",
+        "source_node": "p3-node-1",
+        "fencing_token": 302,
+        "created_at": "2026-12-20T22:49:37.695172+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "62adaac2320ef3ab1c0cae4f2800093b3001cad9da4eba023328dcd094536d47",
+        "source_node": "p3-node-1",
+        "fencing_token": 302,
+        "created_at": "2026-12-20T22:49:37.860991+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "d5e85a5b514024edee3df629c1c338f42ecc4c7d54fff1e40f653defae3ba0fe",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:40.846832+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "7c19d81a0971b24075d773ddffc8aa2f6f35e52a970409ff2734037d39c0538e",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:41.011885+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "054a200946e983c8ce83b94d0c8c5e52f2081307f50dcbd330762a68c8f2b3ac",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:41.17603+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "a2b033f13871feb4702019d291cc112c10ddf9d2dc85deb52ccb3bb0b40f22a3",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:41.341207+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "ad38d73864041f075bea95486658ef2bae96a4bfaa4bef4925feb7016f16959d",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:41.505998+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "59e0783c17c2b998aa6cce14d0c1573877da751f2154299c0f676897098d00e3",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:41.670657+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "52b270d4c3861cdec25b2b2e644b136a15394c3237576ea1babb126dc2194c61",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:41.835621+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "0ca3c1c6f461733cffd96287563cc366c26b67ee2d8dcc8990a183ee334f6758",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:42.000769+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "9197b14d0f0da8ed7088a5ff5d5ba8df97252cff07ea1ae525aad3c68f0878d1",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:42.165654+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "b6951f720abb8297833d464dc1990bc9a1a3900e66cf105386e35703f1139e4a",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:42.330254+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "3d478d81c67bfbefd21073628ef5f4acea49cc6584beb0ec6a553ac2684b0b80",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:42.495248+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "4bac890a0fd365dbd348d7def24ec7e86b0fb792c8988c06a3b23aaddf8d866a",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:42.660983+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "ba2d6251ab7205fac04a505152668442133ec306a704ec3804be43596e49f5f7",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:42.825955+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "a80f41a7dc5bb86c429eafcb35c9c0053c563bd196cadfb580c906cbf127888c",
+        "source_node": "p3-node-2",
+        "fencing_token": 326,
+        "created_at": "2026-12-20T22:49:42.991572+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.625073+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.625735+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-002",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 327,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-002"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-001",
+        "node": "p3-node-2",
+        "token": 327,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "0b6609f229f7f74ba9ce5185a2b98acf744f69c76c49b4c73b9b40ed75ec8944",
+        "source_node": "p3-node-1",
+        "fencing_token": 303,
+        "created_at": "2026-12-20T22:49:37.033268+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "02720b998999bdc4b0fb63a62bbd2a95256acc34b9311a91d82f2df24f3a5871",
+        "source_node": "p3-node-1",
+        "fencing_token": 303,
+        "created_at": "2026-12-20T22:49:37.199375+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "94de82bc07c5c80161bbbe83fe6ccba293351727d3bb66a14e58487424c2f7bd",
+        "source_node": "p3-node-1",
+        "fencing_token": 303,
+        "created_at": "2026-12-20T22:49:37.36427+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "f3469f8e0e30d42d1a2a33933c0f9ded2e980571f8b5e1ed75fd32812050c9ba",
+        "source_node": "p3-node-1",
+        "fencing_token": 303,
+        "created_at": "2026-12-20T22:49:37.529136+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "4d2dacb1cc86b95f16d848270f90a77309dbbfb811c2f1d569eb2564fce31051",
+        "source_node": "p3-node-1",
+        "fencing_token": 303,
+        "created_at": "2026-12-20T22:49:37.694227+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "d4754ca3c117e2bf0e7436fecb8865cd8cab22224ec92451ccbb5a0a4f37ea81",
+        "source_node": "p3-node-1",
+        "fencing_token": 303,
+        "created_at": "2026-12-20T22:49:37.860088+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "51813f918b3692427f99d4f6fa136106c072a58e333f87f3aaea8483890daa7f",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:40.846907+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "a7fec7227291066af62f9eb90a0e0b7d6b0e93ec653c209d640ae0eee5790287",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:41.011933+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "186ffe1dd5293c65de46b6f9b3cef8c40c030794dfed89cc22bbd9ba1511726f",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:41.176461+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "c47832e48a937cbca477237841de9fd03d18fdd0574ed165a2dc304f897ee152",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:41.341597+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "0cc43d20e36ce711f1a187104956bf2964bb87f7b71d15b92d172257ea7ffed1",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:41.505977+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "5118826c860751105d88ef9b3ea5c60f6e7ec33babec535afead3c5e01457c5b",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:41.67057+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "2a844ffbedd73d6fe875714ddfb67d6bcb710f754a2ef985243b07b819b13ca0",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:41.835597+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "b0414b0c3f465f372324562ee60094f162a5a9f8f2fa86ec5f25bc200d780d04",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:42.000661+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "2c00868720f7b1b2a03994a30f99dc95958ca30f5a1c1e750b1388e62d5707f2",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:42.165681+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "19b1d60980ccc3339aced7b30b281e9788ada6dc22cef5cff324dd46a8fb101f",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:42.330209+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "808633a20f0c180928ec345023c21c747c505cb30058495b8948c25aa5f110c1",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:42.49519+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "e7e8b3292220c44c3db0ffbfa443cf1a24a9116d75ddf6f3404f6256a3d021f3",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:42.661041+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "258f54e7471f3c54dae5c60b5375494e545aa4058439e3453ff916473479c6e5",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:42.826008+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "a40eb3fbc7077e25c1b303ca79473404be650df25e8d79d570e33af608c76f8d",
+        "source_node": "p3-node-2",
+        "fencing_token": 327,
+        "created_at": "2026-12-20T22:49:42.991613+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.631885+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.632522+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-003",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 328,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-003"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-002",
+        "node": "p3-node-2",
+        "token": 328,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "4cf039836dccb0180540cfb9d758f5e54769ead87b461a6f64614ef8f2a85040",
+        "source_node": "p3-node-1",
+        "fencing_token": 304,
+        "created_at": "2026-12-20T22:49:37.036194+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "f1e82fd5b6830c038f4448b75f18a62aa41382c8b0bd732d19c58193c7f21bf0",
+        "source_node": "p3-node-1",
+        "fencing_token": 304,
+        "created_at": "2026-12-20T22:49:37.201544+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "6e162de44205d6abc329cac2debab753d9e9e2251131c5f042513a9e4a55ada7",
+        "source_node": "p3-node-1",
+        "fencing_token": 304,
+        "created_at": "2026-12-20T22:49:37.365285+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "94492ee2e7290d34d9add9e06e581866a2d73f54574a4727bdcd565bbeed0990",
+        "source_node": "p3-node-1",
+        "fencing_token": 304,
+        "created_at": "2026-12-20T22:49:37.529537+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "025302e41ed61d63b7627c15e9a439d548394d6f8b50207ab94be4393696d3e0",
+        "source_node": "p3-node-1",
+        "fencing_token": 304,
+        "created_at": "2026-12-20T22:49:37.694901+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "1d93e806b9abc676e373d4ba550c7a1da0de37b975108ca7d64169600c63d63a",
+        "source_node": "p3-node-1",
+        "fencing_token": 304,
+        "created_at": "2026-12-20T22:49:37.861107+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "f16bf447c5c13bdb47cce9c0929f66354099d2a945a06ff2e671818dd053e691",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:40.846958+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "4e34dbbe5749d32d97dc7ccd24a7ff9aa1e3cb7e092f5622404b5bf429bf63b5",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:41.012023+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "243f0cc083b065171f155d871b79441cb1a274bdf03ad34c25d6891d1f0dcb3d",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:41.17646+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "c4e14b0e03523acfad14527caaaeafd055b1eb80b135095e45c1855e4d8a6ecd",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:41.341247+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "ad86309bdc3184c7018195904f11a842b88d2969b926255660f436a425315352",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:41.506019+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "7d814e0cb7c0ddb22115e364519c932aaca7ee66451d56fecff45d69eead5ea5",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:41.670694+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "3b1119c7e2d26865583311700cc0845c8c78386f6dfc1b09fb3da66acc7ec92e",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:41.835589+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "b8db1217adf34fa3742183ab907b0fd659092628c4d1d9ed35eed38d2cadc492",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:42.000897+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "0760883043950a3d368efeffd43336117bad9868aaed7861ce42ddab22b348d6",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:42.165631+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "8891715b18648b95432bf724ecabad04f43225e1f72b88a69b4795e27469ac1f",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:42.330234+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "f7ec092e0a6967deebe611d5f44b2e75c3bde96d43dd185e0fb252fc698bcb99",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:42.495224+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "cd7889115ec081964680c3e7d25e9db1f7365185f92d0f67714b49a900d9365f",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:42.661012+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "908cee5207d14e5a7c601edef084ff928df908fa3b80017590b6b790a8a9edf8",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:42.825901+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "f385f36fa4f49b6f08f652173bb94430f9fb01c38bd24f9624bf7606168095ff",
+        "source_node": "p3-node-2",
+        "fencing_token": 328,
+        "created_at": "2026-12-20T22:49:42.991618+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.641956+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.642557+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-004",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 329,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-004"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-003",
+        "node": "p3-node-2",
+        "token": 329,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "cfbbaec86eedd08b26b7456c5f1b30396d537599124a8e6b7eca2249c172f1e0",
+        "source_node": "p3-node-1",
+        "fencing_token": 305,
+        "created_at": "2026-12-20T22:49:37.145706+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "180812556f580f08ddc43d80269caefdcc197fa3d471512b13c285dff48afa55",
+        "source_node": "p3-node-1",
+        "fencing_token": 305,
+        "created_at": "2026-12-20T22:49:37.310919+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "95e197214bd8dd042c4b69d6b5daf43167fecd05f907e73ac2c65e51791e8360",
+        "source_node": "p3-node-1",
+        "fencing_token": 305,
+        "created_at": "2026-12-20T22:49:37.475237+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "c781f180241e53cb496ed81ea973684c8a7e2acf7f78376d419e9c0ee96d912f",
+        "source_node": "p3-node-1",
+        "fencing_token": 305,
+        "created_at": "2026-12-20T22:49:37.640272+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "3caa29befa2467f99c120e0811a01ca028576fd65c42d2e7c7a8dd7e4c5f2c16",
+        "source_node": "p3-node-1",
+        "fencing_token": 305,
+        "created_at": "2026-12-20T22:49:37.804574+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "7dc4ab97ec8b099b1af493eb7ee83786944348944501df628fad78a8cfba8b58",
+        "source_node": "p3-node-1",
+        "fencing_token": 305,
+        "created_at": "2026-12-20T22:49:37.96938+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "5a438cf38a7ed7b47b5d30687f2837db7affcabfa3a2da9453a7317a20805f3b",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:40.951823+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "f78f96ef0bf4dda8f85918b8cec7e3d629fe83a1d943afadc760e2ff8eade48e",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:41.11623+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "e454ed31087cad7acbe9fe899530374c8ea13890cb36b07ff342e5329a328e66",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:41.28068+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "9480587cab62af1fce72afdeadfd583ca0e75cf20b616a0cbe69d291fb47aa72",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:41.445692+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "b85ce15702bec38a6e35d0c94f296fb466971e41a7fcb91f46054a75d503b4d4",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:41.609763+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "aae2db8423e980320e72831f7ac88df2ed0528d491226805e0ca7d2f291a9859",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:41.774665+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "a145cee65d47c5f004e1979a97139dc1ee45776b0bd77962623387984b677d83",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:41.939212+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "904c4e2689a3ebc0b0191b9cb62cfacc4a7a2c4880027f893228fcd81b109530",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:42.103072+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "578f2d9290897a36ae6ba7ed420e8b0fa91186300f327c41d63375a5b38c98e0",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:42.268338+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "c0a5352a737919015f523f50d2304d98f759b8aef19c049ca9709421332406a2",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:42.433656+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "8219f3dcecb4f897d8ab7fe2a5fbe393f62cc97e180222cdfcea993d30cd6c40",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:42.599899+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "eedfa0afbc4c216730283e4942fa5f63597ed5551e3b1ded8adf20e61c3b6179",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:42.765829+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "8561ec4594a0a7e0425b74f0fd13e354175f8c181e0a63d32e12f49a51f2f1a3",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:42.930808+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "c820f10b901adead2ce37460af5e176ab14db7bd8e8a5b1ce5d00abc03676610",
+        "source_node": "p3-node-2",
+        "fencing_token": 329,
+        "created_at": "2026-12-20T22:49:43.096966+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.870444+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.871175+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-005",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 330,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-005"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "token": 330,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "da8fbafd6735ecbd2703b39477816aa5d23642f507ad4c729206855e4b5d8802",
+        "source_node": "p3-node-1",
+        "fencing_token": 306,
+        "created_at": "2026-12-20T22:49:37.14674+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "04498b209ab9cd1289c9ca93b2009157d16605b6e013a0a2926d4d437d2e68bb",
+        "source_node": "p3-node-1",
+        "fencing_token": 306,
+        "created_at": "2026-12-20T22:49:37.314306+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "6d37da9bc4d58081fffca4f07fab03ae7f28225c31906c3f9acca15d945037d3",
+        "source_node": "p3-node-1",
+        "fencing_token": 306,
+        "created_at": "2026-12-20T22:49:37.47901+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "cf9235c8b4d7037b428517e8cff8600ad8f7115ab08c174b701f5d66abcd0939",
+        "source_node": "p3-node-1",
+        "fencing_token": 306,
+        "created_at": "2026-12-20T22:49:37.643858+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "9a038db0bf38325ce280077fdf995326c2a179164ef119716e71782ef876f78f",
+        "source_node": "p3-node-1",
+        "fencing_token": 306,
+        "created_at": "2026-12-20T22:49:37.808507+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "4fb23ef762bb33e8c51e98840dec174268d7fe41c3bcb37c077fc006cbd8054e",
+        "source_node": "p3-node-1",
+        "fencing_token": 306,
+        "created_at": "2026-12-20T22:49:37.974211+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "3f45acbdbbe294462728b46c79de814f2b169026e1e5fc77ef847f1a55b2e3da",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:40.953592+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "dbbe4122566de37261b46fa533546c022da844d412dbd2502699b81ac7afa521",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:41.117602+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "a5b77bbbc901074d0770cae140a5fb6f49e322e93804867d794993b4d17d70af",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:41.280671+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "87bb0ab88fc65d8a12b29481460df6e818d856d42015a022c24271f10ac9a115",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:41.445631+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "3e8f4cdb412014e69bf13bfb099858bbd4934dfbf943e02630e6c8c37238a9f2",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:41.611029+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "555907e40fd5da840134d74acd08a403eba814709680afc3a49b6d6c19ee0a85",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:41.77468+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "8d246a9d1d7cf7edfeeebcd8d3eb946dd4d6918de414e5a95521a97d6ca4ca8e",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:41.939666+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "2c826ce59a538114206d53da5915909782e9c16a4893026ad1c3e4c49dcf64d1",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:42.10356+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "3aa6d64e53b777850e5a3a635307a4c3ca77f22d2923bedc1af44e1245b32e39",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:42.268301+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "751fe66c430d12d1113be819053bb7e80186ec5bfa91b8c19cac0eb17fab33c4",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:42.433556+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "3bc27adb17009f80b8902cabc419d70e3859d97060658d888d9cfd35826eef47",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:42.599816+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "822e2bafc76f90f260234e47127a2e21094db2cb71b1caad940d3375b6bea998",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:42.76557+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "0a2473ec3f9dc7f8e28ba1997426a255043353372277776fbbc5212d4af15602",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:42.931108+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "85e203d15761a220d21fce6c2009bb21bef59d7470767bd637befd605d318a1b",
+        "source_node": "p3-node-2",
+        "fencing_token": 330,
+        "created_at": "2026-12-20T22:49:43.096906+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.876193+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.876638+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.715163+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.715629+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-006",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 331,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-006"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-005",
+        "node": "p3-node-2",
+        "token": 331,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "8faec0ccc76c5fa4694eb0c729fe610b854fd57ab80bb4923c25e52fd144b181",
+        "source_node": "p3-node-1",
+        "fencing_token": 307,
+        "created_at": "2026-12-20T22:49:37.146536+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "c37309fb0cd8048a2ab16718bacc21d0003436732f9c5b0fdd3489f1870eda94",
+        "source_node": "p3-node-1",
+        "fencing_token": 307,
+        "created_at": "2026-12-20T22:49:37.314291+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "b2a033b4db61bc7ec1a6eae1367175519fe41644badffb37916f6b2f1bc1d088",
+        "source_node": "p3-node-1",
+        "fencing_token": 307,
+        "created_at": "2026-12-20T22:49:37.479059+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "f47addad653924dedcb841339553482876ac38b1f43aeeedc97010e577164df0",
+        "source_node": "p3-node-1",
+        "fencing_token": 307,
+        "created_at": "2026-12-20T22:49:37.642531+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "f03c9a9d176761d619514566b70eda71b656e605a212c654339b6752f113d6e9",
+        "source_node": "p3-node-1",
+        "fencing_token": 307,
+        "created_at": "2026-12-20T22:49:37.808114+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "60d3f185994c78ab8586f0e3569f7509538a834ff8af0ed61dd5ef4b9d0658f5",
+        "source_node": "p3-node-1",
+        "fencing_token": 307,
+        "created_at": "2026-12-20T22:49:37.974117+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "da8aca9b10dd54d8ee7f27f223198182510012c0eb2417bc01aa312a6a3f74c6",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:40.954775+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "f7f786614ca13b01669b0d028d78d97cf91752db0235885f32c517fe11286c84",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:41.120198+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "29425bf51bb665f16201164571b442262c954810561414f806ab62d129324142",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:41.284606+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "a49979361bb623db6cbd8552a6f00a3d1421c0cf352c01b117c960041428ce08",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:41.44886+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "a2b8497626ae0887a15b1e9c4e76d43db41ea3a581a9af4b2ffba2df28543bde",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:41.6136+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "4aa68662b9b511fa5e3a4b77fcab917197fb580ea884f03274f60f6b2c6b6747",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:41.776656+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "d0e77351dbeb7afafb380acf0038b20c1d32b2cc2af915706e44ab451ebbf78e",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:41.940711+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "be45dd781b25c2227036172a6a8d1ddb33f38a9ea662b9b1a516419119f9a7b1",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:42.104594+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "927cba665de068f13ce42c5f7c80ccd5b487bde806d31f6f7bf11f776e28cfac",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:42.268654+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "2c7ae9090950516ea53b894ec17dc5ff623b00b0fa833619c7222b857895bb91",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:42.433623+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "55494dfbc074b4a939c1bb535096d527fe76f7af12076d6df043f4fef6b16d51",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:42.599947+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "2ffe5f680ba90f66ac204add3ca20d9875144397760020e2c9da333c4c8d1c1c",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:42.765655+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "07dd1e34de3040cb791ff661e4ba110d25040dc56c26d8f75a516216d0c3ca46",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:42.930688+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "800c52baaf0059dfef8bd8e9e682c17ffca139f3d7fa20f0e775265ed7dd5d45",
+        "source_node": "p3-node-2",
+        "fencing_token": 331,
+        "created_at": "2026-12-20T22:49:43.096923+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.881273+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.881608+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.721071+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.721478+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-007",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 332,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-007"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-006",
+        "node": "p3-node-2",
+        "token": 332,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "559fdc3665543364e4f65698e30b86788e171c10cefd68509cf169e23165e722",
+        "source_node": "p3-node-1",
+        "fencing_token": 308,
+        "created_at": "2026-12-20T22:49:37.153092+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "a168835069fa33750b19d42f647bb62dbb2a19b8c1bdecdc7622c7dd9be8ec59",
+        "source_node": "p3-node-1",
+        "fencing_token": 308,
+        "created_at": "2026-12-20T22:49:37.320043+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "4bcbe76052a62971b875bbfeb1d276342705ae1b681869eb3b9383d211825e17",
+        "source_node": "p3-node-1",
+        "fencing_token": 308,
+        "created_at": "2026-12-20T22:49:37.485602+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "238f5af609ba3746b65e51463f83eb296d0b3ed5027032e131c0121781acc2cf",
+        "source_node": "p3-node-1",
+        "fencing_token": 308,
+        "created_at": "2026-12-20T22:49:37.650988+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "c8692a59766a74697193c45c6ff6efdf92817573a8b617c3abee1a6f4b024e95",
+        "source_node": "p3-node-1",
+        "fencing_token": 308,
+        "created_at": "2026-12-20T22:49:37.816716+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "ec296749dbc5f11d7619bb485f7e0d89749d48c494759b99873f9eaf558519fa",
+        "source_node": "p3-node-1",
+        "fencing_token": 308,
+        "created_at": "2026-12-20T22:49:37.982232+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "f748c61e9da50e124060e043945c81bbc35fe4f30d9244d1408e46a7d8e6eea2",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:40.955759+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "782b89205a01a213a8e2ce88bd9fe4261dcbf7c9619b4996fda26bbad32c5ca0",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:41.120497+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "3af9566c7eae1dbb4a7d9e89bbe9ecba270b1cfa62e4402d31a3fd4eb1ba7203",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:41.284584+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "f88fea514b7dcb66135842ad2c8b7f1cece8bff6c439cd6b341ad1e1d59afe6d",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:41.448802+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "6af03b132e59044df33bfbffdab2256707d6b1179ca0b85f846b53c6fd0fd203",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:41.613575+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "671d014ff4dced9666f7127eceb47c6790afc9f6c1ab227c24dca01f8fd6208e",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:41.778585+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "dd6383214a0378e782ea8f0856bd8d0f1d0d89a40188878966e9b4079d043285",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:41.942674+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "eb0c5a702aef4729f1b17ef041bf54fc8e48c941b5313221870f07a415099c3b",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:42.107867+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "48ba399838db1b87ec7c6cd234e41571970b8ae96b3b945032130a3823a032f9",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:42.271874+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "cef9dbff3e5ed4b6c6a90f01bf55c5291c8c1950cac417ee075c5bd7a9936543",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:42.435984+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "06a5cb7565038f00a7bd3bbc874864ac07cf9906332159ffff23a3241e9aff70",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:42.60097+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "c6e2175d91a95b546bae8dc9ab2586143f84d3b4a93ba5b45b926d18b5ad7c97",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:42.766788+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "78bfcfdc88e2acbf835b3f0e30652b82ebc3e95f80fbc669aa52cae5d75ef84a",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:42.932061+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "087ba5152b957c24d786075b5c5167b79f3c6661ef1865a45b8f567951ac4ec1",
+        "source_node": "p3-node-2",
+        "fencing_token": 332,
+        "created_at": "2026-12-20T22:49:43.097043+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.885348+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.885738+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.726205+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.726632+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-008",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 333,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-008"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-007",
+        "node": "p3-node-2",
+        "token": 333,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "5a1d54b2f40d1f22cffef0c8aa5ef953888487b7bc3eb3f0a907af7cd4f0d51a",
+        "source_node": "p3-node-1",
+        "fencing_token": 309,
+        "created_at": "2026-12-20T22:49:37.152978+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "a0d3f30c9ebe4eed3579a0f076001aa6b8833b4825dd437e48d6139f9db9f147",
+        "source_node": "p3-node-1",
+        "fencing_token": 309,
+        "created_at": "2026-12-20T22:49:37.319514+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "45e365635ec8d405d29396a78997ec2fcf7d6b49643fba5339f94788455632b4",
+        "source_node": "p3-node-1",
+        "fencing_token": 309,
+        "created_at": "2026-12-20T22:49:37.485744+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "a17180de72e6162f871e1ec38a5f2f757a0893113c57dff6ae08fe72c2444f94",
+        "source_node": "p3-node-1",
+        "fencing_token": 309,
+        "created_at": "2026-12-20T22:49:37.65073+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "2731d893a8aedb5080ce5f869c929089610d682de0a316808f2d093dbb2851db",
+        "source_node": "p3-node-1",
+        "fencing_token": 309,
+        "created_at": "2026-12-20T22:49:37.81552+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "2b15391fab9308fbd444942fc8f644f3db7736d078f9943924ae7e90b6d3c1ed",
+        "source_node": "p3-node-1",
+        "fencing_token": 309,
+        "created_at": "2026-12-20T22:49:37.98104+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "854b6f45cddaf9e34e37c70d86cfd838f163552f9a34f826da52e2f58edf8972",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:40.954742+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "9dd74a33b7a4d3b46512b21242f5ce790efc007563303aa798601f49d4bca40d",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:41.120177+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "b5656e72c0db20edd49db4eafa9daa8e06223ef604ff781c7c2e1f867f771bbe",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:41.283779+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "59ebb85b858911c8d6719cfffedbc48e1906d05d40e2b2be2058976399a9ec1a",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:41.447983+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "f706a1838c9ed892782553c3c4eabe7ee8ca343e8024d53158bd8008bdb7dc7a",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:41.612663+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "33881037c677879c97cb4d0858c98dc81735a95ed621da11d188a52ca135ed6b",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:41.775572+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "6d18901d58ac86954818b7fc10e8b303925e2db7494b2270d100eb13ccfdf23b",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:41.939557+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "47e61b184ae0922c0cd910d9c78a5d62d2fbd1647d1dde4b333856c926de960d",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:42.104583+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "0e65eae1cefabd048ceeb3b61582953267ce932c455c55873192375f4245ecef",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:42.26871+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "9391237fb8edb2269a6d036679f00a1331a8e71ec4d8cd8d31f40330421522c7",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:42.433609+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "6ca0a4e816d17cba4082894d1e02db44e71145eb6d2be65e3659f4fda80a3015",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:42.599813+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "48d96b781e6aa67089f67345762b950621252f8c01b56a70884e8cba08b71128",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:42.76591+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "c051a5f467706a775f115e797d9083b74f448d54a81bb671b6295cb5266c4c94",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:42.930742+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "f3fbdd2162c40e70b61ae0ceabf4e3a86b6cb3fe6ae7629525bd32ef5f9d0d53",
+        "source_node": "p3-node-2",
+        "fencing_token": 333,
+        "created_at": "2026-12-20T22:49:43.096766+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.889971+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.890387+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.731545+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.731888+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-009",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 334,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-009"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-008",
+        "node": "p3-node-2",
+        "token": 334,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "fe8843977ef5aef448b0513e690668b73ad4dd17873aa4d3373b8c6b3c52ac23",
+        "source_node": "p3-node-1",
+        "fencing_token": 310,
+        "created_at": "2026-12-20T22:49:37.153009+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "794983f4cc01e0289e073c1ab8d5b4a3fe89afe317ebab9be4ea6615740d93b2",
+        "source_node": "p3-node-1",
+        "fencing_token": 310,
+        "created_at": "2026-12-20T22:49:37.319669+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "6d557bcbb2dcc50092f2a2d9c89560bb60b931524476a3f10d4c9ede7b691187",
+        "source_node": "p3-node-1",
+        "fencing_token": 310,
+        "created_at": "2026-12-20T22:49:37.485812+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "51c225b4f64bbc5dcb9a82c46a74e5a2a6cd87a02ea76256defc5fd620b7ae3c",
+        "source_node": "p3-node-1",
+        "fencing_token": 310,
+        "created_at": "2026-12-20T22:49:37.65049+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "8531fa34ac0b7a28c5b9284591f0786e2ea707a1333d187db203d8fb6db3fbc8",
+        "source_node": "p3-node-1",
+        "fencing_token": 310,
+        "created_at": "2026-12-20T22:49:37.815625+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "a3e0a3bd6091e5a7a99324d447e11771ab1fdbefffdbf7c6970d166a3546b1a2",
+        "source_node": "p3-node-1",
+        "fencing_token": 310,
+        "created_at": "2026-12-20T22:49:37.981867+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "289ed846c8e4bea968c655aa1460771712f2ff7f62a75998ce7c5a67d947d701",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:40.956965+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "0222cea15463908736be331b364fe49e42e4428b2d783c988c32d7e0ba6875f3",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:41.122573+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "e8b1e0c90fc5191333120f75a746cfa459e6f79048c5c590e56baeb9513f013c",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:41.287764+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "68722ed4d302319a0dc02f6b20881a84f51d071c19666488864220bf7d02c6b1",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:41.451701+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "a5814e375b57b4a518a2013308b9bb58d0ecc6f3d88e91ed8a782d0d6f1660cb",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:41.616563+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "f0ccebcd736dc96953e87485c59cf1888f34099ec04fcf3f7ccb20a0a3d22f1c",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:41.77978+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "7b3540774a4555e3d97e13d132c6ef50fa8ab99b2c11164fcfabbf6789cbba5f",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:41.944496+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "dada7f19d9a58f500523fb0f5c5bbe4490de8bd39a98d585cddc5547fdff95ac",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:42.109711+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "714b66c69f68fe6e3abe90030d72f169438bf43695d478b4d1f3d80748d54644",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:42.275534+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "1a7b6bb0bb70edcbab88390a879e6ad33e8a4da79bba82b6db0c1e0c2f62b5eb",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:42.439749+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "b13444ab82b7b4a19d1a41a72643afc6eb3defb194113564f38e3ed5a43058de",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:42.604138+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "ff970dbb4ce2e323960fadeefbcbcac50239e86dbb2379ef05d0e7c961ac2dc6",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:42.770129+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "b6d46e312e2e4b130d9127b425f61c002dd7e83baa74ee974f1aabc3c8f5f072",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:42.933507+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "ed5afb20e6fb0eb232c79e708d05e0a4183011349744dfd461084d783535d3f7",
+        "source_node": "p3-node-2",
+        "fencing_token": 334,
+        "created_at": "2026-12-20T22:49:43.098815+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.89493+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.895299+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.736361+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.736759+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-010",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 335,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-010"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-009",
+        "node": "p3-node-2",
+        "token": 335,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "e8f5c4c9d9b6719128d2a4a3ebdf6539de4bf76e3bb4af5146c5d5728841684e",
+        "source_node": "p3-node-1",
+        "fencing_token": 311,
+        "created_at": "2026-12-20T22:49:37.153064+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "3adb91ed1658d3600759f23ff0db89275db415a394e0410828befe7d707a8d1f",
+        "source_node": "p3-node-1",
+        "fencing_token": 311,
+        "created_at": "2026-12-20T22:49:37.319557+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "82320b2e75df5897630d827c66ff348d56dd9c376135eb57b4a7d7bf175db142",
+        "source_node": "p3-node-1",
+        "fencing_token": 311,
+        "created_at": "2026-12-20T22:49:37.48602+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "023c72d28330ee66f0b065f7634a2deb7d6fe9b0430d9bd9ad0bf228a0576f69",
+        "source_node": "p3-node-1",
+        "fencing_token": 311,
+        "created_at": "2026-12-20T22:49:37.650597+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "3f1ac62b655417d10f02cae60141dd1618821a69402f3b9c4a83647ff81c56fa",
+        "source_node": "p3-node-1",
+        "fencing_token": 311,
+        "created_at": "2026-12-20T22:49:37.815671+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "d31ff91de3ee349a203094584c788e127d606e63c0f43d616bda68c32f43bd2e",
+        "source_node": "p3-node-1",
+        "fencing_token": 311,
+        "created_at": "2026-12-20T22:49:37.981833+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "2cac58f3ccee98c60e6b1cdb1bd25f7174b20945000648697efe13cde044c402",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:40.957201+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "447ac540c2b010589e47c2b6c7f95ab2ce053739fd827e99bca303b954eb4511",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:41.122499+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "e540bd3c6f57418a6284546ecfb2290e1f1c453c87ceecbc9f553f9d5343e8ad",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:41.286654+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "6f0388bfd85adbeddd263afc1c9e2460a6a18ba02d496687c96dcf651d86826d",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:41.450683+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "85abd284a60b8badc047f82fa57a27159aa1bc7dc0ba05b7f19bf2a0914f17be",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:41.615666+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "75f38c571152265a1013e4edbc339b334f858ef5002c23c7589659d0887209f1",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:41.779751+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "d62e7fd893a4b3df0e6da37c59c341320258468c0395c4e77ae1278873458fec",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:41.944561+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "c8053f02163b9f8078faecf25188594231db3bf9e81135ab5eb0f91befbde84d",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:42.109773+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "1eb6ace8b86d07122961119e122d2e320ba027f3c5295820213f920ebdb09ec8",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:42.275439+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "eea7434c42d6a14a337a306400438312396dc2acccb2161e44afb62ca10d058f",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:42.439588+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "6edffc52683575a55bb77d25cc51e044cc5b8052a56638fda9b82dffd712b43b",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:42.604167+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "781470481c6c53957db5991c40041cb6fcb007767ce41973ef3dd596cc57a284",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:42.77053+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "fdf1180ac3b0b2ee138a95d8cdf4d8dc85bb123f85e5eecd0e0152b607538b88",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:42.935146+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "64dceaeedf5f3896782e1cfcdf6205fb746e329cea59b2897d759a2294fa78a8",
+        "source_node": "p3-node-2",
+        "fencing_token": 335,
+        "created_at": "2026-12-20T22:49:43.098742+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.900049+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.90065+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.740853+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.741242+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-011",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 336,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-011"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-010",
+        "node": "p3-node-2",
+        "token": 336,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "b3be9be648694c84a9c4f59a5643dacf17d90d78c3d9ff1966e613bc52ab674b",
+        "source_node": "p3-node-1",
+        "fencing_token": 312,
+        "created_at": "2026-12-20T22:49:37.153028+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "c74c5cd46ecebc64435027a812596f91d3ebfd5f3be95a4b14e729bc90413266",
+        "source_node": "p3-node-1",
+        "fencing_token": 312,
+        "created_at": "2026-12-20T22:49:37.319357+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "fafeddc09d51591b6243bd63625ea926e382b31719738dd4e3248316d638d2b4",
+        "source_node": "p3-node-1",
+        "fencing_token": 312,
+        "created_at": "2026-12-20T22:49:37.485108+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "32602bedc19ff637c239eb20a787c4103b16c38a3aedd8f65154c8f3f2063546",
+        "source_node": "p3-node-1",
+        "fencing_token": 312,
+        "created_at": "2026-12-20T22:49:37.649951+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "b0789aea930464d924535b7cce948c9dd8e41c7faea0b80eb53ab0046bdeba19",
+        "source_node": "p3-node-1",
+        "fencing_token": 312,
+        "created_at": "2026-12-20T22:49:37.815027+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "7eba2990e98a854979c3bf30b677342e3bae7f1e48fd82544ff4cc4798edd8df",
+        "source_node": "p3-node-1",
+        "fencing_token": 312,
+        "created_at": "2026-12-20T22:49:37.980755+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "8f7e6fc250cbe6689a2208c7b17f8794d138b52c3ef8be46a3849fc216e6df1d",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:40.957274+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "36317960c476aeb8f98d670c0b8e2924ed2a106ad6364912296dc8d0c7db54dd",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:41.124046+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "815408ae43e7d605808c655eb98872b62caff6d453fc73ca4cd4673b56c575da",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:41.288918+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "000f33d837f02605bf3429265c8f49ddded7e4f3053542360f113918258110ce",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:41.454249+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "73f59a2117777b306035190061ed02c789652675ecaf4e28a247fef4f8c975aa",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:41.637803+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "b9f9c32ad91c3d9c50eee556fe27b7f87cd4046ba0336c97185ab21a07be5493",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:41.80263+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "f06584e9b6d05362bb9bdc5f9382cf5e6bc8bb720bae3904f9c3d8fe87a9b098",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:41.967417+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "21091fda9bd541e0e66ae077e70f7111e7052ec995894ccdfa3e5230cc855e96",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:42.13307+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "1db2af787b0b10b6a24cbf8c474629a9037e2fe3f5f85f5fdf76a0732a80bdcd",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:42.297736+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "dbf95f1c2c8b0c05d42c72a2b2d3df134af460b04c9f16cbe337c8df43b71ed2",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:42.462943+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "f5d94aa8c18be9ccffc2394738b54e8652f49b715a607362566a901326fe1b0b",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:42.628969+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "82a41b2fa5f9ee4f5aeebf8871af9617c9446e7f1ec5ccadad72e09a07ed6629",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:42.792629+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "aedf8081e3fffa027f4ee272e3a4bbb72e96525f98425c1ba169612ef79ac0c5",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:42.958571+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "d0c0eadaa0d205ab33ddfef7e1dae39e5404313903622c00793f6fbba16467db",
+        "source_node": "p3-node-2",
+        "fencing_token": 336,
+        "created_at": "2026-12-20T22:49:43.124178+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.904987+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.905548+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.746144+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.746544+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-012",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 337,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-012"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-011",
+        "node": "p3-node-2",
+        "token": 337,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "69282206d752353342a922bda0eb0af5d9d3effffdd7fb6df02554fa26296576",
+        "source_node": "p3-node-1",
+        "fencing_token": 313,
+        "created_at": "2026-12-20T22:49:37.153847+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "7ffb17666d5216f4b945cafe6e7360ccd47931aaefa8bab7992bcf0b1c075df1",
+        "source_node": "p3-node-1",
+        "fencing_token": 313,
+        "created_at": "2026-12-20T22:49:37.319633+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "a49e5f8a8295294887952e2990037111a0aef47ecc5ae6d693d3d152c775b937",
+        "source_node": "p3-node-1",
+        "fencing_token": 313,
+        "created_at": "2026-12-20T22:49:37.485481+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "b72a617b95863a30072f6e11b2223aea2d42ee24ae127e01b48853d12d557b7a",
+        "source_node": "p3-node-1",
+        "fencing_token": 313,
+        "created_at": "2026-12-20T22:49:37.650557+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "da64cd0d82b87bc15d02ef695a05de8a191f727a964a46a4a3bf01f1a997cda6",
+        "source_node": "p3-node-1",
+        "fencing_token": 313,
+        "created_at": "2026-12-20T22:49:37.816592+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "c3b4e248a194d89ef63959fa7ee5be3629335afbe4eee5d08320712b4685055c",
+        "source_node": "p3-node-1",
+        "fencing_token": 313,
+        "created_at": "2026-12-20T22:49:37.981613+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "95c50dbcf8a634ee2a7863db61b9c5eaf843c57420c7f8ecceaa1cc113ed435e",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:40.95709+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "48ec039cb6baa77c255651ceb3f66bc523715feda1aef79157befba39fc42815",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:41.12382+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "5f5049e21217db287a2fcca683ba185a1053379e654e0666a845003fb7572352",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:41.28877+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "a7dcccb5849927080e9343f6417c256e507cb537345ce35f5cd38c98557a8b68",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:41.453426+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "0d21828d58476bb1fff1b9b2f31172822d39597be1d4342f6ad65600d1f85b20",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:41.637779+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "7c3a90e8537cee99c6bac52efc78732b8d417a2df7787b028760507586d3d2e7",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:41.802811+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "7d9288c2eae4d76fd296af8abf0f8314116b75f7525b037b63cbf98a8717d53d",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:41.968102+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "048600edfe13fd3caaab3e17b2acf9ce7041f0e07edde6b11dd5a645f7f6029d",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:42.132966+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "66333709736546a374f50fb5d94071dc8e119632a3eef8a9f2aa804fd284d0d0",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:42.29769+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "dbe1b05d9aaa8a4c81f5fb0e1ebb398f7a3978d9011b34324ca05a28ba4c4753",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:42.4631+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "526b51bcfd8ccfccad251ed53722093a18b76bcc9f0837610516bf9569038bfe",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:42.628965+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "7cdeae668c46232552f57ecf27706583a15b8d1a15eb2ce3b1cbfade6a5c2d17",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:42.794023+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "8dd155df88dbdcdc79a92650a43a7631ce00ae33e6c59e224b0a7d0b752d7c16",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:42.959994+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "0d334eb36f13050565bb83b818b79f5ce2e6e82a279266cd86111d81da48342b",
+        "source_node": "p3-node-2",
+        "fencing_token": 337,
+        "created_at": "2026-12-20T22:49:43.124803+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.911176+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.911881+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.750756+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.751224+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-013",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 338,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-013"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-012",
+        "node": "p3-node-2",
+        "token": 338,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "2c88cbcef9e569d3bdbee2568d9d7f7fcb5432a9af1dd1caa1c2fe40c4c181d1",
+        "source_node": "p3-node-1",
+        "fencing_token": 314,
+        "created_at": "2026-12-20T22:49:37.155826+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "d0ddfbc453015fc5cb3c1971216c4eaaedfcd2a1cb4713e25b1a22b2d3a0973b",
+        "source_node": "p3-node-1",
+        "fencing_token": 314,
+        "created_at": "2026-12-20T22:49:37.322719+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "729269a9f761b9270c66f070f759ec780a130c185bc1a6e7535f5ed1bbe3ec70",
+        "source_node": "p3-node-1",
+        "fencing_token": 314,
+        "created_at": "2026-12-20T22:49:37.488665+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "225a8e65821419bbc29df87aa2c226b91c52481e43e49c4d3eaf1ee97f411a4d",
+        "source_node": "p3-node-1",
+        "fencing_token": 314,
+        "created_at": "2026-12-20T22:49:37.652574+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "4b072ba9a096894cd684bb2e2081e024523bb9cfe048811356a8227332e141c8",
+        "source_node": "p3-node-1",
+        "fencing_token": 314,
+        "created_at": "2026-12-20T22:49:37.817645+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "ae249ecd9cb3d12757f0f39d77ccb42ae42b5fc77c0f080646c6f30babdbcd77",
+        "source_node": "p3-node-1",
+        "fencing_token": 314,
+        "created_at": "2026-12-20T22:49:37.983371+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "9a13956693f32b459df29ad75a51a8d5ac4654fcef8d243a48b354f5fe49936c",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:40.957281+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "9a3152dac32330bb185b2ebf4b27640e66eea2173e792a67af24f4d9670fa9fc",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:41.123889+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "bbaf8e51d888b392905d32e2a904864852e9ef6cafe8c090a61252f0049dd046",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:41.288793+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "46a06d982747ef906b78a4618f7dae1eb629a5af08c872c4acc5b8c309e04b17",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:41.454194+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "f5f125f376154bebcd8ea40997d03f94d3ff81b4c5604f612102b9145f81c933",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:41.637821+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "09272fdb3b6564d5c8104229ca91d34a357204ebf58fe3c54e1f2e58bfadbc8b",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:41.80259+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "cb8f67a24bbe1bf8064ceb657c56ec75f1deb49ddf8bf3358c6b227ef6509bf8",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:41.967245+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "65da5410dba121131efa048e1d91006d310b9d48a450e51cf4c3dc4e43ca3d4c",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:42.132049+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "9f98e69dffd9368b344086d18becb42a1b411b3bc3f7d7b9047e29f46126298d",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:42.296743+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "7e50895762f39b6cbc7183cbbb81efcd89bf58da0f980c30a5d58c95657ebe5b",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:42.462946+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "10f807096690d25f82ff837c1bdfcf3143c2b243fee3de8e30819a0e90098046",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:42.628766+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "1327a8671018c3b37799b0c6b80bbdfb38065a50bb7da8f57cc1a53d152c2a57",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:42.794186+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "e001b9070a3a3fdb29af822b886d3e9e175103f15f32266b67c3860aba94c049",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:42.958555+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "5ac007f3338a37c1292f4bce4f7ae792da79035e2d37c280136d66b3cd08a1ef",
+        "source_node": "p3-node-2",
+        "fencing_token": 338,
+        "created_at": "2026-12-20T22:49:43.124162+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.916692+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.917219+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.755327+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.75579+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-014",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 339,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-014"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-013",
+        "node": "p3-node-2",
+        "token": 339,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "53edb952f1090faba80745de33b4dfed9a12aeee222e31080dea0a84d88babb1",
+        "source_node": "p3-node-1",
+        "fencing_token": 315,
+        "created_at": "2026-12-20T22:49:37.156593+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "562f55078846d0b740b53ed2fddd784442df9e6e998414d482417580b585b948",
+        "source_node": "p3-node-1",
+        "fencing_token": 315,
+        "created_at": "2026-12-20T22:49:37.322666+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "c8d4042c3938b369565f615856e6fc3ace7e3e490db06cf6c63c12dcaf79dd30",
+        "source_node": "p3-node-1",
+        "fencing_token": 315,
+        "created_at": "2026-12-20T22:49:37.487404+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "10df51ce345ab7d670a61269633ae705131f3bb995e3d9919b972c8f4eeceabf",
+        "source_node": "p3-node-1",
+        "fencing_token": 315,
+        "created_at": "2026-12-20T22:49:37.651482+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "70480b99efae84dd62726e696f8b0b19d676078f2a0023742f8ad02aefda4429",
+        "source_node": "p3-node-1",
+        "fencing_token": 315,
+        "created_at": "2026-12-20T22:49:37.816633+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "af38ce9c524064c4b4663fd1ee7d77f436e31bd5249b75731385bd1fc04cf4a8",
+        "source_node": "p3-node-1",
+        "fencing_token": 315,
+        "created_at": "2026-12-20T22:49:37.980856+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "1594ec553eeb0c6a412faced7ef483a576c17f13423d5c8b8bda7b822de9d1b9",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:40.956851+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "d74c6ef3ccabfef9bebfa7128d16de43e4d264bfac5883a7b545754e97e72618",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:41.12147+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "fbff8af23ec8ce52c1edb29c208c7461fd19c125e1595edac8e7dad8d1dbdda0",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:41.285447+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "447c1f451ee891bb44e0df41e07f9bf3feee2ae89c49c18c5abc5f5622920761",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:41.449813+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "d86f17f6678c28f4f543095918c9dbe3ed0e6a28a83d4e32f08db1b6647506ce",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:41.614639+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "b78eeb217d5448d5ff31e31465040549cebd9018d4c818238c78c21ff4c9a926",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:41.778811+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "a0974545c08d843ffaa619230db566663515adc34d38072adbebdd38605a04b7",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:41.944034+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "489f032ca1c9e619a81d5dfb7ddb2107bc161a3c6531e472eb9aac78f9749d5d",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:42.10963+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "872878b3aa695e1c33e7f9d7b8a54103e42f0a75508b44934fc83a804c558b74",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:42.274644+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "afca0bd02d003b01d40fd30775c90315d6f29a03bb0d85efe22c0a10ab91d264",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:42.438579+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "ae9b0677a0fc1b688973ec20082582058cbf2550639ef252670793a770543cd7",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:42.603191+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "da7cf45ac00466ee3b7a6b9f26266dbadecfd860f027717b327e81523a58bdad",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:42.769511+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "e29101a6ac12a4efd9f4bc48b70d77e2730018b16a529acee9035416c6c2b8f5",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:42.93368+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "7b9bf152be2c31926350d44afcd4d4de9a19c69542f08ffbfae8f3d97e6e000c",
+        "source_node": "p3-node-2",
+        "fencing_token": 339,
+        "created_at": "2026-12-20T22:49:43.097645+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.921287+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.921623+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.760119+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.760745+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-015",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 340,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-015"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-014",
+        "node": "p3-node-2",
+        "token": 340,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "363827a55af29b5dc1b6a29d17e8a4bcaaadcb6453f9ecce73823cf9f61d9b2f",
+        "source_node": "p3-node-1",
+        "fencing_token": 316,
+        "created_at": "2026-12-20T22:49:37.158388+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "97c3364f036b0506c6cddef5293561720fddfcb14e95cd5c6081b3889fd71fdf",
+        "source_node": "p3-node-1",
+        "fencing_token": 316,
+        "created_at": "2026-12-20T22:49:37.325247+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "7064774b0e3bcae9bc91c009b955c147c9b4875f38c5f68df671d060febc2646",
+        "source_node": "p3-node-1",
+        "fencing_token": 316,
+        "created_at": "2026-12-20T22:49:37.490546+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "ead389e2164cceac5609bb6b1e5fe407cfe5d421f9a80884e4acf3693c8929cf",
+        "source_node": "p3-node-1",
+        "fencing_token": 316,
+        "created_at": "2026-12-20T22:49:37.655813+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "9886b14734deeebe7eda48cc84ba36047502310c068cf57d2a9be63177e3cd43",
+        "source_node": "p3-node-1",
+        "fencing_token": 316,
+        "created_at": "2026-12-20T22:49:37.820737+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "a48a9b1f724e86dbfd9bc22a1cb19e40ee72a6f116c9eca60a775445dbc5482b",
+        "source_node": "p3-node-1",
+        "fencing_token": 316,
+        "created_at": "2026-12-20T22:49:37.987178+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "c90733bc8604565ab00a2dec797c5abdb4a4421f69f90ef0312633b354c5e702",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:40.958219+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "500601358d6524ecdb844cb0256082815e4aa5712c9c2a4bab2a8be0af33defa",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:41.124154+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "c833e7b7ad32888dc3552344545171b8aaa7eca8f9b884043c500f8db64ec87d",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:41.288684+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "f45e7635b7cbf94d93c0361f5651af053a090a553d3d1dc3fc016df473ad0749",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:41.454131+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "b64710c337525cb809f433b84acbc4d5de3d81a33213b9e5ffb057cfbfe2683a",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:41.637963+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "a012818b2f945950e4a4de4b3064c45cdb4b7f93b6c4c702b71e08c612e8e91d",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:41.802815+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "d491345661f8257dd21452d612fb04824ced9ceed0e3d58976b6017b1a6a80f6",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:41.967334+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "f489feb3d42c36acaeab5431e1ed31a2439ba29ad20ac4a597c7d281a778ffa5",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:42.132926+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "7b8d70923d0bf580846e48a3cbc1a37873d4e814c83a6cfd6dbed2583d4169d0",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:42.296678+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "9f36978a079ab62585893a45889963cacb369bd36d4880988ceafc930f00a719",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:42.462965+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "da8f80e4cf3cf35216da0b36f183d7f9b09841fb8eb492d08d7f2f4a645e020a",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:42.628979+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "d83c5be95e1bb96308474ee95bf60deef35bd0736a36e575ef835e7bd370f5fa",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:42.794278+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "b5b54dc83b41d7f0cfdf829eb14e5f34f3695037b024ee43da2d22445f195006",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:42.959967+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "3eac0ab90dc16fc15cbb583cf65f17a45c40418fd928768ba40e6e9cf95542c6",
+        "source_node": "p3-node-2",
+        "fencing_token": 340,
+        "created_at": "2026-12-20T22:49:43.124938+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.926783+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.927184+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.76498+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.765324+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-016",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 341,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-016"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-015",
+        "node": "p3-node-2",
+        "token": 341,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "7106fd07e13996c050491ca88b08cc1b53261994ebb8553239447a21a5b0258a",
+        "source_node": "p3-node-1",
+        "fencing_token": 317,
+        "created_at": "2026-12-20T22:49:37.159003+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "edaa0faa945c2318c59d4cda149411884931e9614592170527d4b4925a9a68e2",
+        "source_node": "p3-node-1",
+        "fencing_token": 317,
+        "created_at": "2026-12-20T22:49:37.325982+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "9f2e020b251a18f1a50a6f586b76782785f4f7e29f6e4d0711c12cab8eabe19a",
+        "source_node": "p3-node-1",
+        "fencing_token": 317,
+        "created_at": "2026-12-20T22:49:37.492014+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "58de5850a2c2537de358af642d7a7b49a82bb4a5f971830b8ad1adba6f7a8de8",
+        "source_node": "p3-node-1",
+        "fencing_token": 317,
+        "created_at": "2026-12-20T22:49:37.657718+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "adbac5850dba4a8582b2a205c71512ac4608949a0672be1ffdd77f4cff908917",
+        "source_node": "p3-node-1",
+        "fencing_token": 317,
+        "created_at": "2026-12-20T22:49:37.82281+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "70fb95a016348d7c385caae18a3212c25305f78a5ccaa747bee1c400403c056a",
+        "source_node": "p3-node-1",
+        "fencing_token": 317,
+        "created_at": "2026-12-20T22:49:37.988181+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "4acb6fc8022dbefefb12b2321eb076f5aecad8115fdbc159575e4efccc3c027f",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:40.958301+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "70958bce3fe049fae8c55925fd95430b5079257eb26d490132c2fc456af6c45d",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:41.12418+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "a14dc3467b4bc1913097d6adb7fa2fcd8293477249e78be14de1aceb5ceb79d9",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:41.289538+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "c884ed34651c52d3feec6b73149582d9c5dba9375f9bf7e9405c461cb408ddfe",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:41.453916+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "127c126d96ca8df57b19938719529157d0b2d5b2c1aab7ddb0e2c2074a8b3a86",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:41.63792+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "2d424ca780152d159187c0c9cedae7d543bc4a3618e41a92896f3be1cfdd1522",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:41.802747+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "a73418e3492060c2960015971f471fd0322169452ec7a442c2fe70e501e00d30",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:41.967358+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "b734bca4d4c8cf073ea62aab4e4408b6e8cabe42678df3ef81a6a1c8601b17b6",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:42.133043+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "d32e571d46167de0a59b1df0c059f141cf8206e67e6716ad040c41df6a31cc48",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:42.298088+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "8779a55983454b79a801de3c1c59f3869cece41801cfe29e485b8d40c5f4fd7b",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:42.46317+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "07925b557d3d4d635e46435dfbe761b571960aeb5001589db7fb6e80e7a4f287",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:42.628784+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "98727c03729b6e3ea07b9eab40fbdf23c5ddb4baba38b97dc9e7bb9810752f31",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:42.794563+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "b24a3e0e5c531158e5fbf862fa3beee99cc7e12f9309a324d9f15f9452e2ae58",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:42.96008+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "b84f7937f65d3cab5da996075cc061427df737ed9ddfb31d8c085a0f231716dc",
+        "source_node": "p3-node-2",
+        "fencing_token": 341,
+        "created_at": "2026-12-20T22:49:43.12488+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.932067+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.932529+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.769354+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.769663+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-017",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 342,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-017"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-016",
+        "node": "p3-node-2",
+        "token": 342,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "bb8c2871132bf40ca9e1d07c0c69419f32a08d56f9b7697ed2ce552bca5c7f12",
+        "source_node": "p3-node-1",
+        "fencing_token": 318,
+        "created_at": "2026-12-20T22:49:37.158483+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "ec446a87bd306ce9b0be13d834fba0de25ce8b4835fbcab62c5fa0f40f4dcca4",
+        "source_node": "p3-node-1",
+        "fencing_token": 318,
+        "created_at": "2026-12-20T22:49:37.326211+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "95fdecd335c4f898732a0126508e03f3572397114ecea68d357c13e1a54ca312",
+        "source_node": "p3-node-1",
+        "fencing_token": 318,
+        "created_at": "2026-12-20T22:49:37.491991+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "866fa17a68b2951fba27cbdf6798b43ea210e5ac654342e727f99d66ae0c12f9",
+        "source_node": "p3-node-1",
+        "fencing_token": 318,
+        "created_at": "2026-12-20T22:49:37.65768+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "fc732c3aca62e67f101d8df96ab47096f4bd8ffb5996c952fdfa5de529d209bd",
+        "source_node": "p3-node-1",
+        "fencing_token": 318,
+        "created_at": "2026-12-20T22:49:37.822755+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "1352d37374cf24387c41e7459474954b3153d64b64547b5979d06344eeb1491f",
+        "source_node": "p3-node-1",
+        "fencing_token": 318,
+        "created_at": "2026-12-20T22:49:37.989321+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "96373bae5165a5cbc30ef3cf393dc591d5c11e032103a16e7dcefe0be8dfe30c",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:40.960866+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "a747be16f2fe030a88d1143df888c39f0ea774aa1f3f301ad7b0cf072caa1418",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:41.124768+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "4af9eebff900d27d9fae6bcdbe8b5065b413d497609c39b0de4d9efb2acdbd73",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:41.288809+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "9901e0cc08d6eb894c991ea5eae277f2993efd38de1a69e679c8b78de3a01193",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:41.453339+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "f55a452bbd96a7d8658140484da5093849ded11c1c67f5a73a8d5fabe26631ca",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:41.637952+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "42333556c8c31deb052c93756653f9fa2d811e1433fd82c6e36999da8aeb653f",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:41.802706+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "a1639408fb2f793b6b2f2ba1f2e49063aadcd90761456528bf457eb4f671a04e",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:41.967447+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "bb987d01d91da519517c898409b7b1c8439049b87a7331707fc5939681f071bd",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:42.132942+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "9c5cbb8de4288a257a5adbc2cfd7191fa5fa6afcd1fc8edf2fed8933788f666a",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:42.297809+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "b50dceaaca7eedc112a788486f8c2cf8baf3ddfa094da02a9f04d58b16dfc60b",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:42.463074+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "70797fac1795a25ee5710ca82fba3b94fa6f9c7016bcbfaddf17b83f56240bd8",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:42.628891+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "a282260c25f3fcbbfbafa3c5700e71a1cb3ed2b99a37e72db77b954af93d69c3",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:42.794407+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "bd1ccc176c5f6efdeaaf44b9dd3f914e4f45e05cfe78816e9b15617940879107",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:42.960302+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "8797abacc07555801c625f1ef3b649ba659b2eb1af8a21f2ed7a6ad6d956336e",
+        "source_node": "p3-node-2",
+        "fencing_token": 342,
+        "created_at": "2026-12-20T22:49:43.124871+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.938892+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.939827+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.773844+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.774306+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-018",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 343,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-018"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-017",
+        "node": "p3-node-2",
+        "token": 343,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "575b753b7ba4a2b0f860ccdf1128a28c0d003dfe0b88ae42c24f0a1b09450e1a",
+        "source_node": "p3-node-1",
+        "fencing_token": 319,
+        "created_at": "2026-12-20T22:49:37.158463+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "89b3a8abc597d7e2957a31443dd4a00f199a30ba512cffdf4a464bb4cadf9245",
+        "source_node": "p3-node-1",
+        "fencing_token": 319,
+        "created_at": "2026-12-20T22:49:37.325559+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "522f9dc82902d4c8611492e2f5cf24ac130cb3598f55fa3bf5d6a5788763ac9d",
+        "source_node": "p3-node-1",
+        "fencing_token": 319,
+        "created_at": "2026-12-20T22:49:37.490591+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "3a64a3a75690cb4ce616354da2f9f78098611d2dcff1541b2973426563610460",
+        "source_node": "p3-node-1",
+        "fencing_token": 319,
+        "created_at": "2026-12-20T22:49:37.656319+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "b6d5accd4f84235713a7770f8448f169d9f8d935925998339b9cccc4932023dc",
+        "source_node": "p3-node-1",
+        "fencing_token": 319,
+        "created_at": "2026-12-20T22:49:37.820712+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "33afe7d687bb8a4bb9b939fe6d7f35736e7877f0322c86f457209aa189e8934a",
+        "source_node": "p3-node-1",
+        "fencing_token": 319,
+        "created_at": "2026-12-20T22:49:37.986422+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "b07776211ab93f341fa44317b2df885f5a58063ac2d4688006c8fe22818341e3",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:40.959476+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "21cbc902577c535d693ceb43fc6e433cbc44da5ca103cc30ecf2e76ac459e07c",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:41.124185+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "1c429d04c308f7e7051eacafe7cf5f4c3d16a128f3275fb6cbeaf46553e2cee8",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:41.288876+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "c1957f52baf9657b03388abdc5a252b91eca7b6894ca5db75476389f1d64bcfc",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:41.453178+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "daf4c309aff235149c7fa38f6e79fb37a5c94cb27107f182c798d7b87d7ee664",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:41.637736+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "f712dcf97a9e9e683cdbab53e35a807fb82a3847eefa7739e41385129d4ee2f6",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:41.802897+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "1281bf4c10d9f4c3eebde72da65dcb787df8f127291dd89576b12d2f54a7999f",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:41.967354+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "c77af026c9f8e5d753df0172d17a0d2803599bc4115d5396e9160d552a91e62b",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:42.132983+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "d62680f293b0905c029ed5c055ed1387914958f5ccd5800721ee1e2fa4b568b4",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:42.297994+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "c1184462a1b68d5d19c0485444212293f9c321e779b11e5a14ce2bb1c3dd652d",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:42.462956+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "6c390cf6e82e4f31beb8b50199553f1321f8358c65604968d941861b69494403",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:42.628937+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "285989d429af25f41e1877a0b321d4ffb02d4d9eddef0d10960f3cf49a2b045b",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:42.794436+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "405a07f5c2e6477cb96d84f00c6890d96bdee12f69fbc857738be84ac36d65fc",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:42.959957+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "91c0e3d09a214f1007713a1ac8e203abd6bcb7db4c177393bd26e2cf5f913189",
+        "source_node": "p3-node-2",
+        "fencing_token": 343,
+        "created_at": "2026-12-20T22:49:43.124732+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.94558+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.94605+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.779085+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.779444+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-019",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 344,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-019"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-018",
+        "node": "p3-node-2",
+        "token": 344,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "6ea49511b2aff85d1bb92a0e109a4bbcbe30c3dc710acee3c186286897f7fd56",
+        "source_node": "p3-node-1",
+        "fencing_token": 320,
+        "created_at": "2026-12-20T22:49:37.160449+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "75d2bd90683d59f1b1e8bae818842905e07f7fee323e2e5d86f1cca1bd7850d4",
+        "source_node": "p3-node-1",
+        "fencing_token": 320,
+        "created_at": "2026-12-20T22:49:37.325624+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "2e2531f229d7a8d206eca506b3e4332ed68e5ee9c9f1ad2c85bf8c24f808e841",
+        "source_node": "p3-node-1",
+        "fencing_token": 320,
+        "created_at": "2026-12-20T22:49:37.491933+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "47825880af9419de687e68f61c713931764fcb0fd7dc90cfa1544ea5007f80ea",
+        "source_node": "p3-node-1",
+        "fencing_token": 320,
+        "created_at": "2026-12-20T22:49:37.657767+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "faa44639bf319638a004e304878156f5917051a945f7c757c9035682ec81f098",
+        "source_node": "p3-node-1",
+        "fencing_token": 320,
+        "created_at": "2026-12-20T22:49:37.822914+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "d35f8f764f26ac8fee2b3892cca5ad46a71e1d2367af7119a50298a32ed6a593",
+        "source_node": "p3-node-1",
+        "fencing_token": 320,
+        "created_at": "2026-12-20T22:49:37.989832+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "44a5f7cf41de26d57969d303f578f2fbc63118d35d90d2370fec86de2fb39603",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:41.058355+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "ea535c3b05a5a579ba4116de7d5b5b7e2d2a793be2ce6f9764d87ed52870025e",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:41.22318+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "80b192578d57f1f4e07a076dcba5460f7140511e90467f3f2893a8c5fccf40b2",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:41.387738+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "ef84b3914f9331d51ce4bea021b3f95c512e5452cff8e7b954ad99e5181ec7e1",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:41.552149+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "36673e927ab789a18833b3244ffd1136facd1b282d8dfd988adec19dd3fd5d25",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:41.717782+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "072ddcbc41499814ea4c5f9f309c7c62c46e96546b691e25c1f407513972f0c7",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:41.882858+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "15faeb1a361a9b7461cfea47c7e52f6c35c8f16daf89977ecbf8c981dd2f6957",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:42.047464+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "e2f2aaabf6b0b5068e9868aabdaf9f1e66a44ae44fa78b01716ce0dc46fbcf12",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:42.212458+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "89384a1e4a81050cc87e2fe0ddc3b016cc868743db9451741dece97bab8e4324",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:42.377833+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "c1333fbe5c84484b39dfe22bbf36a5a6004a731e376cfbb868fbb6048c8075b2",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:42.542576+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "cf0b8ff4889cc049e9846c9e58343a61e3a5519dbf7f57a2c69067783ac0110b",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:42.70867+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "623555be2b09e4e0949919f9f4d20fa52c0fa9ab7c1b7ca3cfaa8091374b50b6",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:42.873336+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "255b60ea12fc65a7088f88588aef61d7c3fe0c57f1fe4c082f6b064cfca9bb3e",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:43.038225+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "fb52f23b03da00a02f59c854e96ebef66916dc5a9f373c0a824893c56d4dbb67",
+        "source_node": "p3-node-2",
+        "fencing_token": 344,
+        "created_at": "2026-12-20T22:49:43.203573+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.953661+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.95441+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.784504+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.784866+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-020",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 345,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-020"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-019",
+        "node": "p3-node-2",
+        "token": 345,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "9e3971469ea50364a87aeacc098e557872f5646a18de23f58aba9e7f36c477df",
+        "source_node": "p3-node-1",
+        "fencing_token": 321,
+        "created_at": "2026-12-20T22:49:37.161786+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "112f8e6fa08c6e1178c389804b6726609b74534798a34722d7273369686e9100",
+        "source_node": "p3-node-1",
+        "fencing_token": 321,
+        "created_at": "2026-12-20T22:49:37.326707+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "f391295ea4ff89b93c7c3c93fdd12fa43d4e023c60f21dcbbbfaeae2e6d41365",
+        "source_node": "p3-node-1",
+        "fencing_token": 321,
+        "created_at": "2026-12-20T22:49:37.49302+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "f40bed42fc9784281527c9b1d315a1a54e097209e97ddf234b29fbc7d192100a",
+        "source_node": "p3-node-1",
+        "fencing_token": 321,
+        "created_at": "2026-12-20T22:49:37.658463+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "5a33d6684a862ab0f3b1049d0da8716a9b979a71fa2a85570b35d9acd1e7a367",
+        "source_node": "p3-node-1",
+        "fencing_token": 321,
+        "created_at": "2026-12-20T22:49:37.823853+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "2c855a2a612eac604f804022f49d4584cb32383e285bac3832130ae66e0d5b4f",
+        "source_node": "p3-node-1",
+        "fencing_token": 321,
+        "created_at": "2026-12-20T22:49:37.99007+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "672c6f4c012f2844e6ab5b7c78d8b8c4098041a1c9ff1deed779abb288fbfae8",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:41.058575+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "3d6e1e726983c510c2457537255ba13796a274c4b139a634cde87a3952b3ebce",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:41.223176+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "00ade3877042a84e6e82540c3932f24be6b2b1dbe6ea2db3469c083dd1f79f9b",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:41.387126+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "7668c87a6883bb8cee00894859d9f549c378ddcf1c459561c6cfed86a02cc359",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:41.552155+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "7e99bc68e2f9ca0f473de1c3bd2996adca925193b3305dbe282ed5f5bbb6aaba",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:41.717824+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "d78b2b99a0d516632922d1dbd0f731a9bf8cd9df1593ee87087e7a35c7a05d4e",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:41.882967+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "ff679c25a992ada3ba58857a5d8487518ff661d9b9ea4731ccde91f81cf3d4b0",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:42.047832+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "731c48d3a4814e45eb51d9f676e05ea99041dc1c3c40474a7e73716ab80cfab0",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:42.212709+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "7a16db9fac20a1affcbe23c708b3f75fa9455cd6cc9ccec2157d2bb8e1f9c7b4",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:42.377813+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "7c713d8b48ce33d703e233ff20a96cfc702e3f40f302acc8e5782dad73d04b26",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:42.54276+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "6a98f96a184a945a2c5ee6b9fff34f37de8b0af5892834502a1ebeda2f372802",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:42.708801+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "f4dd1972e23aadd8d4042d90f76aff4e8048dadd2d453ccd911ca73fcc2ed8a1",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:42.87376+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "2688bbc70ce2969dfda51c39ba3d2860b6b6da50c9fe92ab1119731c59e07484",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:43.038208+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "6a15738dae8505f385b3a34338856ccc9699f897ea5ac327d6082a681e761eec",
+        "source_node": "p3-node-2",
+        "fencing_token": 345,
+        "created_at": "2026-12-20T22:49:43.202927+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.958673+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.959169+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.792189+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.793103+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-021",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 346,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-021"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-020",
+        "node": "p3-node-2",
+        "token": 346,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "b49dd65e88e73c6b3b855d90a3c88a76f84877ec9594ad105fd6cf3e89adba92",
+        "source_node": "p3-node-1",
+        "fencing_token": 322,
+        "created_at": "2026-12-20T22:49:37.162206+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "f9156f7b49f1d0e30025fd9ae19abc2be35c27288aed954482c4ad1ed22687ec",
+        "source_node": "p3-node-1",
+        "fencing_token": 322,
+        "created_at": "2026-12-20T22:49:37.327686+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "290224ef9bd0f361685b5ba9fc001f9d3c339f1318bd15f5a3a724250319bdeb",
+        "source_node": "p3-node-1",
+        "fencing_token": 322,
+        "created_at": "2026-12-20T22:49:37.492583+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "0f61d00b02552a1c94dca649c262ae16ec2b12563bf7737ad9820ddaa1f62ead",
+        "source_node": "p3-node-1",
+        "fencing_token": 322,
+        "created_at": "2026-12-20T22:49:37.657636+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "0fe47a5f0231c1559a18967e8cbecd0ad31986f38411e059861d79fc91e3fe75",
+        "source_node": "p3-node-1",
+        "fencing_token": 322,
+        "created_at": "2026-12-20T22:49:37.822839+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "0df5234221d68531f9da11d5725652c964f67d6c00e73c103e410f2e2c13e861",
+        "source_node": "p3-node-1",
+        "fencing_token": 322,
+        "created_at": "2026-12-20T22:49:37.989412+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "06896d79dddba9ae13f1af9eaf9efaa1d52b01e6522bae8488998d4e8921b120",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:41.059595+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "7f68d3b7bfe4bc9cd5415cbd746f7c0b37867839b01a049ad3036bc69303ea9d",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:41.223559+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "7f96156ce59384e9574f65464a7d299549a94815b8ea0bdc4b3955e6d768c8f1",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:41.387752+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "c7a62f671376baf1a6108cd4378305f8ea7cf936382fc369a22b53bce44f39d1",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:41.552097+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "b612df349b3601392c2aeef70ecbf49665452bf64dc8a26b8f29ba2cc5e5f5c5",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:41.71745+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "636bec46deda195ba8c45820ef3cb09aa9089cd7c4964af4a6f2339f078f59f2",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:41.882798+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "ccb82d1b6d078634500405a9f26ee35c9a6ed93790c1bca6ead620d8305015f5",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:42.047999+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "9fb5ae8aa5255ef2623efb68a5c2259a6261d5528b775a8306d794133710f31f",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:42.212666+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "14165a0f092650b080b572398dbd7b7ac9a3ea0774656506c8e2fc8bd6b59a21",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:42.377755+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "0821ea11d26e37dc65ec02aadc19158e2a26dfb92462ae491657ddd7f3652a8f",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:42.54284+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "0958becca40ef9b5d01b206830db25184ef7e81e9c1c9cdfa8ff919c2258e5ff",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:42.708548+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "7ad47f67386462b768f1879bdbb2e2761a6148a106ce878e6e4d21e3dece12d2",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:42.87367+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "e9cb762d1306c9caf57aa519f35106ee4fe922fd49bbfba6dc8d07128d40a699",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:43.038819+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "bf4c9c43ccd1e71fa7dedc1f89edb98f9c65125bda7c2183e66f636b18932b53",
+        "source_node": "p3-node-2",
+        "fencing_token": 346,
+        "created_at": "2026-12-20T22:49:43.203768+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.965054+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.965458+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.799281+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-004",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.799646+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-022",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 347,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-022"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-021",
+        "node": "p3-node-2",
+        "token": 347,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "861817f7992b1c611cd5bc3e8e27a3cc2490c1aa2a05fbd9cca7830bd6a4d62e",
+        "source_node": "p3-node-1",
+        "fencing_token": 323,
+        "created_at": "2026-12-20T22:49:37.266446+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "61dd78d610eeb89330b9b0a238868c309fb9b9f7ec777441981249579d445bda",
+        "source_node": "p3-node-1",
+        "fencing_token": 323,
+        "created_at": "2026-12-20T22:49:37.431227+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "98be5d303fbae2f32a67ff45e2b5ee36080324b5bc9ff50587d336fb9c9dd4a8",
+        "source_node": "p3-node-1",
+        "fencing_token": 323,
+        "created_at": "2026-12-20T22:49:37.59615+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "8199c5e0f872a24502c681ad647ff2ff4abb35f70058077fd3044718349b7da8",
+        "source_node": "p3-node-1",
+        "fencing_token": 323,
+        "created_at": "2026-12-20T22:49:37.76209+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "ff6fbf14ec654ef91f11c04b1218c898255d6218317f85c27c77d5f02cc855ff",
+        "source_node": "p3-node-1",
+        "fencing_token": 323,
+        "created_at": "2026-12-20T22:49:37.928481+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "371cd210ccce970d43a169d13ce2e32956fac67de6d42aac0797880a18d5b808",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:41.061703+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "b6c4acbbde41508b8cdd865ffe4062424d0dd0b732a2a5d96240d9bbaf78966b",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:41.225566+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "d3c28aa312d7008f3e52fb1308bc067e1c75efb8aa3ea2360df36c4baf0c7a96",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:41.389713+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "ab2d85d2466ff5bd203fba1cd1477d187b8deed715b4278dde0c16efb41d8616",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:41.553754+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "2e21f98b60580330b7720b2463bce2c7e95f185d35d99c69048847c8206a9459",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:41.717656+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "cd29f1211da14d9105792313d2db17c259834a553277b5ac9562862092780e46",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:41.882786+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "263b450ae110f0a3a5cd2ab3fe1af96f2d374eed604f24df5eabba7add446a54",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:42.047893+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "4ca7cf6b3e50ab6c8f0e9c31989d7df253278272f29265eecb618d136759d75e",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:42.212586+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "1517bfcdf001acc9eb66cc437a075cd913209c20d90063d1f7c89d6a3f81309a",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:42.377901+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "dfe49c13e0fb9efce77f62b6b5294154b49a3aa1cc6b8809e3dfdbae1493204e",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:42.542806+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "2cb47a1d09482a962c55fa0dad0bab15edbe5abe683fa2c33b263c261c4a9a89",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:42.708623+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "647c694a280b2fdf3c49276c436e15611d0141e135e3b418265fab576a209d70",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:42.873879+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "0fda361b288adf822fb7264eaa19620b114df5128e807902604c039fe6c80003",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:43.038709+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "6ff926cca9f2024054a42dfdbc0c4cbb4ceabc4656af1beefb5d50d5d97bbe1b",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:43.20365+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "2ff916010eea4477d6d350c6cd0c91a7d244796721efab1fa6edefd76ace27ed",
+        "source_node": "p3-node-2",
+        "fencing_token": 347,
+        "created_at": "2026-12-20T22:49:43.368275+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.971954+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.972973+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-021",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.869222+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-021",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.869671+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-023",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 348,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-023"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-022",
+        "node": "p3-node-2",
+        "token": 348,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "17c017b7dba3b40c3714160b89fa14f3ccd10e29c52402573cd722579791fe46",
+        "source_node": "p3-node-1",
+        "fencing_token": 324,
+        "created_at": "2026-12-20T22:49:37.266492+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "17c527583825d4d4a08e2956ed3925c79d862443228ce0115d81195275c91330",
+        "source_node": "p3-node-1",
+        "fencing_token": 324,
+        "created_at": "2026-12-20T22:49:37.431527+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "305d688366530bcb032fb2a2d3034a12a7dbcd65a270cc4cbceb1e4a538dc118",
+        "source_node": "p3-node-1",
+        "fencing_token": 324,
+        "created_at": "2026-12-20T22:49:37.596583+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "eccb344b9677752716467f9bd7b74b0b75a41a70e7e95c3693db8d4b31007363",
+        "source_node": "p3-node-1",
+        "fencing_token": 324,
+        "created_at": "2026-12-20T22:49:37.762291+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "c71a892157756569f61abfc6e299cc668c2c5af48058fb76d7b2c0f3d9393906",
+        "source_node": "p3-node-1",
+        "fencing_token": 324,
+        "created_at": "2026-12-20T22:49:37.928418+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "8a794bb03e6f253be8a3069d63ee0688b535ceba2225fb5e2bbde03e84d6e85e",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:41.061106+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "79bf3c5268d09d583d2302cbdd6f4f7d3005908bcdb610937deca222fa110a33",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:41.224645+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "880748502f3a1cd52e7fa29186d011974dcf9417e669d789146b5fb09b119d96",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:41.389761+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "04bfa57eb03ece049c01c9fbc16953d65035d192808b42e329654fcce1f8facd",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:41.554591+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "d4ba555c4029cd375e77f2e0b54559f081fa2f65ca63325f0b4c1f1a572df9d8",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:41.718604+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "bfa4f629615fc74f909a9bcdbeaae56a8a4fd17780d25c254649c253527d63b0",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:41.883834+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "30cf97ae06df5c74003809ca2e5e46ab6e2bb6061b4c276bb6bf17d38d1ef660",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:42.048888+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "a288b539c26c3800819583eca2abde08a6f5c835016cae59553de2361426fc54",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:42.212649+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "7ebdb37f7749c651abba83668d92a9bb408e32e4931b4ffa337791e0c02a23d0",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:42.377849+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "3a7b235dc02d31e22e1fe851f6621d984a90d8f70b567b5b0b22efbf46e3704e",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:42.542911+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "cb01239605a95e5e9519278c812e4f94d0de7c12ec40d9f3e15458548e43a402",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:42.70874+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "5a04048869599be00fd70ae5c16ba8dba355510c878d059eaee5cf3f5f90a861",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:42.873842+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "41c50d9f998ae997de452acefa5778c1107030ecaccb78ce988b68b22646e30d",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:43.039308+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "582fafbdb39cd529260ec293acbd7b4f72c8728030ec01b1f7e5f8f2b5cb3eb3",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:43.20375+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "217200fc8d799810a0af1454f9e4de9c4426bd6c28ad8d785c4170f79768a295",
+        "source_node": "p3-node-2",
+        "fencing_token": 348,
+        "created_at": "2026-12-20T22:49:43.368624+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.984527+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.985464+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-021",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.874124+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-021",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.874564+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c03-task-024",
+    "task": {
+      "status": "SUCCEEDED",
+      "attempt": 2,
+      "fencing_token": 349,
+      "lease_generation": 2,
+      "checkpoint_version": 20,
+      "last_error": null,
+      "result_ref": "rc2df-2249-c03-task-024"
+    },
+    "lease_rows": [
+      {
+        "owner": "agent-p3-node-2-023",
+        "node": "p3-node-2",
+        "token": 349,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": 1,
+    "effects": 1,
+    "checkpoints": [
+      {
+        "version": 1,
+        "state_digest": "a31b49ca3c5bf8f6eb37835134467593be4fce0d13e174c2218cc6a92502604f",
+        "source_node": "p3-node-1",
+        "fencing_token": 325,
+        "created_at": "2026-12-20T22:49:37.26668+08:00"
+      },
+      {
+        "version": 2,
+        "state_digest": "09548185f92070fb5d262c5ff7b9f06cd211ba7fdc447ea6a050b4a16acca8f1",
+        "source_node": "p3-node-1",
+        "fencing_token": 325,
+        "created_at": "2026-12-20T22:49:37.431581+08:00"
+      },
+      {
+        "version": 3,
+        "state_digest": "070949742589bedf5a80c2b8384661cd9fef74db41043cb8809e15bbf82ee4de",
+        "source_node": "p3-node-1",
+        "fencing_token": 325,
+        "created_at": "2026-12-20T22:49:37.596453+08:00"
+      },
+      {
+        "version": 4,
+        "state_digest": "1c1a2151807090c3e892440a735632f47a5ea8e5fa876cc055cb2ad2d33c986a",
+        "source_node": "p3-node-1",
+        "fencing_token": 325,
+        "created_at": "2026-12-20T22:49:37.762389+08:00"
+      },
+      {
+        "version": 5,
+        "state_digest": "6508775ec17ea343c05cd1a83111613fe9dee9b1625fec5e2bf6dd3c18a36068",
+        "source_node": "p3-node-1",
+        "fencing_token": 325,
+        "created_at": "2026-12-20T22:49:37.928433+08:00"
+      },
+      {
+        "version": 6,
+        "state_digest": "b56e11313beffe926f81e829b5662dfc59bfd7b0e176f5b61c8ab807ab0bcd8a",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:41.061044+08:00"
+      },
+      {
+        "version": 7,
+        "state_digest": "c5936bc01994793b366083e9e726ac96d76da54f239e2e92b1d311de0d148740",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:41.225589+08:00"
+      },
+      {
+        "version": 8,
+        "state_digest": "57534296a42a5c10a2b4e86e5c35e2377e00a0b25b678054777fe8780ca1ad46",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:41.389532+08:00"
+      },
+      {
+        "version": 9,
+        "state_digest": "328d26357a2edabae2556f8969232fce567e81caa9a3dc5a8e136af9f1f9545f",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:41.553966+08:00"
+      },
+      {
+        "version": 10,
+        "state_digest": "cb9b5265b3540cbafc175bd51867443dcbf4f0697d37e2824f6cf069facf2e17",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:41.71867+08:00"
+      },
+      {
+        "version": 11,
+        "state_digest": "4af81c3601227937cdcd7b41270023372ec478edb90c240f53e28e6179383318",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:41.884031+08:00"
+      },
+      {
+        "version": 12,
+        "state_digest": "994e9a1972a25d6238e057a455f1d37b5076e70e9363ac7c2e84977f227bcede",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:42.048733+08:00"
+      },
+      {
+        "version": 13,
+        "state_digest": "8938e5d1d26be72abd4d5a5f65dc7cc38bbf2aeb0433869f39d12ab78dad98d3",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:42.213624+08:00"
+      },
+      {
+        "version": 14,
+        "state_digest": "f25bf63bd5a0b84681587c34eac720ae9522501ac61179ba603f58497cd752a9",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:42.378024+08:00"
+      },
+      {
+        "version": 15,
+        "state_digest": "60b39fd34045e5d343962f8b288ba2594be1a9f994dbe48b651abf0e45a85e1c",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:42.542937+08:00"
+      },
+      {
+        "version": 16,
+        "state_digest": "dbe6399b4305a82cec7d443a637d4fab2349012d49d85344c9a28b6d97c9d102",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:42.708709+08:00"
+      },
+      {
+        "version": 17,
+        "state_digest": "3b6f077342ae57b131f4e7629decddaf76bd6d0b16afc760a548e307c8307eac",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:42.87378+08:00"
+      },
+      {
+        "version": 18,
+        "state_digest": "c6c163c921969097586ecd8dddd3089d0bf5f470f04d5380f80d75b907dea62e",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:43.038715+08:00"
+      },
+      {
+        "version": 19,
+        "state_digest": "2580cca070672e924a5d9e3e7e16a3693c8bef7ec131812f702662afd022d9cd",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:43.203735+08:00"
+      },
+      {
+        "version": 20,
+        "state_digest": "173d66ef16dcd1fc4659ff2f619a40b35f2a650fbded4ce246b625228686f7a6",
+        "source_node": "p3-node-2",
+        "fencing_token": 349,
+        "created_at": "2026-12-20T22:49:43.368328+08:00"
+      }
+    ],
+    "rejections": [
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-003",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.992973+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-1-004",
+        "node": "p3-node-1",
+        "occurred_at": "2026-12-20T22:49:36.993815+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-021",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.879038+08:00"
+      },
+      {
+        "operation": "acquire",
+        "reason": "lease_held",
+        "token": null,
+        "owner": "agent-p3-node-2-021",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:49:40.879537+08:00"
+      }
+    ],
+    "event_types": {
+      "RENEWED": 4,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "CHECKPOINT_SAVED": 20,
+      "RESULT_COMMITTED": 1
+    }
+  }
+]

@@ -1,0 +1,477 @@
+[
+  {
+    "task_id": "rc2df-2249-c04-task-026",
+    "old_token": 375,
+    "new_token": 430,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-027",
+    "old_token": 376,
+    "new_token": 431,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-028",
+    "old_token": 377,
+    "new_token": 432,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-029",
+    "old_token": 378,
+    "new_token": 433,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-030",
+    "old_token": 379,
+    "new_token": 434,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-031",
+    "old_token": 380,
+    "new_token": 435,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-032",
+    "old_token": 381,
+    "new_token": 436,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-033",
+    "old_token": 382,
+    "new_token": 437,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-034",
+    "old_token": 383,
+    "new_token": 438,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-035",
+    "old_token": 384,
+    "new_token": 439,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-036",
+    "old_token": 385,
+    "new_token": 440,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-037",
+    "old_token": 386,
+    "new_token": 441,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-038",
+    "old_token": 387,
+    "new_token": 442,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-039",
+    "old_token": 388,
+    "new_token": 443,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-040",
+    "old_token": 389,
+    "new_token": 444,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-041",
+    "old_token": 390,
+    "new_token": 445,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-042",
+    "old_token": 391,
+    "new_token": 446,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-043",
+    "old_token": 392,
+    "new_token": 447,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-044",
+    "old_token": 393,
+    "new_token": 448,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-045",
+    "old_token": 394,
+    "new_token": 449,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-046",
+    "old_token": 395,
+    "new_token": 450,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-047",
+    "old_token": 396,
+    "new_token": 451,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-048",
+    "old_token": 397,
+    "new_token": 452,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-049",
+    "old_token": 398,
+    "new_token": 453,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  },
+  {
+    "task_id": "rc2df-2249-c04-task-050",
+    "old_token": 399,
+    "new_token": 454,
+    "higher_fence": true,
+    "status": "SUCCEEDED",
+    "results": 1,
+    "effects": 1,
+    "takeover_events": 1,
+    "checkpoint_version": 20,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 20,
+      "RENEWED": 4,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1
+    }
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "performed_at": "2026-12-20T14:56:27.8104339Z",
+  "reason": "Harness timestamp recording bug: recovered_at was sampled after the node restart+health+validate phase (~5.6 s after recovery) while recovery_ms correctly measures kill/stop -> workflow terminal with the node held DOWN (as stated in the check detail and limitations). recovered_at corrected to injected_at + recovery_ms; recovery_ms unchanged; all checks, before/after counts and DB rows unchanged.",
+  "recovered_at_before": "2026-12-20T14:50:06.723Z",
+  "recovered_at_after": "2026-12-20T14:50:01.312Z",
+  "recovered_injected_before_ms": 11434,
+  "recovered_injected_after_ms": 6023,
+  "recovery_ms": 6023,
+  "db_write_operations": 0,
+  "note": "No product/DB state involved; metadata-only correction. scripts/fault-suite.ps1 now sets recovered_at = injected_at + recovery_ms for C03/C04."
+}

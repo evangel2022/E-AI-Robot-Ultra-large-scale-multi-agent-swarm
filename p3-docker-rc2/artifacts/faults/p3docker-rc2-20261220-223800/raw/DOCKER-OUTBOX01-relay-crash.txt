@@ -1,0 +1,1 @@
+simulated publish-then-crash on 2 rows: exit=0 err=

@@ -1,0 +1,186 @@
+{
+  "b_commit": {
+    "fencing_token": 39,
+    "lease_id": "eb17b432-6f83-4e53-adee-cadec54821f7",
+    "outcome": "committed",
+    "output_digest": "ec6f67a9fa8f03d00b76948fe1908e97094769b515bd59f22ecf4b1155d4373c",
+    "workflow_status": "SUCCEEDED"
+  },
+  "checks": [
+    {
+      "detail": "task p3docker-rc2-20261220-223800-stale-task-1 PENDING before probe (created_task=true, workflow=p3docker-rc2-20261220-223800-stale-wf)",
+      "name": "fresh_task_ready",
+      "pass": true
+    },
+    {
+      "detail": "A agent=stale-agent-a node=stale-node-a token=38 lease_id=0aba9dfe-28a2-450b-bb90-167bb6b276b2 lease_until_ms=1797778136896 ttl_ms=600",
+      "name": "a_acquired_and_running",
+      "pass": true
+    },
+    {
+      "detail": "DB now_ms=1797778136929 > A lease_until_ms=1797778136896 (DB clock, not client clock)",
+      "name": "a_lease_expired_by_db_clock",
+      "pass": true
+    },
+    {
+      "detail": "old token=38 -> new token=39 (lease_generation 1 -> 2), B acquired_at_ms=1797778136931 >= A lease_until_ms=1797778136896, B status=RUNNING",
+      "name": "b_takeover_higher_token",
+      "pass": true
+    },
+    {
+      "detail": "B committed result: token=39 lease_id=eb17b432-6f83-4e53-adee-cadec54821f7 output_digest=ec6f67a9fa8f03d00b76948fe1908e97094769b515bd59f22ecf4b1155d4373c",
+      "name": "b_commit_committed",
+      "pass": true
+    },
+    {
+      "detail": "A old token=38 commit_result_fenced after B takeover => {\"error_kind\":\"fencing_rejected\",\"fencing_rejected\":true,\"lease_lost\":true,\"message\":\"fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (existing result token=39 lease_id=eb17b432-6f83-4e53-adee-cadec54821f7 owner=stale-agent-b@stale-node-b, caller token=38 lease_id=0aba9dfe-28a2-450b-bb90-167bb6b276b2 owner=stale-agent-a@stale-node-a)\",\"outcome\":\"rejected\",\"reason\":\"stale_fencing_token\",\"rejected\":true}",
+      "name": "old_token_result_commit_rejected",
+      "pass": true
+    },
+    {
+      "detail": "A old token=38 commit_effect_fenced while B holds the live lease (before B commit) => {\"error_kind\":\"fencing_rejected\",\"fencing_rejected\":true,\"lease_lost\":true,\"message\":\"fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (token=38 task_token=39 lease_token=39)\",\"outcome\":\"rejected\",\"reason\":\"stale_fencing_token\",\"rejected\":true}",
+      "name": "old_token_effect_precommit_rejected",
+      "pass": true
+    },
+    {
+      "detail": "A old token=38 commit_effect_fenced after B commit => {\"error_kind\":\"lease_lost\",\"fencing_rejected\":false,\"lease_lost\":true,\"message\":\"lease lost for task p3docker-rc2-20261220-223800-stale-task-1: task_terminal (task status=SUCCEEDED)\",\"outcome\":\"rejected\",\"reason\":\"task_terminal\",\"rejected\":true}",
+      "name": "old_token_effect_commit_rejected",
+      "pass": true
+    },
+    {
+      "detail": "old-token result rows=0 (p3_results), old-token effect rows=0 (p3_side_effect_ledger), old-key rows (pre+post)=0, RESULT_COMMITTED old-token events=0, EFFECT_COMMITTED old-token events=0",
+      "name": "old_token_effective_rows_zero",
+      "pass": true
+    },
+    {
+      "detail": "result_commit/stale_fencing_token rows for old token=1; effect_commit rejection rows for old token=2 (stale_fencing_token=1)",
+      "name": "stale_rejection_evidence",
+      "pass": true
+    },
+    {
+      "detail": "result token=Some(39) (B token=39), result rows=1, final effect tokens=[39], total effects=1",
+      "name": "only_new_owner_result_and_final_effect",
+      "pass": true
+    },
+    {
+      "detail": "grant token sequence=[38, 39] (expected [38, 39]); final p3_leases token=Some(39) owner=Some(\"stale-agent-b\") status=Some(\"EXPIRED\")",
+      "name": "lease_and_grant_sequence",
+      "pass": true
+    },
+    {
+      "detail": "task status=Some(Succeeded) token=Some(39) result_ref=Some(Some(\"p3docker-rc2-20261220-223800-stale-task-1\")) (expected SUCCEEDED/token 39/result_ref Some(task_id))",
+      "name": "task_succeeded_under_new_token",
+      "pass": true
+    },
+    {
+      "detail": "workflow status=Some(\"SUCCEEDED\"); workflow_result aggregate verified against compute_workflow_aggregate: true",
+      "name": "workflow_succeeded_aggregate",
+      "pass": true
+    },
+    {
+      "detail": "counter=39 >= max_token_any=39; distinct_grant_tokens=39 == grant_events=39; quiescent=true counter_eq_max=true",
+      "name": "fencing_counter_authority",
+      "pass": true
+    }
+  ],
+  "command": "fault-stale",
+  "created_task": true,
+  "db_now_after_expiry_ms": 1797778136929,
+  "grant_token_sequence": [
+    38,
+    39
+  ],
+  "new": {
+    "acquired_at_ms": 1797778136931,
+    "agent": "stale-agent-b",
+    "fencing_token": 39,
+    "lease_generation": 2,
+    "lease_id": "eb17b432-6f83-4e53-adee-cadec54821f7",
+    "lease_until_ms": 1797778137531,
+    "node": "stale-node-b"
+  },
+  "ok": true,
+  "old": {
+    "acquired_at_ms": 1797778136296,
+    "agent": "stale-agent-a",
+    "fencing_token": 38,
+    "lease_generation": 1,
+    "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+    "lease_until_ms": 1797778136896,
+    "node": "stale-node-a"
+  },
+  "old_token": {
+    "effect_attempt": {
+      "error_kind": "lease_lost",
+      "fencing_rejected": false,
+      "lease_lost": true,
+      "message": "lease lost for task p3docker-rc2-20261220-223800-stale-task-1: task_terminal (task status=SUCCEEDED)",
+      "outcome": "rejected",
+      "reason": "task_terminal",
+      "rejected": true
+    },
+    "effect_effective_rows": 0,
+    "effect_precommit_attempt": {
+      "error_kind": "fencing_rejected",
+      "fencing_rejected": true,
+      "lease_lost": true,
+      "message": "fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (token=38 task_token=39 lease_token=39)",
+      "outcome": "rejected",
+      "reason": "stale_fencing_token",
+      "rejected": true
+    },
+    "effective_rows": 0,
+    "fencing_token": 38,
+    "old_key_effective_rows": 0,
+    "result_attempt": {
+      "error_kind": "fencing_rejected",
+      "fencing_rejected": true,
+      "lease_lost": true,
+      "message": "fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (existing result token=39 lease_id=eb17b432-6f83-4e53-adee-cadec54821f7 owner=stale-agent-b@stale-node-b, caller token=38 lease_id=0aba9dfe-28a2-450b-bb90-167bb6b276b2 owner=stale-agent-a@stale-node-a)",
+      "outcome": "rejected",
+      "reason": "stale_fencing_token",
+      "rejected": true
+    },
+    "result_effective_rows": 0
+  },
+  "rejections": {
+    "all_for_task": 3,
+    "effect_commit": [
+      {
+        "fencing_token": 38,
+        "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+        "lease_owner": "stale-agent-a",
+        "occurred_at_ms": 1797778136937,
+        "operation": "effect_commit",
+        "reason": "stale_fencing_token",
+        "seq": 96
+      },
+      {
+        "fencing_token": 38,
+        "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+        "lease_owner": "stale-agent-a",
+        "occurred_at_ms": 1797778136950,
+        "operation": "effect_commit",
+        "reason": "task_terminal",
+        "seq": 98
+      }
+    ],
+    "effect_commit_stale_count": 1,
+    "result_commit_stale": [
+      {
+        "fencing_token": 38,
+        "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+        "lease_owner": "stale-agent-a",
+        "occurred_at_ms": 1797778136948,
+        "operation": "result_commit",
+        "reason": "stale_fencing_token",
+        "seq": 97
+      }
+    ]
+  },
+  "task_id": "p3docker-rc2-20261220-223800-stale-task-1",
+  "task_status": "SUCCEEDED",
+  "ttl_ms": 600,
+  "workflow_id": "p3docker-rc2-20261220-223800-stale-wf",
+  "workflow_status": "SUCCEEDED"
+}

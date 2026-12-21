@@ -1,0 +1,1 @@
+docker update --restart=unless-stopped p3docker-node-1 exit=0 err=; docker start exit=0 err=; healthy=True; healthy_ms=5285; state=running; policy=unless-stopped

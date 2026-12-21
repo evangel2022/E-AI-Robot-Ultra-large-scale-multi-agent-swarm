@@ -1,0 +1,15 @@
+[22:48:28] phase=core start
+[22:48:28] smoke: seed p3docker-rc2-20261220-223800-smoke
+[22:48:30] smoke done wait_exit=0 validate_exit=0
+[22:48:32] core done wait_exit=0 validate_exit=0 wins=32 acquire_rejections=64 schedulers_with_wins=2
+[22:48:37] renew done wait_exit=0 RENEWED=16
+[22:48:37] pausing schedulers for deterministic lease/fencing probes
+[22:48:55] probe race ...
+[22:48:55] probe race exit=0 ok=True
+[22:48:55] probe stale ...
+[22:48:57] probe stale exit=0 ok=True
+[22:48:57] probe takeover ...
+[22:48:58] probe takeover exit=0 ok=True
+[22:48:58] restarting schedulers after probes
+[22:49:04] schedulers healthy after restart: 3/3
+[22:49:04] phase=core finished all_pass=True checks=52 failures=0

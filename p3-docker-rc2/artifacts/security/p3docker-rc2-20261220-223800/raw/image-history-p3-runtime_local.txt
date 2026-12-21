@@ -1,0 +1,16 @@
+# p3-runtime:local
+CMD ["/usr/local/bin/p3-verify" "--help"]
+ENTRYPOINT ["/usr/local/bin/p3-entrypoint"]
+WORKDIR /app
+USER 10001:10001
+RUN /bin/sh -c chmod 0755 /usr/local/bin/p3-node /usr/local/bin/p3-scheduler /usr/local/bin/p3-verify       /usr/local/bin/p3-bench /usr/local/bin/p3-docker-tools /usr/local/bin/p3-entrypoint /usr/local/bin/p3-healthcheck  && mkdir -p /app /evidence /work && chown -R 10001:10001 /app /evidence /work # buildkit
+COPY --chown=10001:10001 build/workspace/sql /app/sql # buildkit
+COPY --chown=10001:10001 scripts/p3-healthcheck /usr/local/bin/p3-healthcheck # buildkit
+COPY --chown=10001:10001 scripts/p3-entrypoint /usr/local/bin/p3-entrypoint # buildkit
+COPY --chown=10001:10001 build/prebuilt/p3-docker-tools /usr/local/bin/p3-docker-tools # buildkit
+COPY --chown=10001:10001 build/prebuilt/p3-bench /usr/local/bin/p3-bench # buildkit
+COPY --chown=10001:10001 build/prebuilt/p3-verify /usr/local/bin/p3-verify # buildkit
+COPY --chown=10001:10001 build/prebuilt/p3-scheduler /usr/local/bin/p3-scheduler # buildkit
+COPY --chown=10001:10001 build/prebuilt/p3-node /usr/local/bin/p3-node # buildkit
+LABEL org.opencontainers.image.title=p3-runtime org.opencontainers.image.description=P3 runtime (prebuilt Linux binaries, non-root uid 10001; fallback image) org.opencontainers.image.version=0.3.0-docker-rc.2
+# debian.sh --arch 'amd64' out/ 'bookworm' '@1793827419'

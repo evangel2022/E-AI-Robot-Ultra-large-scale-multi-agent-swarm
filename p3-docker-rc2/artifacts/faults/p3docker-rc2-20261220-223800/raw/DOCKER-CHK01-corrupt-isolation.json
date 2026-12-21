@@ -1,0 +1,13 @@
+{
+  "cp_task": "rc2df-2249-chk01-task-001",
+  "cp_status": "FAILED",
+  "corrupt_blob_rows": 1,
+  "corrupt_blob_sha_mismatch": 1,
+  "task_checkpoint_count": 17,
+  "task_blob_count": 17,
+  "failed_task_ids": [
+    "rc2df-2249-chk01-task-001"
+  ],
+  "failed_workflows": 1,
+  "task_workflow_status": "FAILED"
+}

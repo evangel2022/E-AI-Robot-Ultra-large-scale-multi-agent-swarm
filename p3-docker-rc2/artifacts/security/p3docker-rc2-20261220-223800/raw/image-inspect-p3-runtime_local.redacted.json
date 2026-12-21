@@ -1,0 +1,68 @@
+[
+    {
+        "Id": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+        "RepoTags": [
+            "p3-runtime:local"
+        ],
+        "RepoDigests": [
+            "p3-runtime@sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-20T11:27:58.045168079Z",
+        "Config": {
+            "User": "10001:10001",
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/usr/local/bin/p3-entrypoint"
+            ],
+            "Cmd": [
+                "/usr/local/bin/p3-verify",
+                "--help"
+            ],
+            "WorkingDir": "/app",
+            "Labels": {
+                "org.opencontainers.image.description": "P3 runtime (prebuilt Linux binaries, non-root uid 10001; fallback image)",
+                "org.opencontainers.image.title": "p3-runtime",
+                "org.opencontainers.image.version": "0.3.0-docker-rc.2"
+            },
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 351093374,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:1d7b9dd8778ebc4d9bf2f64436dd358640718cb349f5640b33bebaea4ffd62c2",
+                "sha256:26157090060c42dd5e6a23f01127301420c1dbabaed812e96db905ef31e188b5",
+                "sha256:5fbe7b3c772b7a5c9fd71e31f5e3747e240a966df898f6f7e8cc15b46588c0b4",
+                "sha256:fd9ec4c0f5155237a453258d473ccb063a05650e661064f638cd96d5e037a24b",
+                "sha256:155e829cce43d949d1955c8ba27bfc0a9af8445c36a364d27d4e1d8c849f20b6",
+                "sha256:a27f841261fe40cc0065dc2d0ea8a330be6cadaaaf84cbaeb161500fab26e3f7",
+                "sha256:c149b692687dc042c9b0606b6d95eacb44e7f9fe12d8f8575077b10c176b6ef4",
+                "sha256:c5f9148ac5879fc49431cbbb56e41d845e32f4da250e260e62013e6cbab03e89",
+                "sha256:19a721776eaaa98fbea74f67b5911bda267ceeaa0cc0ef953c4c973fd3c31ffc",
+                "sha256:e86f2034751373ac46a13d9f917275b2220fba87ed3d6fc677272141ab18ce48",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-20T15:12:37.898136443Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:6dbd9b05d5cbbcb0c6611d83a3f2055000f925c9b4e8fab7d2ed6cb38ede8f58",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "008yla3jxcsq4f4zkhowzo5e9",
+                    "CreatedAt": "2026-12-20T15:12:37.914842148Z"
+                }
+            ]
+        }
+    }
+]

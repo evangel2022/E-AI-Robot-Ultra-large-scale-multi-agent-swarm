@@ -1,0 +1,31 @@
+# P3 Docker RC — prebuilt-binary runtime fallback image.
+#
+# WHY THIS FILE EXISTS: in this delivery environment the Docker build network
+# repeatedly stalled downloading Debian apt index files, so the multi-stage
+# `Dockerfile` (Rust compiled in builder stage) could not complete here. The
+# Linux release binaries were compiled in the same pinned Rust 1.100.1
+# toolchain inside WSL from the same vendored workspace
+# (build/workspace, `cargo build --release --offline ...`) and are copied into
+# this slim non-root runtime image. `Dockerfile` remains the source-build path
+# for environments with working apt/registry network; the official RC run in
+# THIS environment used this prebuilt-binary image and says so in the docs.
+# Image contents are verified by SHA-256 manifest + RC manifest.
+FROM debian:bookworm-slim
+LABEL org.opencontainers.image.title="p3-runtime" \
+      org.opencontainers.image.description="P3 runtime (prebuilt Linux binaries, non-root uid 10001; fallback image)" \
+      org.opencontainers.image.version="0.3.0-docker-rc.2"
+COPY --chown=10001:10001 build/prebuilt/p3-node /usr/local/bin/p3-node
+COPY --chown=10001:10001 build/prebuilt/p3-scheduler /usr/local/bin/p3-scheduler
+COPY --chown=10001:10001 build/prebuilt/p3-verify /usr/local/bin/p3-verify
+COPY --chown=10001:10001 build/prebuilt/p3-bench /usr/local/bin/p3-bench
+COPY --chown=10001:10001 build/prebuilt/p3-docker-tools /usr/local/bin/p3-docker-tools
+COPY --chown=10001:10001 scripts/p3-entrypoint /usr/local/bin/p3-entrypoint
+COPY --chown=10001:10001 scripts/p3-healthcheck /usr/local/bin/p3-healthcheck
+COPY --chown=10001:10001 build/workspace/sql /app/sql
+RUN chmod 0755 /usr/local/bin/p3-node /usr/local/bin/p3-scheduler /usr/local/bin/p3-verify \
+      /usr/local/bin/p3-bench /usr/local/bin/p3-docker-tools /usr/local/bin/p3-entrypoint /usr/local/bin/p3-healthcheck \
+ && mkdir -p /app /evidence /work && chown -R 10001:10001 /app /evidence /work
+USER 10001:10001
+WORKDIR /app
+ENTRYPOINT ["/usr/local/bin/p3-entrypoint"]
+CMD ["/usr/local/bin/p3-verify", "--help"]

@@ -1,0 +1,3 @@
+[22:54:45] soak start requested=660s (NOT 24h)
+[22:55:23] restart p3docker-node-4 at 12.7899914s health=healthy
+[22:56:16] restart p3docker-scheduler-2 at 70.7016669s health=healthy

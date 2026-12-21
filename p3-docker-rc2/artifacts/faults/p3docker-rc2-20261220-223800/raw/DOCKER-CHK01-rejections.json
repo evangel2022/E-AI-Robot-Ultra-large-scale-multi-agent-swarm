@@ -1,0 +1,8 @@
+{
+  "operation": "checkpoint_load",
+  "reason": "checkpoint_corrupt",
+  "token": 461,
+  "owner": "agent-p3-node-2-000",
+  "node": "p3-node-2",
+  "occurred_at": "2026-12-20T22:50:52.701783+08:00"
+}

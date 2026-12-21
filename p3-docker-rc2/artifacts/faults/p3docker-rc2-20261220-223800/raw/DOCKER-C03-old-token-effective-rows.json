@@ -1,0 +1,18 @@
+{
+  "results_by_old_node": 0,
+  "effects_by_old_node": 0,
+  "old_token_results": 0,
+  "old_token_effects": 0,
+  "results": 24,
+  "distinct_result_tasks": 24,
+  "effects": 24,
+  "distinct_effect_tasks": 24,
+  "checkpoints_from_other_nodes": 339,
+  "checkpoint_tasks": 24,
+  "result_owners": [
+    {
+      "node": "p3-node-2",
+      "results": 24
+    }
+  ]
+}

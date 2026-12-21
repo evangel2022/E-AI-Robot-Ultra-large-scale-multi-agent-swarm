@@ -1,0 +1,1 @@
+[finalize] exported and summarized p3docker-rc2-20261220-223800; core=52 failed=0; scale=8 failed=0; faults=run_id,kind,phase,started_at,finished_at,duration_ms,environment,counts,faults,coverage,limitations,artifacts,harness_corrections,status,local_fault_verdict,known_harness_issues,external_evidence,external_other_references,rc1_anomaly_retention; security=present

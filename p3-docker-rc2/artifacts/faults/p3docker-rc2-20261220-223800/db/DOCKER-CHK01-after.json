@@ -1,0 +1,165 @@
+{
+  "global": {
+    "captured_at": "2026-12-20T22:50:59.068635+08:00",
+    "counter": 461,
+    "tasks": {
+      "total": 407,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 406,
+      "failed": 1,
+      "cancelled": 0
+    },
+    "workflows": {
+      "total": 14,
+      "running": 0,
+      "succeeded": 13,
+      "failed": 1,
+      "cancelled": 0
+    },
+    "results": 406,
+    "effects": 406,
+    "checkpoints": 4357,
+    "leases": {
+      "total": 407,
+      "active": 0,
+      "expired": 407,
+      "released": 0
+    },
+    "outbox": {
+      "total": 420,
+      "pending": 420,
+      "published": 0
+    },
+    "rejections": 838,
+    "events": 6707,
+    "schedulers": [
+      {
+        "id": "p3-scheduler-1",
+        "status": "ACTIVE",
+        "restart_count": 6,
+        "boot_id": "67fc5709-7fb8-4da7-9ce3-251447121359",
+        "last_seen_at": "2026-12-20T22:50:59.003896+08:00"
+      },
+      {
+        "id": "p3-scheduler-2",
+        "status": "ACTIVE",
+        "restart_count": 5,
+        "boot_id": "0b296730-96a3-40ea-b5c4-e7da4f895f32",
+        "last_seen_at": "2026-12-20T22:50:58.890927+08:00"
+      },
+      {
+        "id": "p3-scheduler-3",
+        "status": "ACTIVE",
+        "restart_count": 6,
+        "boot_id": "2b143f65-a22b-419e-8259-b650b5dd7f13",
+        "last_seen_at": "2026-12-20T22:50:59.053715+08:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "p3-node-1",
+        "status": "OFFLINE",
+        "restart_count": 1,
+        "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+        "last_seen_at": "2026-12-20T22:50:49.08667+08:00"
+      },
+      {
+        "node_id": "p3-node-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+        "last_seen_at": "2026-12-20T22:50:58.832278+08:00"
+      },
+      {
+        "node_id": "p3-node-3",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+        "last_seen_at": "2026-12-20T22:50:58.832616+08:00"
+      },
+      {
+        "node_id": "p3-node-4",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+        "last_seen_at": "2026-12-20T22:50:58.832327+08:00"
+      }
+    ]
+  },
+  "workflow": {
+    "captured_at": "2026-12-20T22:50:59.166104+08:00",
+    "workflow_id": "rc2df-2249-chk01",
+    "workflow": {
+      "status": "FAILED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:50:52.707835+08:00",
+      "created_at": "2026-12-20T22:50:44.536388+08:00"
+    },
+    "counts": {
+      "total": 1,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 0,
+      "failed": 1,
+      "cancelled": 0
+    },
+    "tasks": [
+      {
+        "task_id": "rc2df-2249-chk01-task-001",
+        "status": "FAILED",
+        "attempt": 2,
+        "fencing_token": 461,
+        "lease_generation": 2,
+        "checkpoint_version": 17,
+        "result_ref": null,
+        "last_error": "checkpoint_corrupt"
+      }
+    ],
+    "leases": [
+      {
+        "task_id": "rc2df-2249-chk01-task-001",
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "token": 461,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": {
+      "count": 0,
+      "distinct_tasks": 0,
+      "min_token": null,
+      "max_token": null
+    },
+    "effects": {
+      "count": 0,
+      "distinct_tasks": 0
+    },
+    "checkpoints": {
+      "count": 17,
+      "tasks_with_checkpoint": 1,
+      "max_version": 17
+    },
+    "outbox": {
+      "count": 1,
+      "pending": 1,
+      "published": 0
+    },
+    "rejections": 1,
+    "events": 30,
+    "event_types": {
+      "WORKFLOW_CREATED": 1,
+      "RENEWED": 6,
+      "ACQUIRED": 1,
+      "TAKEOVER": 1,
+      "STARTED": 2,
+      "WORKFLOW_FINALIZED": 1,
+      "TASK_FAILED": 1,
+      "CHECKPOINT_SAVED": 17
+    }
+  }
+}

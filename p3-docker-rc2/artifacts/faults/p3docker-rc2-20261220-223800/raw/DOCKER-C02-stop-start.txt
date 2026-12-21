@@ -1,0 +1,1 @@
+stop exit=0 err=; state_after_stop=exited; hold_ms=1800; start exit=0 err=

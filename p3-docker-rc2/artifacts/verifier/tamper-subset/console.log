@@ -1,0 +1,16 @@
+==============================================================================
+P3 Docker RC.2 tamper suite
+run_dir: <workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800
+evidence_root: <workspace>/p3-docker-rc2/artifacts
+rc_dir: <workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2
+cases: 30
+control (untouched copy): local=PASS rc=PASS_WITH_RESERVATIONS checks=54/54 failed=[]
+[DETECTED] rc2_manifest_tamper          expected=['baseline.rc2_manifest_and_manifest_json'] matched=['baseline.rc2_manifest_and_manifest_json']
+[DETECTED] rc1_retention_tamper         expected=['baseline.rc1_retention_sha256sums_8916_and_tar'] matched=['baseline.rc1_retention_sha256sums_8916_and_tar']
+[DETECTED] env_example_secret_tamper    expected=['baseline.rc2_workspace_hygiene_env_and_version'] matched=['baseline.rc2_workspace_hygiene_env_and_version']
+------------------------------------------------------------------------------
+control_clean_pass: True
+cases: 3, detected as expected: 3
+source_unchanged: True
+tamper_summary: <workspace>/p3-docker-rc2/artifacts/verifier/tamper-subset/tamper_summary.json
+written: <workspace>/p3-docker-rc2/artifacts/verifier/tamper-subset/tamper_summary.json, <workspace>/p3-docker-rc2/artifacts/verifier/tamper-subset/tamper_run.log

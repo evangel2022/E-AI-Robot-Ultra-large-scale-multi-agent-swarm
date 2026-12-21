@@ -1,0 +1,57 @@
+[
+    {
+        "Id": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+        "RepoTags": [
+            "p3-nats:local"
+        ],
+        "RepoDigests": [
+            "p3-nats@sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-20T11:20:35.114550007Z",
+        "Config": {
+            "User": "10002:10002",
+            "ExposedPorts": {
+                "4222/tcp": {},
+                "6222/tcp": {},
+                "8222/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Entrypoint": [
+                "/usr/local/bin/nats-server"
+            ],
+            "WorkingDir": "/"
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 40808741,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:08bc4e534116aa76b16015484b82eac51f9a593416feae9296c8a2d4bb7aa4a2",
+                "sha256:492933445133dd8f1a7284e2b21dffe75200f98191bcec3ce69ed149ac0d81f5",
+                "sha256:bb48da226bba979fe83ec2416f048b10a83c5e1d7b1a3b3c07476af8ee21ff9c",
+                "sha256:39a463d517d32c4657d3a0809b73652547ed9a0970236a7e8312263c811d2597",
+                "sha256:6195ae50d6e7c18e0b146782efe5fb9ae26c09fa677a61e4bbdf5e32e24ce664"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-20T11:20:35.706519097Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:b9732bc7bc3187da8bfad51cbb15c78061384fcbc3669bdac9fafdd95e938106",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "7fj14l0zrglsvkq428g9o7ge8",
+                    "CreatedAt": "2026-12-20T11:20:35.834179137Z"
+                }
+            ]
+        }
+    }
+]

@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-12-20T14:56:29.6341115Z",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "note": "External evidence references for RC.2 fault run p3docker-rc2-20261220-223800. These artifacts were produced by OTHER RC.2 suites/labs (lead container core suite, lead fault-extra, PG/NATS same-host labs, backup/restore, scale/soak, security) or retained from RC.1. They are collected here READ-ONLY with SHA-256 and are NOT merged into this fault run's PASS counts. 'external_evidence' items are verifier-shaped (copy + checks_passed/checks_total); 'other_references' are non-PASS/retrospective only.",
+  "external_evidence_items": 4,
+  "external_evidence": [
+    {
+      "id": "EXTERNAL-LEAD-CORE-SUITE",
+      "kind": "lead_container_core_suite",
+      "title": "Lead container core suite (smoke + multi-scheduler core + renewal + lease/fence probes)",
+      "status": "PASS_EXTERNAL",
+      "checks_passed": 52,
+      "checks_total": 52,
+      "copy": "external/lead-core-suite/core.json",
+      "copies": [
+        "external/lead-core-suite/core.json",
+        "external/lead-core-suite/core-console.log"
+      ],
+      "all_pass": true,
+      "derived_from": "checks[]",
+      "provenance": "RC2_COLLECTED",
+      "source_note": "artifacts/docker-run/p3docker-rc2-20261220-223800/core.json",
+      "caveat": "Produced by tests/container-suite.ps1 -Phase core under the same official runid/stack; NOT produced by or merged into this fault run's PASS counts."
+    },
+    {
+      "id": "EXTERNAL-LAB-NATS-LAB-SUMMARY",
+      "kind": "same_host_lab",
+      "title": "nats-lab-summary.json",
+      "status": "PASS_EXTERNAL_CARRIED_FORWARD_FROM_RC1",
+      "checks_passed": 25,
+      "checks_total": 25,
+      "copy": "external/labs/pg-nats-lab/nats-lab-summary.json",
+      "copies": [
+        "external/labs/pg-nats-lab/nats-lab-summary.json"
+      ],
+      "all_pass": true,
+      "derived_from": "checks[]",
+      "provenance": "CARRIED_FORWARD_FROM_RC1_IDENTICAL_BYTES",
+      "source_note": "artifacts\\pg-nats-lab/nats-lab-summary.json",
+      "caveat": "Same-host PG/NATS local-lab / backup-restore evidence CARRIED FORWARD from RC.1 (identical bytes; same images/configs; NOT re-executed in RC.2), copied into RC.2 artifacts/pg-nats-lab/. Reference only; NOT produced by or merged into this fault run's PASS counts."
+    },
+    {
+      "id": "EXTERNAL-LAB-PG-BACKUP-RESTORE-SUMMARY",
+      "kind": "same_host_lab",
+      "title": "pg-backup-restore-summary.json",
+      "status": "PASS_EXTERNAL_CARRIED_FORWARD_FROM_RC1",
+      "checks_passed": 6,
+      "checks_total": 6,
+      "copy": "external/labs/pg-nats-lab/pg-backup-restore-summary.json",
+      "copies": [
+        "external/labs/pg-nats-lab/pg-backup-restore-summary.json"
+      ],
+      "all_pass": true,
+      "derived_from": "schema_backup=PASS, nonempty_roundtrip=PASS, safety.protected_name_refused=True, safety.official_p3_tasks_unchanged_by_restore=True, safety.scratch_db_absent_on_official_primary=True, safety.official_db_written_by_lab=False",
+      "provenance": "CARRIED_FORWARD_FROM_RC1_IDENTICAL_BYTES",
+      "source_note": "artifacts\\pg-nats-lab/pg-backup-restore-summary.json",
+      "caveat": "Same-host PG/NATS local-lab / backup-restore evidence CARRIED FORWARD from RC.1 (identical bytes; same images/configs; NOT re-executed in RC.2), copied into RC.2 artifacts/pg-nats-lab/. Reference only; NOT produced by or merged into this fault run's PASS counts."
+    },
+    {
+      "id": "EXTERNAL-LAB-PG-ISOLATED-LAB-SUMMARY",
+      "kind": "same_host_lab",
+      "title": "pg-isolated-lab-summary.json",
+      "status": "PASS_EXTERNAL_CARRIED_FORWARD_FROM_RC1",
+      "checks_passed": 10,
+      "checks_total": 10,
+      "copy": "external/labs/pg-nats-lab/pg-isolated-lab-summary.json",
+      "copies": [
+        "external/labs/pg-nats-lab/pg-isolated-lab-summary.json"
+      ],
+      "all_pass": true,
+      "derived_from": "checks[]",
+      "provenance": "CARRIED_FORWARD_FROM_RC1_IDENTICAL_BYTES",
+      "source_note": "artifacts\\pg-nats-lab/pg-isolated-lab-summary.json",
+      "caveat": "Same-host PG/NATS local-lab / backup-restore evidence CARRIED FORWARD from RC.1 (identical bytes; same images/configs; NOT re-executed in RC.2), copied into RC.2 artifacts/pg-nats-lab/. Reference only; NOT produced by or merged into this fault run's PASS counts."
+    }
+  ],
+  "other_references": [
+    {
+      "id": "EXTERNAL-LEAD-SCALE-SOAK-SCALE",
+      "kind": "lead_scale_soak",
+      "title": "Lead scale 100/300/1000 + short soak (scale.json)",
+      "status": "REFERENCE_ONLY",
+      "checks_passed": 7,
+      "checks_total": 8,
+      "copy": "external/lead-scale-soak/scale.json",
+      "copies": [
+        "external/lead-scale-soak/scale.json",
+        "external/lead-scale-soak/scale-console.log",
+        "external/lead-scale-soak/soak-console.log"
+      ],
+      "all_pass": false,
+      "derived_from": "checks[]",
+      "provenance": "RC2_COLLECTED",
+      "source_note": "artifacts/docker-run/p3docker-rc2-20261220-223800/scale.json",
+      "caveat": "Produced by tests/container-suite.ps1 under the same official runid/stack; short soak, NOT 24h; NOT merged into this fault run's PASS counts. scale=100:100/100 tasks, 100 agents, 2079ms; scale=300:300/300 tasks, 300 agents, 3661ms; scale=1000:1000/1000 tasks, 1000 agents, 10605ms"
+    },
+    {
+      "id": "EXTERNAL-SECURITY-AUDIT",
+      "kind": "security_audit",
+      "title": "RC.2 security audit + Trivy evidence (same runid)",
+      "status": "REFERENCE_ONLY",
+      "checks_passed": 14,
+      "checks_total": 20,
+      "copy": "external/security/summary.json",
+      "copies": [
+        "external/security/summary.json"
+      ],
+      "all_pass": false,
+      "derived_from": "checks[]",
+      "provenance": "RC2_COLLECTED",
+      "source_note": "artifacts/security/p3docker-rc2-20261220-223800",
+      "caveat": "Produced by scripts/security-audit.ps1 under the same runid; see artifacts/security/p3docker-rc2-20261220-223800 and artifacts/security/trivy. NOT merged into this fault run's PASS counts."
+    },
+    {
+      "id": "EXTERNAL-RC1-CHK01-ANOMALY",
+      "kind": "rc1_anomaly_retention",
+      "title": "RC.1 CHK01 anomaly evidence (harness-partial, retained untouched)",
+      "status": "RETROSPECTIVE_ANOMALY",
+      "checks_passed": null,
+      "checks_total": null,
+      "copy": "external/rc1-chk01-anomaly/summary.json",
+      "copies": [
+        "external/rc1-chk01-anomaly/DOCKER-CHK01.json",
+        "external/rc1-chk01-anomaly/summary.json",
+        "external/rc1-chk01-anomaly/summary.md",
+        "external/rc1-chk01-anomaly/checksums.sha256",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-corrupt-checkpoint.json",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-corrupt-checkpoint.stderr.txt",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-checkpoint-before.json",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-checkpoint-after.json",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-diagnostics.json",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-kill.txt",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-rejections.json",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-schedulers-stopped.txt",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-schedulers-started.txt",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-validate.json",
+        "external/rc1-chk01-anomaly/DOCKER-CHK01-followup-validate.json",
+        "external/rc1-chk01-anomaly/ANOMALY.md",
+        "external/rc1-chk01-anomaly/MANIFEST.json",
+        "external/rc1-chk01-anomaly/rc1-faults-summary.json",
+        "external/rc1-chk01-anomaly/netfault-selftest.txt"
+      ],
+      "summary": {
+        "rc1_chk01_status": "harness_partial",
+        "rc1_summary_sha256": "151b888090f77c120d080406df6b649166a0c6da877e72176ce77db053231b00",
+        "rc1_checksums_total": 111,
+        "rc1_checksums_ok": 111,
+        "rc1_retained_untouched": true
+      },
+      "caveat": "Historical RC.1 anomaly evidence, NOT a PASS and not part of RC.2 verification. Retained untouched per RC.2 requirement; NOT in external_evidence PASS list and NOT counted in external_evidence_items."
+    }
+  ],
+  "rc1_anomaly_retention": {
+    "source_run_dir": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940",
+    "source_summary_sha256": "151b888090f77c120d080406df6b649166a0c6da877e72176ce77db053231b00",
+    "source_checksums_sha256": "c6ea8d3938456d0278827989be18886338a677a0638a8937a2eb44d1d97c209c",
+    "checksums_total": 111,
+    "checksums_ok": 111,
+    "checksums_mismatch": [],
+    "checksums_missing": [],
+    "retained_untouched": true,
+    "copies": [
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\faults\\DOCKER-CHK01.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01.json",
+        "sha256": "b62945e58f227631eff2f5d7e7de6bcda8af1054232be19af7dfc64c921637f9"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\summary.json",
+        "copy": "external/rc1-chk01-anomaly/summary.json",
+        "sha256": "151b888090f77c120d080406df6b649166a0c6da877e72176ce77db053231b00"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\summary.md",
+        "copy": "external/rc1-chk01-anomaly/summary.md",
+        "sha256": "9786d260914fc62848d2f9e93e4a78dd1832c4ea31ec4014711667ce1f55b592"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\checksums.sha256",
+        "copy": "external/rc1-chk01-anomaly/checksums.sha256",
+        "sha256": "c6ea8d3938456d0278827989be18886338a677a0638a8937a2eb44d1d97c209c"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-corrupt-checkpoint.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-corrupt-checkpoint.json",
+        "sha256": "12d54353af03eb9285104c92a6ea2444720b5745040254856008260e88163f16"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-corrupt-checkpoint.stderr.txt",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-corrupt-checkpoint.stderr.txt",
+        "sha256": "9eba60d9f085002c72daaaf92fb6ed6467f26a1582cc0bfa1fed6a4d54ce0518"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-checkpoint-before.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-checkpoint-before.json",
+        "sha256": "31b04cdb5b92f3f9fbbfeabfb3df12bc44a71051771bbc5be487b871fc5fddfc"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-checkpoint-after.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-checkpoint-after.json",
+        "sha256": "0f22c59d8cebba2b8d3139ef1256c70ae5761a749e90b5c692077e2d09e88d5e"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-diagnostics.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-diagnostics.json",
+        "sha256": "457e4f3ed1f6292212ea108da6038642992fefae471f13bef1688be8257a04e6"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-kill.txt",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-kill.txt",
+        "sha256": "ad05cb853297b822dd47f2e60703d31aadfcff0b051317b902e983972b983ce4"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-rejections.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-rejections.json",
+        "sha256": "e948fb5080a822c50effd0e19a446e8b811e60493a270a3e30038c0c6abb8dd5"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-schedulers-stopped.txt",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-schedulers-stopped.txt",
+        "sha256": "602ed8c8dcd423a75177dd9a792120ed16683902a64b0ff949060bcb19ad8971"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-schedulers-started.txt",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-schedulers-started.txt",
+        "sha256": "7fc483420aad00b931d5d8dc8158d0e50099c4e128f2c35724c9147a31f9ff9b"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-validate.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-validate.json",
+        "sha256": "bb39f9eb3712b992baca73724aecd571f08f5c5a7f378065ed5a473f764bfe52"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\DOCKER-CHK01-followup-validate.json",
+        "copy": "external/rc1-chk01-anomaly/DOCKER-CHK01-followup-validate.json",
+        "sha256": "5a2244ada20a2e87cd9b05281aebf5cf5111a541ba9c28eccda8801322f3a060"
+      },
+      {
+        "source": "<workspace>\\p3-docker-rc2\\artifacts\\rc1-preservation\\ANOMALY.md",
+        "copy": "external/rc1-chk01-anomaly/ANOMALY.md",
+        "sha256": "2850953c9c0b4d760a219360c6537cdb4e334f790e7f7756755896251aa60edb"
+      },
+      {
+        "source": "<workspace>\\p3-docker-rc2\\artifacts\\rc1-preservation\\MANIFEST.json",
+        "copy": "external/rc1-chk01-anomaly/MANIFEST.json",
+        "sha256": "dfb3528e0664c1f87c333f8b24e358db7ed51c37d3daed7f382b0536213ea5f2"
+      },
+      {
+        "source": "<workspace>\\p3-docker-rc2\\artifacts\\rc1-preservation\\rc1-faults-summary.json",
+        "copy": "external/rc1-chk01-anomaly/rc1-faults-summary.json",
+        "sha256": "151b888090f77c120d080406df6b649166a0c6da877e72176ce77db053231b00"
+      },
+      {
+        "source": "<workspace>\\p3-docker\\artifacts\\faults\\p3docker-rc-20261220-192940\\raw\\netfault-selftest.txt",
+        "copy": "external/rc1-chk01-anomaly/netfault-selftest.txt",
+        "sha256": "dd5a80c2e89d3bd29c4c9c8a56f5310985b96358c0f06aa6a6c6b2f69989dde7"
+      }
+    ],
+    "note": "RC.1 run p3docker-rc-20261220-192940 was NOT modified; files were only read/copied. It documents the C03/C04/LEASE03/CHK01 harness-partial anomaly from RC.1 (old harness: node auto-restarted before lease expiry; CHK01 corrupted a SUCCEEDED task and reported NOT_RUN/harness-partial). RC.2 fixes are verified in THIS run; RC.1 anomaly evidence is retained as historical context only."
+  }
+}

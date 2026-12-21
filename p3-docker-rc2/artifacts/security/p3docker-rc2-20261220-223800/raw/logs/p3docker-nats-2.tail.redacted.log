@@ -1,0 +1,56 @@
+
+[1] 2026/12/20 14:48:09.053128 [INF] Starting nats-server
+[1] 2026/12/20 14:48:09.053621 [INF]   Version:  2.15.4
+[1] 2026/12/20 14:48:09.053623 [INF]   Git:      [0045630]
+[1] 2026/12/20 14:48:09.053625 [INF]   Cluster:  P3-DOCKER
+[1] 2026/12/20 14:48:09.053625 [INF]   Name:     p3-nats-2
+[1] 2026/12/20 14:48:09.053659 [INF]   Node:     ghMSzQqf
+[1] 2026/12/20 14:48:09.053660 [INF]   ID:       NDKC6X2ZG7A2PWCFXWYT7PBIGL6QPEOHTMHNWAVTVFLAXCLVJQHZFJ2C
+[1] 2026/12/20 14:48:09.053699 [INF] Using configuration file: /etc/nats/nats-2.conf (sha256:d5ce56b9b3f813c76341fc982aeecd195d48f2919038335e32fdf3310ddae3db)
+[1] 2026/12/20 14:48:09.070839 [INF] Starting http monitor on 0.0.0.0:8222
+[1] 2026/12/20 14:48:09.071010 [INF] Starting JetStream
+[1] 2026/12/20 14:48:09.071300 [INF]     _ ___ _____ ___ _____ ___ ___   _   __  __
+[1] 2026/12/20 14:48:09.071314 [INF]  _ | | __|_   _/ __|_   _| _ \ __| /_\ |  \/  |
+[1] 2026/12/20 14:48:09.071315 [INF] | || | _|  | | \__ \ | | |   / _| / _ \| |\/| |
+[1] 2026/12/20 14:48:09.071315 [INF]  \__/|___| |_| |___/ |_| |_|_\___/_/ \_\_|  |_|
+[1] 2026/12/20 14:48:09.071316 [INF] 
+[1] 2026/12/20 14:48:09.071316 [INF]          https://docs.nats.io/jetstream
+[1] 2026/12/20 14:48:09.071317 [INF] 
+[1] 2026/12/20 14:48:09.071317 [INF] ---------------- JETSTREAM ----------------
+[1] 2026/12/20 14:48:09.071318 [INF]   Strict:          true
+[1] 2026/12/20 14:48:09.071324 [INF]   Max Memory:      128.00 MB
+[1] 2026/12/20 14:48:09.071325 [INF]   Max Storage:     1.00 GB
+[1] 2026/12/20 14:48:09.071325 [INF]   Store Directory: "/data/jetstream/jetstream"
+[1] 2026/12/20 14:48:09.071326 [INF]   API Level:       5
+[1] 2026/12/20 14:48:09.071327 [INF] -------------------------------------------
+[1] 2026/12/20 14:48:09.072098 [INF] Starting JetStream cluster
+[1] 2026/12/20 14:48:09.072111 [INF] Creating JetStream metadata controller
+[1] 2026/12/20 14:48:09.073541 [INF] JetStream cluster bootstrapping
+[1] 2026/12/20 14:48:09.080407 [INF] Took 9.384354ms to start JetStream
+[1] 2026/12/20 14:48:09.082137 [INF] Listening for client connections on 0.0.0.0:4222
+[1] 2026/12/20 14:48:09.084830 [INF] Server is ready
+[1] 2026/12/20 14:48:09.084948 [INF] Cluster name is P3-DOCKER
+[1] 2026/12/20 14:48:09.086589 [INF] Listening for route connections on 0.0.0.0:6222
+[1] 2026/12/20 14:48:09.185088 [WRN] Waiting for routing to be established...
+[1] 2026/12/20 14:48:09.191862 [INF] 172.31.0.4:45660 - rid:8 - Route connection created
+[1] 2026/12/20 14:48:09.191929 [INF] 172.31.0.4:45644 - rid:9 - Route connection created
+[1] 2026/12/20 14:48:09.194538 [INF] 172.31.0.4:45676 - rid:10 - Route connection created
+[1] 2026/12/20 14:48:09.195978 [INF] 172.31.0.4:45678 - rid:11 - Route connection created
+[1] 2026/12/20 14:48:09.285500 [WRN] JetStream has not established contact with a meta leader
+[1] 2026/12/20 14:48:09.351055 [INF] 172.31.0.5:43244 - rid:12 - Route connection created
+[1] 2026/12/20 14:48:09.351094 [INF] 172.31.0.5:43258 - rid:13 - Route connection created
+[1] 2026/12/20 14:48:09.352227 [INF] 172.31.0.5:43264 - rid:14 - Route connection created
+[1] 2026/12/20 14:48:09.353523 [INF] 172.31.0.5:43270 - rid:15 - Route connection created
+[1] 2026/12/20 14:48:09.450272 [INF] Self is new JetStream cluster metadata leader
+[1] 2026/12/20 14:48:13.064732 [ERR] Error trying to connect to route (attempt 1): lookup for host "p3-nats-3": lookup p3-nats-3 on 127.0.0.11:53: no such host
+[1] 2026/12/20 14:48:13.064741 [ERR] Error trying to connect to route (attempt 1): lookup for host "p3-nats-3": lookup p3-nats-3 on 127.0.0.11:53: no such host
+[1] 2026/12/20 14:48:13.064765 [ERR] Error trying to connect to route (attempt 1): lookup for host "p3-nats-1": lookup p3-nats-1 on 127.0.0.11:53: no such host
+[1] 2026/12/20 14:48:13.064766 [ERR] Error trying to connect to route (attempt 1): lookup for host "p3-nats-1": lookup p3-nats-1 on 127.0.0.11:53: no such host
+[1] 2026/12/20 14:48:14.065562 [INF] 172.31.0.5:6222 - rid:16 - Route connection created (p3-nats-1:6222)
+[1] 2026/12/20 14:48:14.065627 [INF] 172.31.0.4:6222 - rid:17 - Route connection created (p3-nats-3:6222)
+[1] 2026/12/20 14:48:14.065636 [INF] 172.31.0.5:6222 - rid:18 - Route connection created (p3-nats-1:6222)
+[1] 2026/12/20 14:48:14.065690 [INF] 172.31.0.4:6222 - rid:19 - Route connection created (p3-nats-3:6222)
+[1] 2026/12/20 14:48:14.065792 [INF] 172.31.0.5:6222 - rid:18 - Router connection closed: Duplicate Route - Remote: p3-nats-1, Host: p3-nats-1:6222
+[1] 2026/12/20 14:48:14.065796 [INF] 172.31.0.4:6222 - rid:17 - Router connection closed: Duplicate Route - Remote: p3-nats-3, Host: p3-nats-3:6222
+[1] 2026/12/20 14:48:14.065930 [INF] 172.31.0.5:6222 - rid:16 - Router connection closed: Duplicate Route - Remote: p3-nats-1, Host: p3-nats-1:6222
+[1] 2026/12/20 14:48:14.065969 [INF] 172.31.0.4:6222 - rid:19 - Router connection closed: Duplicate Route - Remote: p3-nats-3, Host: p3-nats-3:6222

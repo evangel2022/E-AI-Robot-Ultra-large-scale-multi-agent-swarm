@@ -1,0 +1,162 @@
+{
+  "id": "DOCKER-C02",
+  "name": "scheduler-3 graceful stop/start during active workload -> workflow completes",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "DOCKER_CONTAINER",
+  "status": "PASS",
+  "passed": true,
+  "injected_at": "2026-12-20T14:49:22.273Z",
+  "recovered_at": "2026-12-20T14:49:34.877Z",
+  "recovery_ms": 12604,
+  "command": "docker stop -t 5 p3docker-scheduler-3; sleep 2; docker start p3docker-scheduler-3; wait workflow; validate",
+  "before": {
+    "workflow_id": "rc2df-2249-c02",
+    "workflow": {
+      "status": "RUNNING",
+      "state_version": 1,
+      "finished_at": null,
+      "created_at": "2026-12-20T22:49:21.733141+08:00"
+    },
+    "counts": {
+      "total": 120,
+      "pending": 59,
+      "leased": 7,
+      "running": 54,
+      "succeeded": 0,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 0,
+      "distinct_tasks": 0,
+      "min_token": null,
+      "max_token": null
+    },
+    "effects": {
+      "count": 0,
+      "distinct_tasks": 0
+    },
+    "checkpoints": {
+      "count": 21,
+      "tasks_with_checkpoint": 21,
+      "max_version": 1
+    },
+    "outbox": {
+      "count": 0,
+      "pending": 0,
+      "published": 0
+    },
+    "rejections": 120,
+    "events": 137,
+    "event_types": {
+      "ACQUIRED": 61,
+      "CHECKPOINT_SAVED": 21,
+      "STARTED": 54,
+      "WORKFLOW_CREATED": 1
+    }
+  },
+  "after": {
+    "workflow_id": "rc2df-2249-c02",
+    "workflow": {
+      "status": "SUCCEEDED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:49:24.668772+08:00",
+      "created_at": "2026-12-20T22:49:21.733141+08:00"
+    },
+    "counts": {
+      "total": 120,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 120,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": {
+      "count": 120,
+      "distinct_tasks": 120,
+      "min_token": 182,
+      "max_token": 301
+    },
+    "effects": {
+      "count": 120,
+      "distinct_tasks": 120
+    },
+    "checkpoints": {
+      "count": 960,
+      "tasks_with_checkpoint": 120,
+      "max_version": 8
+    },
+    "outbox": {
+      "count": 121,
+      "pending": 121,
+      "published": 0
+    },
+    "rejections": 220,
+    "events": 1562,
+    "event_types": {
+      "ACQUIRED": 120,
+      "CHECKPOINT_SAVED": 960,
+      "RENEWED": 240,
+      "RESULT_COMMITTED": 120,
+      "STARTED": 120,
+      "WORKFLOW_CREATED": 1,
+      "WORKFLOW_FINALIZED": 1
+    }
+  },
+  "checks": [
+    {
+      "name": "seed_ok",
+      "pass": true,
+      "detail": "workflow=rc2df-2249-c02"
+    },
+    {
+      "name": "workload_active_before_stop",
+      "pass": true,
+      "detail": "leased_or_running=42 after 148 ms"
+    },
+    {
+      "name": "scheduler_stopped_then_restarted",
+      "pass": true,
+      "detail": "pid 16383->19753; stop_ms=5218; healthy_ms=12501"
+    },
+    {
+      "name": "workflow_succeeded",
+      "pass": true,
+      "detail": "status=SUCCEEDED; wait_ms=102"
+    },
+    {
+      "name": "all_tasks_succeeded_no_failed",
+      "pass": true,
+      "detail": "succeeded=120/120 failed=0 pending=0 running=0"
+    },
+    {
+      "name": "one_result_per_task",
+      "pass": true,
+      "detail": "results=120 distinct=120"
+    },
+    {
+      "name": "one_effect_per_task",
+      "pass": true,
+      "detail": "effects=120 distinct=120"
+    },
+    {
+      "name": "tools_validate_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True checks=19/19"
+    }
+  ],
+  "evidence_files": [
+    "raw/DOCKER-C02-seed.json",
+    "raw/DOCKER-C02-validate.json",
+    "raw/DOCKER-C02-stop-start.txt",
+    "db/DOCKER-C02-after.json",
+    "raw/DOCKER-C02-inspect-p3docker-scheduler-3.json",
+    "raw/DOCKER-C02-p3docker-scheduler-1.log",
+    "raw/DOCKER-C02-p3docker-scheduler-2.log",
+    "raw/DOCKER-C02-p3docker-scheduler-3.log"
+  ],
+  "limitations": [
+    "Single-host Docker Desktop; graceful stop drains in-flight ticks; no multi-host claim."
+  ]
+}

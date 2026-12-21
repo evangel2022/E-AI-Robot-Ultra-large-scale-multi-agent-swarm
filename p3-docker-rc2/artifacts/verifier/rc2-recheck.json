@@ -1,0 +1,229 @@
+{
+  "schema_version": "p3-docker-rc2-recheck-1.0",
+  "generated_at": "2026-12-20T16:27:53Z",
+  "kind": "FINAL_PACKAGE_RECHECK",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "run_dir": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800",
+  "rc2_candidate_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2",
+  "rc2_tar": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+  "rc2_tar_sha256": "1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8",
+  "prior_rc2_tar_sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+  "tar_rebuilt_after_verification": true,
+  "expected_rc2_tar_sha": "1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8",
+  "rc2_tar_members": 10888,
+  "rc2_tar_top_level": [
+    "p3-docker-rc.2"
+  ],
+  "rc2_sha256sums_sha256": "0f27504756ebf0443584f608eccd97420a4493b1f2ed6d5579b63224106f5b4a",
+  "rc2_manifest_file_count": 9055,
+  "rc2_manifest_total_bytes": 437319208,
+  "rc2_manifest_version": "0.3.0-docker-rc.2",
+  "rc1_sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+  "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2",
+  "prior_verification_sha256": "6beacd9ffb4e8ffdb3e7024654e2acdf697efccedba4af13c8a4a7443bb1b554",
+  "prior_tamper_sha256": "0e7c3c3111ab8d74dcf7108af0e432f92ec3259ad2dc4fd017285603901a142e",
+  "prior_local_docker_verdict": "PASS",
+  "prior_rc_verdict": "PASS_WITH_RESERVATIONS",
+  "prior_commit_review_verdict": "READY_WITH_RESERVATIONS",
+  "prior_checks_total": 54,
+  "prior_checks_passed": 54,
+  "checks_total": 11,
+  "checks_passed": 11,
+  "checks_failed": 0,
+  "recheck_passed": true,
+  "checks": [
+    {
+      "id": "baseline.rc1_retention_sha256sums_8916_and_tar",
+      "passed": true,
+      "detail": "RC.1 retained: 8916/8916 checksums, SHA256SUMS sha=14da30e8d82d5174, tar sha=014d37384149bd91, 8918 files",
+      "evidence": {
+        "rc1_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc",
+        "issues": [],
+        "sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+        "checksums": {
+          "path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc/SHA256SUMS.txt",
+          "entries": 8916,
+          "verified": 8916,
+          "mismatched": 0,
+          "missing": 0,
+          "issues": []
+        },
+        "rc1_disk_files": 8918,
+        "manifest_version": "0.3.0-docker-rc.1",
+        "manifest_run_id": "p3docker-rc-20261220-192940",
+        "manifest_sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+        "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2",
+        "rc1_tar_bytes": 91805594
+      }
+    },
+    {
+      "id": "baseline.rc2_manifest_and_manifest_json",
+      "passed": true,
+      "detail": "RC.2 manifest: 9055/9055 checksums verified, MANIFEST.json version=0.3.0-docker-rc.2 run_id=p3docker-rc2-20261220-223800, coverage 9055 files, 437319208 bytes",
+      "evidence": {
+        "rc_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2",
+        "expected_version": "0.3.0-docker-rc.2",
+        "issues": [],
+        "sha256sums": {
+          "path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2/SHA256SUMS.txt",
+          "entries": 9055,
+          "verified": 9055,
+          "mismatched": 0,
+          "missing": 0,
+          "issues": []
+        },
+        "sha256sums_sha256": "0f27504756ebf0443584f608eccd97420a4493b1f2ed6d5579b63224106f5b4a",
+        "manifest": {
+          "path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2/MANIFEST.json",
+          "keys": [
+            "created_at",
+            "file_count",
+            "name",
+            "notes",
+            "p0_p2_baseline_manifest_sha256",
+            "p3_baseline_manifest_sha256",
+            "rc1_manifest_sha256",
+            "rc1_tar_sha256",
+            "rc_verdict",
+            "run_id",
+            "sha256sums_excludes",
+            "sha256sums_sha256",
+            "total_bytes",
+            "version"
+          ]
+        },
+        "manifest_version": "0.3.0-docker-rc.2",
+        "manifest_run_id": "p3docker-rc2-20261220-223800",
+        "manifest_file_count": 9055,
+        "manifest_total_bytes": 437319208,
+        "manifest_rc_verdict": "READY_WITH_RESERVATIONS",
+        "rc_files": 9055,
+        "rc_total_bytes": 437319208,
+        "coverage_missing": [],
+        "coverage_extra": [],
+        "entries": 9055,
+        "verified": 9055
+      }
+    },
+    {
+      "id": "baseline.rc2_tar_sha256_and_structure",
+      "passed": true,
+      "detail": "RC.2 tar: sha256=1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8 size=89.3MB members=10888 top=['p3-docker-rc.2']",
+      "evidence": {
+        "tar_path": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+        "issues": [],
+        "sha256": "1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8",
+        "bytes": 93676995,
+        "sidecar_sha256": "1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8",
+        "sidecar_name": "p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+        "expected_sha256": "1ca63d429219d96a794c0d99d0441616b05310c627ebc7d8b19709f66ce8ccb8",
+        "members": 10888,
+        "top_level": [
+          "p3-docker-rc.2"
+        ],
+        "embedded_manifest_sha256": "3e2a1f3928db0a2eb1a45850ad8d76097ba17df9558129cbededa6b947acbccb",
+        "embedded_version": "0.3.0-docker-rc.2",
+        "embedded_run_id": "p3docker-rc2-20261220-223800",
+        "embedded_sums_sha256": "0f27504756ebf0443584f608eccd97420a4493b1f2ed6d5579b63224106f5b4a"
+      }
+    },
+    {
+      "id": "baseline.rc2_workspace_hygiene_env_and_version",
+      "passed": true,
+      "detail": "RC.2 hygiene: VERSION=0.3.0-docker-rc.2, .env absent (0 outside .env.example), .env.example 12 keys placeholder-only",
+      "evidence": {
+        "workspace": "<workspace>/p3-docker-rc2",
+        "issues": [],
+        "version": "0.3.0-docker-rc.2",
+        "env_files": [],
+        "env_example_keys": [
+          "COMPOSE_PROJECT_NAME",
+          "P3_DB_NAME",
+          "P3_DB_PASSWORD",
+          "P3_DB_USER",
+          "P3_IMAGE_TAG",
+          "P3_LEASE_TTL_MS",
+          "P3_NODE_AGENTS",
+          "P3_RENEW_INTERVAL_MS",
+          "P3_REPL_PASSWORD",
+          "P3_RUNTIME_DOCKERFILE",
+          "P3_SCHED_CLAIM_BATCH",
+          "P3_SCHED_TICK_MS"
+        ],
+        "forbidden_rc1_secret_count": 2,
+        "secret_placeholder_check": {
+          "P3_DB_PASSWORD": "placeholder",
+          "P3_REPL_PASSWORD": "placeholder"
+        }
+      }
+    },
+    {
+      "id": "package.verify_source.verify.py_matches",
+      "passed": true,
+      "detail": "verify.py sha256 packaged=208a30c24320aabd current=208a30c24320aabd",
+      "evidence": {
+        "packaged": "208a30c24320aabd0b6f9d676b3f8cc73ecd6e65a1bd424b52b4ff2095075806",
+        "current": "208a30c24320aabd0b6f9d676b3f8cc73ecd6e65a1bd424b52b4ff2095075806"
+      }
+    },
+    {
+      "id": "package.verify_source.tamper.py_matches",
+      "passed": true,
+      "detail": "tamper.py sha256 packaged=f270b5990fe7a2d4 current=f270b5990fe7a2d4",
+      "evidence": {
+        "packaged": "f270b5990fe7a2d4067d72a5941654308bb7cb41bc5e6cde8ab3ddde6bc21311",
+        "current": "f270b5990fe7a2d4067d72a5941654308bb7cb41bc5e6cde8ab3ddde6bc21311"
+      }
+    },
+    {
+      "id": "package.verify_source.make_report.py_matches",
+      "passed": true,
+      "detail": "make_report.py sha256 packaged=b216bb08815edb14 current=b216bb08815edb14",
+      "evidence": {
+        "packaged": "b216bb08815edb14d82728e95069396fc91d1560a8b77b6e31c1d7fe3080130e",
+        "current": "b216bb08815edb14d82728e95069396fc91d1560a8b77b6e31c1d7fe3080130e"
+      }
+    },
+    {
+      "id": "package.embedded_verification.json_matches",
+      "passed": true,
+      "detail": "embedded verification.json sha256=6beacd9ffb4e8ffd, artifacts/verifier copy=6beacd9ffb4e8ffd",
+      "evidence": {
+        "embedded_sha256": "6beacd9ffb4e8ffdb3e7024654e2acdf697efccedba4af13c8a4a7443bb1b554",
+        "artifacts_sha256": "6beacd9ffb4e8ffdb3e7024654e2acdf697efccedba4af13c8a4a7443bb1b554"
+      }
+    },
+    {
+      "id": "package.embedded_tamper_summary.json_matches",
+      "passed": true,
+      "detail": "embedded tamper_summary.json sha256=0e7c3c3111ab8d74, artifacts/verifier copy=0e7c3c3111ab8d74",
+      "evidence": {
+        "embedded_sha256": "0e7c3c3111ab8d74dcf7108af0e432f92ec3259ad2dc4fd017285603901a142e",
+        "artifacts_sha256": "0e7c3c3111ab8d74dcf7108af0e432f92ec3259ad2dc4fd017285603901a142e"
+      }
+    },
+    {
+      "id": "package.prior_verification_identity",
+      "passed": true,
+      "detail": "prior verification: run_id='p3docker-rc2-20261220-223800' local='PASS' commit_review_verdict='READY_WITH_RESERVATIONS' checks=54/54",
+      "evidence": {
+        "run_id": "p3docker-rc2-20261220-223800",
+        "local_docker_verdict": "PASS",
+        "commit_review_verdict": "READY_WITH_RESERVATIONS",
+        "checks_total": 54,
+        "checks_passed": 54
+      }
+    },
+    {
+      "id": "package.prior_tamper_all_passed",
+      "passed": true,
+      "detail": "prior tamper: 30/30 detected, control_clean=True, source_unchanged=True",
+      "evidence": {
+        "case_count": 30,
+        "cases_detected": 30,
+        "all_passed": true
+      }
+    }
+  ],
+  "failed_checks": []
+}

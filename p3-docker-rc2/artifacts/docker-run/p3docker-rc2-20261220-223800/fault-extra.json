@@ -1,0 +1,331 @@
+{
+  "run_id": "p3docker-rc2-20261220-223800",
+  "started_at": "2026-12-20T23:13:16.0561700+08:00",
+  "finished_at": "2026-12-20T23:13:30.1777645+08:00",
+  "label": "DOCKER_CONTAINER_SINGLE_HOST",
+  "fault": "node container stop(-t 1) mid-workload -> lease expiry -> takeover + checkpoint resume -> old node restart",
+  "workflow": "p3docker-rc2-20261220-223800-nodefault-b",
+  "node": "p3-node-1",
+  "stop_ms": 1234.0,
+  "recovery_ms": 6119.0,
+  "before": {
+    "owned": 12,
+    "tokens": [
+      2492,
+      2493,
+      2494,
+      2495,
+      2496,
+      2497,
+      2498,
+      2499,
+      2500,
+      2501,
+      2502,
+      2503
+    ],
+    "counts": {
+      "succeeded": 0,
+      "running": 12,
+      "pending": 0
+    }
+  },
+  "after": {
+    "workflow": "SUCCEEDED",
+    "counts": {
+      "succeeded": 12,
+      "failed": 0,
+      "pending": 0,
+      "running": 0
+    },
+    "results": 12,
+    "effects": 12,
+    "takeovers": 12,
+    "owners": [
+      {
+        "node": "p3-node-2",
+        "tasks": 12
+      }
+    ],
+    "tokens": [
+      2504,
+      2505,
+      2506,
+      2507,
+      2508,
+      2509,
+      2510,
+      2511,
+      2512,
+      2513,
+      2514,
+      2515
+    ],
+    "checkpoints": 240,
+    "checkpoints_from_other_nodes": 116
+  },
+  "after_restart": {
+    "workflow": "SUCCEEDED",
+    "results": 12,
+    "effects": 12,
+    "unique_result_tasks": 12
+  },
+  "checks": [
+    {
+      "name": "node_fault.node1_holds_active_leases",
+      "pass": true,
+      "detail": "active leases on p3-node-1 before stop=12"
+    },
+    {
+      "name": "node_fault.workflow_succeeded_after_node_stop",
+      "pass": true,
+      "detail": "workflow=SUCCEEDED recovery_ms=6119 stop_ms=1234"
+    },
+    {
+      "name": "node_fault.all_12_results_one_each",
+      "pass": true,
+      "detail": "results=12 succeeded=12 failed=0"
+    },
+    {
+      "name": "node_fault.takeover_happened",
+      "pass": true,
+      "detail": "TAKEOVER events=12; checkpoints from other nodes=116"
+    },
+    {
+      "name": "node_fault.old_node_has_no_effective_result_after_stop",
+      "pass": true,
+      "detail": "result owners={\"node\":\"p3-node-2\",\"tasks\":12}"
+    },
+    {
+      "name": "node_fault.tools_validate_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True"
+    },
+    {
+      "name": "node_fault.old_node_rejoined_healthy",
+      "pass": true,
+      "detail": "health=healthy"
+    },
+    {
+      "name": "node_fault.no_duplicate_or_old_token_result_after_rejoin",
+      "pass": true,
+      "detail": "results=12 unique=12 effects=12"
+    }
+  ],
+  "all_pass": true,
+  "validate": {
+    "checks": [
+      {
+        "detail": "workflow p3docker-rc2-20261220-223800-nodefault-b found (status=SUCCEEDED, state_version=2)",
+        "name": "workflow_exists",
+        "pass": true
+      },
+      {
+        "detail": "12 task(s) terminal",
+        "name": "all_tasks_terminal",
+        "pass": true
+      },
+      {
+        "detail": "workflow.status=SUCCEEDED expected=SUCCEEDED (succeeded=12, failed=0, cancelled=0)",
+        "name": "workflow_status_matches_tasks",
+        "pass": true
+      },
+      {
+        "detail": "status=SUCCEEDED state_version=2 finished_at_ms=Some(1797779603242)",
+        "name": "workflow_terminal_fields",
+        "pass": true
+      },
+      {
+        "detail": "12 task(s): input_digest==sha256(payload), steps mirror, task-scoped unique idempotency_key (dup_keys=0)",
+        "name": "task_inputs_and_keys",
+        "pass": true
+      },
+      {
+        "detail": "12 terminal task(s): completed_at/state_version/result_ref/last_error consistent",
+        "name": "task_terminal_fields",
+        "pass": true
+      },
+      {
+        "detail": "12 succeeded task(s): result.output == p3_core::execute_pure and output_digest recomputed (12 checked)",
+        "name": "outputs_recomputed",
+        "pass": true
+      },
+      {
+        "detail": "results=12 final_effects=12 succeeded=12 failed=0 cancelled=0; failed/cancelled have 0 results/effects",
+        "name": "one_result_one_effect_per_succeeded",
+        "pass": true
+      },
+      {
+        "detail": "24 grant event(s): per-task tokens strictly increasing, first=ACQUIRED, later=TAKEOVER with previous_* links, generation/attempt rank, task token==latest grant",
+        "name": "lease_event_tokens_monotonic",
+        "pass": true
+      },
+      {
+        "detail": "24 distinct lease_id(s), 24 distinct grant token(s): one owner/node/token/generation per lease, one owner/lease per token",
+        "name": "lease_single_owner_per_lease_and_token",
+        "pass": true
+      },
+      {
+        "detail": "12 task(s), 12 p3_leases row(s): latest grant owner/node/token/generation/lease_id match; terminal SUCCEEDED/FAILED lease EXPIRED; CANCELLED lease not ACTIVE",
+        "name": "lease_table_matches_latest_grant",
+        "pass": true
+      },
+      {
+        "detail": "every result and final effect uses the task's latest fencing token/lease/owner/node/generation; generic effects only use actual grant tokens",
+        "name": "results_effects_use_latest_fence",
+        "pass": true
+      },
+      {
+        "detail": "0 stale_fencing_token rejection(s) {}: rejection token older than current grant; no result/final effect/RESULT_COMMITTED event under a stale token",
+        "name": "stale_token_rejections_never_committed",
+        "pass": true
+      },
+      {
+        "detail": "240 checkpoint(s) across 12 task(s): surviving versions contiguous, blob sha256==state_digest re-hashed (strict: any tampered blob fails), canonical state, validate_state passes, resume==execute_pure, CHECKPOINT_SAVED events and current_* pointers match (240 resume recomputations)",
+        "name": "checkpoint_chains_valid",
+        "pass": true
+      },
+      {
+        "detail": "terminal events result=12 failed=0 cancelled=0 match task statuses; state_version monotonic and terminal event==task.state_version; RESULT_COMMITTED token/digest/lease match",
+        "name": "terminal_events_and_state_versions",
+        "pass": true
+      },
+      {
+        "detail": "workflow_result row: status/counts/aggregate_digest/summary match p3_store::compute_workflow_aggregate (all-success digest over sorted (task_id, output_digest); else status/counts digest) aggregate=f65a09ae8f9e1cfc7d4fd0df5a3cd8c4b88c14657d206cfbc1fddece37a80cfc",
+        "name": "workflow_result_aggregate",
+        "pass": true
+      },
+      {
+        "detail": "WORKFLOW_CREATED x1, WORKFLOW_FINALIZED x1, WORKFLOW_CANCELLED x0; finalized detail counts/aggregate match",
+        "name": "workflow_events",
+        "pass": true
+      },
+      {
+        "detail": "13 outbox row(s): result_committed=12 (one per succeeded task, fence/digest match), workflow_finalized=1 (exactly 1), unknown=0; each event_id maps to p3_events",
+        "name": "outbox_exactly_once",
+        "pass": true
+      },
+      {
+        "detail": "counter=2515 max_token_any=2515 (task=2515, lease=2515, result=2515, checkpoint=2515, effect=2515, event=2515), grant_events=2515 distinct_tokens=2515, active_tasks=0, active_leases=0, quiescent=true",
+        "name": "fencing_counter_authority",
+        "pass": true
+      }
+    ],
+    "checks_passed": 19,
+    "checks_total": 19,
+    "command": "validate",
+    "counts": {
+      "checkpoint_blobs": 240,
+      "checkpoints": 240,
+      "effects": 12,
+      "final_effects": 12,
+      "grants": 24,
+      "outbox": {
+        "pending": 13,
+        "published": 0,
+        "result_committed": 12,
+        "total": 13,
+        "workflow_finalized": 1
+      },
+      "rejections": 48,
+      "results": 12,
+      "tasks": {
+        "cancelled": 0,
+        "failed": 0,
+        "leased": 0,
+        "pending": 0,
+        "running": 0,
+        "succeeded": 12,
+        "total": 12
+      },
+      "workflow_status": "SUCCEEDED"
+    },
+    "ok": true,
+    "stats": {
+      "active_leases_global": 0,
+      "active_tasks_global": 0,
+      "aggregate_digest": "f65a09ae8f9e1cfc7d4fd0df5a3cd8c4b88c14657d206cfbc1fddece37a80cfc",
+      "cancelled": 0,
+      "checkpoints": 240,
+      "counter_eq_max_token": true,
+      "counter_ge_all_tokens": true,
+      "counter_max_token": 2515,
+      "effects": 12,
+      "failed": 0,
+      "grants": 24,
+      "lease_held_rejections": 48,
+      "max_rejection_fencing_token": 461,
+      "max_token_any": 2515,
+      "quiescent": true,
+      "rejections_total": 48,
+      "results": 12,
+      "stale_fencing_token_rejections": 0,
+      "succeeded": 12,
+      "task_count": 12,
+      "tokens_by_task": {
+        "p3docker-rc2-20261220-223800-nodefault-b-task-001": [
+          2492,
+          2504
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-002": [
+          2493,
+          2505
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-003": [
+          2494,
+          2506
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-004": [
+          2495,
+          2507
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-005": [
+          2496,
+          2508
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-006": [
+          2497,
+          2509
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-007": [
+          2498,
+          2510
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-008": [
+          2499,
+          2511
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-009": [
+          2500,
+          2512
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-010": [
+          2501,
+          2513
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-011": [
+          2502,
+          2514
+        ],
+        "p3docker-rc2-20261220-223800-nodefault-b-task-012": [
+          2503,
+          2515
+        ]
+      },
+      "workflow_id": "p3docker-rc2-20261220-223800-nodefault-b",
+      "workflow_result_aggregate_digest": "f65a09ae8f9e1cfc7d4fd0df5a3cd8c4b88c14657d206cfbc1fddece37a80cfc",
+      "workflow_status": "SUCCEEDED"
+    },
+    "workflow": {
+      "created_at_ms": 1797779596539,
+      "finished_at_ms": 1797779603242,
+      "metadata": {},
+      "state_version": 2,
+      "status": "SUCCEEDED",
+      "title": "Docker RC node failure domain",
+      "updated_at_ms": 1797779603242,
+      "workflow_id": "p3docker-rc2-20261220-223800-nodefault-b"
+    },
+    "workflow_id": "p3docker-rc2-20261220-223800-nodefault-b"
+  }
+}

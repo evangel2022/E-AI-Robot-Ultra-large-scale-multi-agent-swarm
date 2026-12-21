@@ -1,0 +1,4 @@
+{"Containers":"7","CreatedAt":"2026-12-20 19:27:58 +0800 CST","CreatedSince":"4 hours ago","Digest":"\u003cnone\u003e","ID":"6dbd9b05d5cb","Repository":"p3-runtime","SharedSize":"N/A","Size":"351MB","Tag":"local","UniqueSize":"N/A"}
+{"Containers":"2","CreatedAt":"2026-12-20 19:20:58 +0800 CST","CreatedSince":"4 hours ago","Digest":"\u003cnone\u003e","ID":"c31ef0840dfd","Repository":"p3-postgres","SharedSize":"N/A","Size":"637MB","Tag":"local","UniqueSize":"N/A"}
+{"Containers":"3","CreatedAt":"2026-12-20 19:20:35 +0800 CST","CreatedSince":"4 hours ago","Digest":"\u003cnone\u003e","ID":"b9732bc7bc31","Repository":"p3-nats","SharedSize":"N/A","Size":"40.8MB","Tag":"local","UniqueSize":"N/A"}
+{"Containers":"0","CreatedAt":"2026-12-20 19:16:36 +0800 CST","CreatedSince":"4 hours ago","Digest":"\u003cnone\u003e","ID":"7f9e3e8d33ea","Repository":"p3-netfault","SharedSize":"N/A","Size":"29.7MB","Tag":"local","UniqueSize":"N/A"}

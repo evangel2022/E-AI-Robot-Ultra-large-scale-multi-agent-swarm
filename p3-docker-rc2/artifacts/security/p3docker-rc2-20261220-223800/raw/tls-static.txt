@@ -1,0 +1,7 @@
+P3 DB ssl setting: off
+P3 runtime DSN env uses sslmode=disable (compose x-p3-env)
+compose.yaml mentions tls/mtls/ssl certs: False
+NATS configs with tls{} or authorization{}:  (count=0)
+p3/infra/tls files (templates/docs only, not mounted into containers): gen-local-certs.sh, nats-accounts.conf.example, nats-server-mtls.conf.example, pg_hba.tls.example, pg_ident.conf.example, pg-tls.conf.example, README.md, roles-login.example.sql, roles.sql
+cert/tls mounts in p3docker containers: 0
+P3 standby ssl setting: n/a

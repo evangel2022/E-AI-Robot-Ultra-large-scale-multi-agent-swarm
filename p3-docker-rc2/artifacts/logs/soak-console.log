@@ -1,0 +1,8 @@
+[22:54:45] soak start requested=660s (NOT 24h)
+[22:55:23] restart p3docker-node-4 at 12.7899914s health=healthy
+[22:56:16] restart p3docker-scheduler-2 at 70.7016669s health=healthy
+[22:57:36] restart p3docker-node-2 at 145.4500675s health=healthy
+[22:59:44] restart p3docker-scheduler-1 at 278.8588021s health=healthy
+[23:02:52] restart p3docker-node-3 at 461.3792267s health=healthy
+[23:05:45] soak loop ended batches=50 duration_ms=660593; validating ...
+[23:07:09] soak done all_pass=False actual_ms=743788 batches=50 samples=51 span_ms=650399 restarts=5 tasks=/

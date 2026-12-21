@@ -1,0 +1,17 @@
+{
+  "name": "p3-docker-rc",
+  "version": "0.3.0-docker-rc.1",
+  "run_id": "p3docker-rc-20261220-192940",
+  "rc_verdict": "PASS_WITH_RESERVATIONS",
+  "created_at": "2026-12-20T20:03:35.0160915+08:00",
+  "file_count": 8916,
+  "total_bytes": 425981474,
+  "sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+  "sha256sums_excludes": [
+    "SHA256SUMS.txt",
+    "MANIFEST.json"
+  ],
+  "p3_baseline_manifest_sha256": "99fbe8bddb6d6aa7f1b5ca9d40dd1a6563adc31603338036e561ad165db05d0d",
+  "p0_p2_baseline_manifest_sha256": "f560c4991ae2c07cdd0c47e9c08c21fb8cd8f0842baa8607f7027962f4f26f2a",
+  "notes": "Local Release Candidate only; not published. Single-host Docker multi-container; 24h soak NOT_RUN (reservation); real multi-host out of scope/not verified; runtime image official run used Dockerfile.fast (prebuilt WSL binaries) because Docker build apt network stalled; multi-stage Dockerfile is the source-build path."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "DOCKER-NET03",
+  "name": "scenario NET03 NOT_RUN in this run (not selected by phase 'core')",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "NETWORK",
+  "status": "NOT_RUN",
+  "passed": false,
+  "injected_at": null,
+  "recovered_at": null,
+  "recovery_ms": null,
+  "command": "NOT_RUN: scenario not executed by this fault-suite invocation (-Phase core); no claim made.",
+  "before": null,
+  "after": null,
+  "checks": [],
+  "evidence_files": [],
+  "limitations": [
+    "NOT_RUN: one-way iptables OUTPUT drop fault was not executed in this RC.2 run (not selected by -Phase 'core'; lead direction: NET optional / timebox). No network-partition claim is made from this run.",
+    "Any evidence for this scenario comes only from external evidence explicitly referenced under external/ (lead container core suite, fault-extra, PG/NATS local labs, backup/restore); it was NOT produced by this fault run and is not merged into this run's PASS counts."
+  ]
+}

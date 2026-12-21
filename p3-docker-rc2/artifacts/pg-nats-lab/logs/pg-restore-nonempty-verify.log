@@ -1,0 +1,15 @@
+=== pg_restore 2026-12-20T11:28:51Z ===
+backup: <workspace>/p3-docker/artifacts/pg-nats-lab/backups/pgrestore-seeded.dump
+target container: p3pgtest-restore  scratch db: p3swarm_restore_verify
+pgrestore-seeded.dump: OK
+--- dropping/creating fresh scratch database 'p3swarm_restore_verify' ---
+NOTICE:  database "p3swarm_restore_verify" does not exist, skipping
+DROP DATABASE
+CREATE DATABASE
+--- restoring archive (custom format, --no-owner --no-privileges --exit-on-error) ---
+pg_restore exit=0
+--- verifying restored catalog/counts against pgrestore-seeded.dump.meta ---
+tables expected=16 restored=16 mismatches=0
+RESTORE VERIFY: PASS (all table names and row counts match backup metadata)
+scratch database 'p3swarm_restore_verify' KEPT in container 'p3pgtest-restore' (drop manually when done)
+report: <workspace>/p3-docker/artifacts/pg-nats-lab/logs/pg-restore-nonempty-verify.log

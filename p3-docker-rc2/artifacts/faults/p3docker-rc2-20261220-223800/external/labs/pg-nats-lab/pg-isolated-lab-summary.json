@@ -1,0 +1,115 @@
+{
+  "lab": "P3 Docker RC PostgreSQL 16 primary/standby (isolated p3pgtest pair)",
+  "scope": "single-host Docker bridge; LOCAL_LAB only; manual promotion helper; not multi-host/automatic failover",
+  "image": "p3-postgres:local (FROM postgres:16)",
+  "containers": [
+    "p3pgtest-primary (hostname/net alias p3-postgres-primary)",
+    "p3pgtest-standby (hostname p3-postgres-standby)"
+  ],
+  "network": "p3pgtest-net",
+  "volumes": [
+    "p3pgtest-pg-primary-data",
+    "p3pgtest-pg-standby-data"
+  ],
+  "no_host_ports": true,
+  "run_utc": "2026-12-20T11:24:29Z..2026-12-20T11:24:43Z",
+  "settings": {
+    "synchronous_standby_names": "*",
+    "synchronous_commit": "on",
+    "wal_level": "replica",
+    "hot_standby": "on",
+    "max_wal_senders": 10,
+    "pg_version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg13+2)"
+  },
+  "facts": {
+    "old_primary_stopped": "true",
+    "committed_row_visible_on_standby": "true",
+    "pre_failover_rows": "3",
+    "rpo0_committed_rows_retained": "true",
+    "primary_ready_ms": "1631",
+    "promoted_in_recovery": "f",
+    "rows_after_standby_restart": "2",
+    "pre_failover_fencing_counter": "10",
+    "promote_rc": "0",
+    "note": "Manual promotion only; old primary not rejoined; application DSN switch to promoted standby not automated/verified.",
+    "pre_failover_lsn": "0/302C190",
+    "post_promote_write_rc": "0",
+    "standby_ready_ms": "3072",
+    "post_failover_fencing_counter": "20",
+    "pg_stat_replication": "walreceiver|streaming|sync|1",
+    "post_failover_rows": "4",
+    "write_blocked_while_standby_down": "true",
+    "fencing_counter_nonrollback": "true",
+    "standby_recover_ms": "199",
+    "post_failover_sync_names": "",
+    "promote_rto_ms": "644",
+    "standby_wal_receiver": "streaming|p3-postgres-primary:5432",
+    "standby_in_recovery": "t",
+    "streaming_sync_state_ok": "true",
+    "write_while_standby_down_rc": "124",
+    "primary_sync_settings": "*|on|replica"
+  },
+  "checks": [
+    {
+      "name": "primary_healthy",
+      "pass": true,
+      "detail": "primary healthcheck OK in 1631 ms"
+    },
+    {
+      "name": "standby_healthy_in_recovery",
+      "pass": true,
+      "detail": "standby healthcheck OK in 3072 ms; pg_is_in_recovery=t"
+    },
+    {
+      "name": "synchronous_streaming_replication",
+      "pass": true,
+      "detail": "settings=*|on|replica; pg_stat_replication=walreceiver|streaming|sync|1; wal_receiver=streaming|p3-postgres-primary:5432"
+    },
+    {
+      "name": "committed_row_visible_on_standby",
+      "pass": true,
+      "detail": "INSERT commit on primary; row id=1 observed on standby"
+    },
+    {
+      "name": "write_blocks_when_standby_down",
+      "pass": true,
+      "detail": "bounded client write returned rc=124 (124=blocked in SyncRep); pg_stat_replication NONE while stopped"
+    },
+    {
+      "name": "standby_restart_resumes_sync",
+      "pass": true,
+      "detail": "standby healthy + sync_state=sync restored in 199 ms; rows on standby=2"
+    },
+    {
+      "name": "manual_promotion_accepts_writes",
+      "pass": true,
+      "detail": "promote rc=0; in_recovery=f; RTO=644 ms; sync_names reset=''"
+    },
+    {
+      "name": "committed_rows_retained_RPO0",
+      "pass": true,
+      "detail": "rows before=3, after failover=4"
+    },
+    {
+      "name": "fencing_counter_nonrollback",
+      "pass": true,
+      "detail": "fencing counter 10 -> 20 across promotion"
+    },
+    {
+      "name": "old_primary_kept_stopped_no_dual_primary",
+      "pass": true,
+      "detail": "old primary Exited (0); not rejoined; only promoted standby accepts writes"
+    }
+  ],
+  "checks_passed": 10,
+  "checks_total": 10,
+  "all_pass": true,
+  "limitations": [
+    "Same-host Docker bridge LOCAL_LAB only; not real multi-host HA.",
+    "Manual controlled promotion helper only; no automatic failover, no HA manager, no STONITH/fencing; old primary not rejoined/re-cloned.",
+    "Application DSN p3-postgres-primary does NOT follow promoted container; DSN switch is manual and NOT_RUN.",
+    "With synchronous_standby_names=* commits block while standby is absent; availability trade-off of RPO0.",
+    "RTO 644 ms is one local observation, not an SLA.",
+    "Evidence: logs/pg-isolated-lab.log"
+  ]
+}

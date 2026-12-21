@@ -1,0 +1,57 @@
+{
+  "task_id": "rc2df-2249-lease01",
+  "task": {
+    "status": "SUCCEEDED",
+    "attempt": 2,
+    "fencing_token": 456,
+    "lease_generation": 2,
+    "checkpoint_version": 0,
+    "last_error": null,
+    "result_ref": "rc2df-2249-lease01"
+  },
+  "lease_rows": [
+    {
+      "owner": "stale-agent-b",
+      "node": "stale-node-b",
+      "token": 456,
+      "generation": 2,
+      "status": "EXPIRED",
+      "attempt": 2
+    }
+  ],
+  "results": 1,
+  "effects": 1,
+  "checkpoints": [],
+  "rejections": [
+    {
+      "operation": "effect_commit",
+      "reason": "stale_fencing_token",
+      "token": 455,
+      "owner": "stale-agent-a",
+      "node": "stale-node-a",
+      "occurred_at": "2026-12-20T22:50:15.084226+08:00"
+    },
+    {
+      "operation": "result_commit",
+      "reason": "stale_fencing_token",
+      "token": 455,
+      "owner": "stale-agent-a",
+      "node": "stale-node-a",
+      "occurred_at": "2026-12-20T22:50:15.095659+08:00"
+    },
+    {
+      "operation": "effect_commit",
+      "reason": "task_terminal",
+      "token": 455,
+      "owner": "stale-agent-a",
+      "node": "stale-node-a",
+      "occurred_at": "2026-12-20T22:50:15.097726+08:00"
+    }
+  ],
+  "event_types": {
+    "ACQUIRED": 1,
+    "RESULT_COMMITTED": 1,
+    "STARTED": 2,
+    "TAKEOVER": 1
+  }
+}

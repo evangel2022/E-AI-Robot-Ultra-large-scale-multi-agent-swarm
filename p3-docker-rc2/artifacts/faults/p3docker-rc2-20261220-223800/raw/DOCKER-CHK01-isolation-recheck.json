@@ -1,0 +1,64 @@
+{
+  "performed_at": "2026-12-20T14:56:27.8104339Z",
+  "reason": "Harness SQL bug only: stray quote in the read-only corruption-isolation query made it return null; product fail-closed behaviour passed all other 18 checks in the original run.",
+  "original_failed_check": "corrupt_checkpoint_isolated_to_failed_task_preserved",
+  "original_detail": "failed_tasks before=0 after=1 newly_failed=rc2df-2249-chk01-task-001; corrupt_checkpoint_task= status=; ... (SQL error: syntax error at or near the quote-comma sequence after uuid; caused by a stray single quote in the harness query)",
+  "original_artifact": "raw/before-recheck-DOCKER-CHK01-corrupt-isolation.json",
+  "fixed_artifact": "raw/DOCKER-CHK01-corrupt-isolation.json",
+  "db_write_operations": 0,
+  "db_state_reevaluated": {
+    "task": {
+      "task_id": "rc2df-2249-chk01-task-001",
+      "status": "FAILED",
+      "attempt": 2,
+      "last_error": "checkpoint_corrupt",
+      "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+      "checkpoint_version": 17,
+      "fencing_token": 461
+    },
+    "isolation": {
+      "cp_task": "rc2df-2249-chk01-task-001",
+      "cp_status": "FAILED",
+      "corrupt_blob_rows": 1,
+      "corrupt_blob_sha_mismatch": 1,
+      "task_checkpoint_count": 17,
+      "task_blob_count": 17,
+      "failed_task_ids": [
+        "rc2df-2249-chk01-task-001"
+      ],
+      "failed_workflows": 1,
+      "task_workflow_status": "FAILED"
+    },
+    "failed_task_ids": [
+      "rc2df-2249-chk01-task-001"
+    ],
+    "failed_workflow_count": 1,
+    "result_effect_rows": {
+      "task_results": 0,
+      "task_effects": 0,
+      "wf_results": 0,
+      "wf_effects": 0
+    },
+    "rejections": [
+      {
+        "operation": "checkpoint_load",
+        "reason": "checkpoint_corrupt",
+        "token": 461,
+        "owner": "agent-p3-node-2-000",
+        "node": "p3-node-2",
+        "occurred_at": "2026-12-20T22:50:52.701783+08:00"
+      }
+    ],
+    "followup_workflow_status": "SUCCEEDED",
+    "task_diagnostics": {
+      "results": 0,
+      "effects": 0,
+      "last_error": "checkpoint_corrupt",
+      "status": "FAILED",
+      "attempt": 2,
+      "fencing_token": 461
+    }
+  },
+  "corrected_check_pass": true,
+  "note": "Task/workflow rows were not modified. Re-evaluation was read-only against the same post-run DB state (no scale/soak/other suite had run yet), using the corrected query now in scripts/fault-suite.ps1. The product assertions are unchanged."
+}

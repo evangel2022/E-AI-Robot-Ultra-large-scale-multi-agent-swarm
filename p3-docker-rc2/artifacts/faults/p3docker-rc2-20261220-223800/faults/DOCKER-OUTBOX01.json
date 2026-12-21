@@ -1,0 +1,265 @@
+{
+  "id": "DOCKER-OUTBOX01",
+  "name": "outbox pending/published audit + simulated relay: crash-before-ack then redelivery, no row loss/dup",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "classification": "DOCKER_CONTAINER",
+  "status": "PASS",
+  "passed": true,
+  "injected_at": "2026-12-20T14:51:10.182Z",
+  "recovered_at": "2026-12-20T14:51:10.507Z",
+  "recovery_ms": 325,
+  "command": "seed workflow; inspect p3_outbox; SQL simulated relay on this workflow's rows only (mark attempts/published); verify row count/event ids",
+  "before": {
+    "outbox_rows": 13,
+    "pending": 13,
+    "published": 0,
+    "global": {
+      "captured_at": "2026-12-20T22:51:09.940147+08:00",
+      "counter": 481,
+      "tasks": {
+        "total": 427,
+        "pending": 0,
+        "leased": 0,
+        "running": 0,
+        "succeeded": 426,
+        "failed": 1,
+        "cancelled": 0
+      },
+      "workflows": {
+        "total": 16,
+        "running": 0,
+        "succeeded": 15,
+        "failed": 1,
+        "cancelled": 0
+      },
+      "results": 426,
+      "effects": 426,
+      "checkpoints": 4417,
+      "leases": {
+        "total": 427,
+        "active": 0,
+        "expired": 427,
+        "released": 0
+      },
+      "outbox": {
+        "total": 442,
+        "pending": 442,
+        "published": 0
+      },
+      "rejections": 871,
+      "events": 6833,
+      "schedulers": [
+        {
+          "id": "p3-scheduler-1",
+          "status": "ACTIVE",
+          "restart_count": 6,
+          "boot_id": "67fc5709-7fb8-4da7-9ce3-251447121359",
+          "last_seen_at": "2026-12-20T22:51:09.907172+08:00"
+        },
+        {
+          "id": "p3-scheduler-2",
+          "status": "ACTIVE",
+          "restart_count": 5,
+          "boot_id": "0b296730-96a3-40ea-b5c4-e7da4f895f32",
+          "last_seen_at": "2026-12-20T22:51:09.788272+08:00"
+        },
+        {
+          "id": "p3-scheduler-3",
+          "status": "ACTIVE",
+          "restart_count": 6,
+          "boot_id": "2b143f65-a22b-419e-8259-b650b5dd7f13",
+          "last_seen_at": "2026-12-20T22:51:09.647862+08:00"
+        }
+      ],
+      "nodes": [
+        {
+          "node_id": "p3-node-1",
+          "status": "ACTIVE",
+          "restart_count": 2,
+          "boot_id": "f6f49be2-efe0-44fc-b9ad-213803adc3ed",
+          "last_seen_at": "2026-12-20T22:51:09.726063+08:00"
+        },
+        {
+          "node_id": "p3-node-2",
+          "status": "ACTIVE",
+          "restart_count": 1,
+          "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+          "last_seen_at": "2026-12-20T22:51:09.802425+08:00"
+        },
+        {
+          "node_id": "p3-node-3",
+          "status": "ACTIVE",
+          "restart_count": 0,
+          "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+          "last_seen_at": "2026-12-20T22:51:09.804476+08:00"
+        },
+        {
+          "node_id": "p3-node-4",
+          "status": "ACTIVE",
+          "restart_count": 0,
+          "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+          "last_seen_at": "2026-12-20T22:51:09.801376+08:00"
+        }
+      ]
+    }
+  },
+  "after": {
+    "outbox_rows": 13,
+    "pending": 0,
+    "published": 13,
+    "attempts_sum": 15.0,
+    "global": {
+      "captured_at": "2026-12-20T22:51:10.7037+08:00",
+      "counter": 481,
+      "tasks": {
+        "total": 427,
+        "pending": 0,
+        "leased": 0,
+        "running": 0,
+        "succeeded": 426,
+        "failed": 1,
+        "cancelled": 0
+      },
+      "workflows": {
+        "total": 16,
+        "running": 0,
+        "succeeded": 15,
+        "failed": 1,
+        "cancelled": 0
+      },
+      "results": 426,
+      "effects": 426,
+      "checkpoints": 4417,
+      "leases": {
+        "total": 427,
+        "active": 0,
+        "expired": 427,
+        "released": 0
+      },
+      "outbox": {
+        "total": 442,
+        "pending": 429,
+        "published": 13
+      },
+      "rejections": 871,
+      "events": 6833,
+      "schedulers": [
+        {
+          "id": "p3-scheduler-1",
+          "status": "ACTIVE",
+          "restart_count": 6,
+          "boot_id": "67fc5709-7fb8-4da7-9ce3-251447121359",
+          "last_seen_at": "2026-12-20T22:51:10.51331+08:00"
+        },
+        {
+          "id": "p3-scheduler-2",
+          "status": "ACTIVE",
+          "restart_count": 5,
+          "boot_id": "0b296730-96a3-40ea-b5c4-e7da4f895f32",
+          "last_seen_at": "2026-12-20T22:51:10.697155+08:00"
+        },
+        {
+          "id": "p3-scheduler-3",
+          "status": "ACTIVE",
+          "restart_count": 6,
+          "boot_id": "2b143f65-a22b-419e-8259-b650b5dd7f13",
+          "last_seen_at": "2026-12-20T22:51:10.555234+08:00"
+        }
+      ],
+      "nodes": [
+        {
+          "node_id": "p3-node-1",
+          "status": "ACTIVE",
+          "restart_count": 2,
+          "boot_id": "f6f49be2-efe0-44fc-b9ad-213803adc3ed",
+          "last_seen_at": "2026-12-20T22:51:10.642321+08:00"
+        },
+        {
+          "node_id": "p3-node-2",
+          "status": "ACTIVE",
+          "restart_count": 1,
+          "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+          "last_seen_at": "2026-12-20T22:51:10.414869+08:00"
+        },
+        {
+          "node_id": "p3-node-3",
+          "status": "ACTIVE",
+          "restart_count": 0,
+          "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+          "last_seen_at": "2026-12-20T22:51:10.416099+08:00"
+        },
+        {
+          "node_id": "p3-node-4",
+          "status": "ACTIVE",
+          "restart_count": 0,
+          "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+          "last_seen_at": "2026-12-20T22:51:10.412997+08:00"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "seed_ok",
+      "pass": true,
+      "detail": "workflow=rc2df-2249-outbox01"
+    },
+    {
+      "name": "workflow_succeeded",
+      "pass": true,
+      "detail": "status=SUCCEEDED"
+    },
+    {
+      "name": "tools_validate_ok",
+      "pass": true,
+      "detail": "exit=0 ok=True checks=19/19"
+    },
+    {
+      "name": "outbox_rows_present_for_workflow",
+      "pass": true,
+      "detail": "outbox_rows=13 (expected 12 result rows + 1 WORKFLOW_FINALIZED row); succeeded_tasks=12; results=12"
+    },
+    {
+      "name": "runtime_has_no_publisher_all_pending",
+      "pass": true,
+      "detail": "pending=13/13 (P3 runtime inserts outbox rows on RESULT_COMMITTED / WORKFLOW_FINALIZED; no relay/publisher exists in runtime)"
+    },
+    {
+      "name": "relay_crash_before_ack_leaves_rows_pending",
+      "pass": true,
+      "detail": "rows=13 (before 13); aborted_pending=2; pending=13"
+    },
+    {
+      "name": "redelivery_marks_all_published_no_row_loss",
+      "pass": true,
+      "detail": "rows_before=13 rows_after=13 distinct_event_ids=13 pending_after=0"
+    },
+    {
+      "name": "crash_rows_retried_attempts_incremented",
+      "pass": true,
+      "detail": "aborted_rows=2; attempts=25ee05e7:2,b3510437:2"
+    },
+    {
+      "name": "one_outbox_row_per_result_task",
+      "pass": true,
+      "detail": "outbox_distinct_task_ids=12 (expected 12; +1 workflow row); results=12"
+    },
+    {
+      "name": "duplicate_outbox_event_id_insert_rejected",
+      "pass": true,
+      "detail": "duplicate_insert_exit=1; sqlstate_hint=ERROR: duplicate key value violates unique constraint \"p3_outbox_pkey\" ; rows_after_dup_attempt=13"
+    }
+  ],
+  "evidence_files": [
+    "raw/DOCKER-OUTBOX01-seed.json",
+    "raw/DOCKER-OUTBOX01-validate.json",
+    "raw/DOCKER-OUTBOX01-outbox-before.json",
+    "raw/DOCKER-OUTBOX01-relay-crash.txt",
+    "raw/DOCKER-OUTBOX01-outbox-mid.json",
+    "raw/DOCKER-OUTBOX01-relay-redeliver.txt",
+    "raw/DOCKER-OUTBOX01-outbox-after.json"
+  ],
+  "limitations": [
+    "P3 runtime has NO outbox publisher and NO NATS consumer; outbox rows are intentionally left pending by the runtime. Relay/redelivery here is a bench-style SQL simulation on this workflow's rows only (attempts/published_at); it is not a real message-broker delivery. Event-id PK + one-result-per-task + append-only ledger are the DB idempotency boundary. No rows deleted; other workflows' outbox rows untouched."
+  ]
+}

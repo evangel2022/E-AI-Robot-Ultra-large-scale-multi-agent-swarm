@@ -1,0 +1,192 @@
+{
+  "b_commit": {
+    "fencing_token": 41,
+    "lease_id": "e51321b5-de93-4630-8f77-82f414fba216",
+    "outcome": "committed",
+    "output_digest": "5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b"
+  },
+  "checkpoint": {
+    "checkpoint_id": "5baed5e4-8e49-4c90-80fe-885056816745",
+    "checkpoint_version": 2,
+    "checkpoints_after": [
+      {
+        "checkpoint_id": "14590646-7248-4c04-84bb-7c89deb4718d",
+        "checkpoint_version": 1,
+        "fencing_token": 40,
+        "state_digest": "0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1"
+      },
+      {
+        "checkpoint_id": "5baed5e4-8e49-4c90-80fe-885056816745",
+        "checkpoint_version": 2,
+        "fencing_token": 41,
+        "state_digest": "83959b8be9e6ef9c25ffd9beacf1714bf2b1ba98ccfc92be5caf7083170f3505"
+      }
+    ],
+    "fencing_token_writer": 41,
+    "loaded_by_new_owner": true,
+    "loaded_checkpoint_version": 1,
+    "loaded_v1_step": 1,
+    "output_matches_pure": true,
+    "pure_output_digest": "5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b",
+    "resumed": true,
+    "resumed_output_digest": "5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b",
+    "state": {
+      "step": 2,
+      "value": 15522591290988972354
+    },
+    "state_digest": "83959b8be9e6ef9c25ffd9beacf1714bf2b1ba98ccfc92be5caf7083170f3505",
+    "step": 2,
+    "v1": {
+      "checkpoint_id": "14590646-7248-4c04-84bb-7c89deb4718d",
+      "checkpoint_version": 1,
+      "fencing_token_writer": 40,
+      "state": {
+        "step": 1,
+        "value": 15486845225210009602
+      },
+      "state_digest": "0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1",
+      "step": 1,
+      "value": 15486845225210009602,
+      "written_by_old_token": true
+    },
+    "v2_error": null,
+    "v2_saved": true,
+    "value": 15522591290988972354,
+    "version": 2
+  },
+  "checks": [
+    {
+      "detail": "task p3docker-rc2-20261220-223800-takeover-task-1 PENDING before probe (created_task=true, workflow=p3docker-rc2-20261220-223800-takeover-wf, steps=3)",
+      "name": "fresh_task_ready",
+      "pass": true
+    },
+    {
+      "detail": "A checkpoint v1 id=14590646-7248-4c04-84bb-7c89deb4718d token=40 state step=1 value=15486845225210009602 state_digest=0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1 (after 1 step)",
+      "name": "a_checkpoint_v1_saved",
+      "pass": true
+    },
+    {
+      "detail": "DB now_ms=1797778138209 > A lease_until_ms=1797778138177",
+      "name": "a_lease_expired_by_db_clock",
+      "pass": true
+    },
+    {
+      "detail": "old token=40 -> new token=41 (lease_generation 1 -> 2), B acquired_at_ms=1797778138211 >= A lease_until_ms=1797778138177, B status=RUNNING",
+      "name": "b_takeover_higher_token",
+      "pass": true
+    },
+    {
+      "detail": "B loaded checkpoint v1 id=14590646-7248-4c04-84bb-7c89deb4718d step=1 value=15486845225210009602 state_digest=0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1 (written under old token 40); payload/steps available for resume",
+      "name": "b_checkpoint_loaded",
+      "pass": true
+    },
+    {
+      "detail": "B saved checkpoint v2 id=5baed5e4-8e49-4c90-80fe-885056816745 token=41 state step=2 value=15522591290988972354 state_digest=83959b8be9e6ef9c25ffd9beacf1714bf2b1ba98ccfc92be5caf7083170f3505 (resumed from A's v1)",
+      "name": "b_resumed_checkpoint_v2_saved",
+      "pass": true
+    },
+    {
+      "detail": "code resumed from v2 checkpoint at step 2 => value Some(Number(2859356181602228168)); execute_pure => value Some(Number(2859356181602228168)); equal=true (v1 loaded at step 1)",
+      "name": "b_resume_matches_pure",
+      "pass": true
+    },
+    {
+      "detail": "B committed resumed result: token=41 lease_id=e51321b5-de93-4630-8f77-82f414fba216 output matches pure=true output_digest=5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b",
+      "name": "b_commit_committed",
+      "pass": true
+    },
+    {
+      "detail": "A old token=40 save_checkpoint(expected_version=1, state step=2) after B takeover => {\"error_kind\":\"fencing_rejected\",\"fencing_rejected\":true,\"lease_lost\":true,\"message\":\"fencing rejected for task p3docker-rc2-20261220-223800-takeover-task-1: stale_fencing_token (token=40 task_token=41 lease_token=41)\",\"outcome\":\"rejected\",\"reason\":\"stale_fencing_token\",\"rejected\":true}",
+      "name": "old_token_checkpoint_save_rejected",
+      "pass": true
+    },
+    {
+      "detail": "p3_checkpoints for task=2 (versions [1, 2], writers [40, 41]); CHECKPOINT_SAVED events=2; v1 blob sha256==state_digest true; v2 blob sha256==state_digest true; old-token save created no row (rows==2: true)",
+      "name": "checkpoint_chain_v1_v2_old_token_not_saved",
+      "pass": true
+    },
+    {
+      "detail": "checkpoint_save/stale_fencing_token rejection rows for old token=1 (checkpoint_load succeeded under new token=41)",
+      "name": "old_token_checkpoint_rejection_evidence",
+      "pass": true
+    },
+    {
+      "detail": "task status=Some(Succeeded) token=Some(41) result_ref=Some(Some(\"p3docker-rc2-20261220-223800-takeover-task-1\")) current_checkpoint_version=Some(2) current_checkpoint_id=Some(Some(5baed5e4-8e49-4c90-80fe-885056816745)); result token=Some(41) output==pure=true",
+      "name": "task_succeeded_under_new_token",
+      "pass": true
+    },
+    {
+      "detail": "workflow status=Some(\"SUCCEEDED\"); workflow_result aggregate verified against compute_workflow_aggregate: true",
+      "name": "workflow_succeeded_aggregate",
+      "pass": true
+    },
+    {
+      "detail": "grant token sequence=[40, 41]; final lease token=Some(41) status=Some(\"EXPIRED\")",
+      "name": "grant_sequence_monotonic",
+      "pass": true
+    },
+    {
+      "detail": "counter=41 >= max_token_any=41; distinct_grant_tokens=41 == grant_events=41; quiescent=true counter_eq_max=true",
+      "name": "fencing_counter_authority",
+      "pass": true
+    }
+  ],
+  "command": "fault-takeover",
+  "created_task": true,
+  "db_now_after_expiry_ms": 1797778138209,
+  "grant_token_sequence": [
+    40,
+    41
+  ],
+  "new": {
+    "acquired_at_ms": 1797778138211,
+    "agent": "takeover-agent-b",
+    "fencing_token": 41,
+    "lease_generation": 2,
+    "lease_id": "e51321b5-de93-4630-8f77-82f414fba216",
+    "lease_until_ms": 1797778138811,
+    "node": "takeover-node-b"
+  },
+  "ok": true,
+  "old": {
+    "acquired_at_ms": 1797778137577,
+    "agent": "takeover-agent-a",
+    "fencing_token": 40,
+    "lease_generation": 1,
+    "lease_id": "06653acc-4cc7-4c72-ad36-2edbb740f616",
+    "lease_until_ms": 1797778138177,
+    "node": "takeover-node-a"
+  },
+  "old_token_checkpoint_attempted_state": {
+    "step": 2,
+    "value": 15522591290988972354
+  },
+  "old_token_checkpoint_save": {
+    "error_kind": "fencing_rejected",
+    "fencing_rejected": true,
+    "lease_lost": true,
+    "message": "fencing rejected for task p3docker-rc2-20261220-223800-takeover-task-1: stale_fencing_token (token=40 task_token=41 lease_token=41)",
+    "outcome": "rejected",
+    "reason": "stale_fencing_token",
+    "rejected": true
+  },
+  "rejections": {
+    "all_for_task": 1,
+    "checkpoint_save_stale": [
+      {
+        "fencing_token": 40,
+        "lease_id": "06653acc-4cc7-4c72-ad36-2edbb740f616",
+        "lease_owner": "takeover-agent-a",
+        "occurred_at_ms": 1797778138217,
+        "operation": "checkpoint_save",
+        "reason": "stale_fencing_token",
+        "seq": 99
+      }
+    ]
+  },
+  "task_id": "p3docker-rc2-20261220-223800-takeover-task-1",
+  "task_status": "SUCCEEDED",
+  "ttl_ms": 600,
+  "workflow_id": "p3docker-rc2-20261220-223800-takeover-wf",
+  "workflow_status": "SUCCEEDED"
+}

@@ -1,0 +1,2143 @@
+{
+  "run_id": "p3docker-rc2-20261220-223800",
+  "phase": "core",
+  "started_at": "2026-12-20T22:48:28.9855021+08:00",
+  "host": "<acceptance-host>",
+  "scope": "DOCKER_CONTAINER_SINGLE_HOST",
+  "checks": [
+    {
+      "name": "smoke.seed",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "smoke.wait",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "smoke.validate",
+      "pass": true,
+      "detail": "exit=0 ok=True"
+    },
+    {
+      "name": "core.wait",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "core.validate",
+      "pass": true,
+      "detail": "exit=0 ok=True"
+    },
+    {
+      "name": "core.multi_scheduler_claim_wins",
+      "pass": true,
+      "detail": "claim_wins_total=32"
+    },
+    {
+      "name": "core.lease_conflict_or_multi_scheduler_evidence",
+      "pass": true,
+      "detail": "acquire_rejections=64 schedulers_with_wins=2"
+    },
+    {
+      "name": "renew.wait",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "renew.validate",
+      "pass": true,
+      "detail": "exit=0"
+    },
+    {
+      "name": "renew.renewals_observed",
+      "pass": true,
+      "detail": "RENEWED=16"
+    },
+    {
+      "name": "fault.race.fresh_task_ready",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.exactly_one_winner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.all_losers_lease_held",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.held_errors_report_winner_owner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.lease_held_rejections_recorded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.acquisition_event_matches_winner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.lease_row_matches_winner",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.winner_mark_running_and_commit",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.committed_output_recomputed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.race.fencing_counter_authority",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.fresh_task_ready",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.a_acquired_and_running",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.a_lease_expired_by_db_clock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.b_takeover_higher_token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.b_commit_committed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.old_token_result_commit_rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.old_token_effect_precommit_rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.old_token_effect_commit_rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.old_token_effective_rows_zero",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.stale_rejection_evidence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.only_new_owner_result_and_final_effect",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.lease_and_grant_sequence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.task_succeeded_under_new_token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.workflow_succeeded_aggregate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.stale.fencing_counter_authority",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.fresh_task_ready",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.a_checkpoint_v1_saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.a_lease_expired_by_db_clock",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.b_takeover_higher_token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.b_checkpoint_loaded",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.b_resumed_checkpoint_v2_saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.b_resume_matches_pure",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.b_commit_committed",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.old_token_checkpoint_save_rejected",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.checkpoint_chain_v1_v2_old_token_not_saved",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.old_token_checkpoint_rejection_evidence",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.task_succeeded_under_new_token",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.workflow_succeeded_aggregate",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.grant_sequence_monotonic",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "fault.takeover.fencing_counter_authority",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "probe.schedulers_healthy_after_restart",
+      "pass": true,
+      "detail": "healthy=3/3"
+    },
+    {
+      "name": "probe.get_task",
+      "pass": true,
+      "detail": "exit=0"
+    }
+  ],
+  "workflows": [
+    {
+      "command": "wait",
+      "counts": {
+        "cancelled": 0,
+        "failed": 0,
+        "leased": 0,
+        "pending": 0,
+        "running": 0,
+        "succeeded": 8,
+        "total": 8
+      },
+      "elapsed_ms": 9,
+      "ok": true,
+      "status": "SUCCEEDED",
+      "tasks": [
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109411,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109745,
+          "created_at_ms": 1797778109411,
+          "current_checkpoint_id": "829c3003-588d-402b-b14a-e0a1bace3f48",
+          "current_checkpoint_version": 3,
+          "fencing_token": 1,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-001:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-001",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-001",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109745,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109412,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109745,
+          "created_at_ms": 1797778109412,
+          "current_checkpoint_id": "618db1e1-15f2-42d0-af94-d546c059a59a",
+          "current_checkpoint_version": 3,
+          "fencing_token": 2,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-002:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-002",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-002",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109745,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109413,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109745,
+          "created_at_ms": 1797778109413,
+          "current_checkpoint_id": "b24d2d9e-9889-4e92-9802-5eb795fced1b",
+          "current_checkpoint_version": 3,
+          "fencing_token": 3,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-003:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-003",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-003",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109745,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109413,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109746,
+          "created_at_ms": 1797778109413,
+          "current_checkpoint_id": "b7526bf1-2482-4ec4-b94e-c01f07a34876",
+          "current_checkpoint_version": 3,
+          "fencing_token": 4,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-004:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-004",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-004",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109746,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109413,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109745,
+          "created_at_ms": 1797778109413,
+          "current_checkpoint_id": "c13440cd-2288-4b16-8639-021c4b8720c8",
+          "current_checkpoint_version": 3,
+          "fencing_token": 5,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-005:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-005",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-005",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109745,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109414,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109745,
+          "created_at_ms": 1797778109414,
+          "current_checkpoint_id": "541890fc-3558-4211-a8c8-2fa431d55e27",
+          "current_checkpoint_version": 3,
+          "fencing_token": 6,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-006:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-006",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-006",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109745,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109414,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109746,
+          "created_at_ms": 1797778109414,
+          "current_checkpoint_id": "9e982a25-c54a-4a31-9992-3ad24096abf7",
+          "current_checkpoint_version": 3,
+          "fencing_token": 7,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-007:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-007",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-007",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109746,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778109414,
+          "checkpointable": true,
+          "completed_at_ms": 1797778109745,
+          "created_at_ms": 1797778109414,
+          "current_checkpoint_id": "48c1b792-398a-49b6-966d-7bdf0b3f3abe",
+          "current_checkpoint_version": 3,
+          "fencing_token": 8,
+          "idempotency_key": "p3docker-rc2-20261220-223800-smoke-task-008:idem",
+          "input_digest": "91c2d7aece629280b28443122fdb2da836ef2c20e3bd9bf762152c3d8b3f4bbe",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 60,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-smoke-task-008",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-smoke-task-008",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778109745,
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        }
+      ],
+      "timed_out": false,
+      "timeout_ms": 120000,
+      "workflow": {
+        "created_at_ms": 1797778109411,
+        "finished_at_ms": 1797778109771,
+        "metadata": {},
+        "state_version": 2,
+        "status": "SUCCEEDED",
+        "title": "Docker RC smoke",
+        "updated_at_ms": 1797778109771,
+        "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+      },
+      "workflow_id": "p3docker-rc2-20261220-223800-smoke",
+      "workflow_result": {
+        "aggregate_digest": "18d87520ed97d91e0b254022bf0e6dd1db593623728718f45362d98045b38136",
+        "cancelled_count": 0,
+        "created_at_ms": 1797778109771,
+        "failed_count": 0,
+        "status": "SUCCEEDED",
+        "succeeded_count": 8,
+        "summary": {
+          "aggregate_digest": "18d87520ed97d91e0b254022bf0e6dd1db593623728718f45362d98045b38136",
+          "cancelled_count": 0,
+          "failed_count": 0,
+          "status": "SUCCEEDED",
+          "succeeded_count": 8,
+          "task_count": 8,
+          "tasks": [
+            {
+              "output_digest": "d07a58370fedd56203476b8608012d31482ef501aa7d29b158b5624346764dae",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-001"
+            },
+            {
+              "output_digest": "978c9209f8d4b69f4670f78b1ef4cec1f26b598e8d9d1f726bf9c0187b80a455",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-002"
+            },
+            {
+              "output_digest": "fae2052d4d132fe10e6b4763a2f090138c4c556393035532dd0569fb5b761c64",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-003"
+            },
+            {
+              "output_digest": "a9e8b4c09cc0469c5011cd10d414998f50d0ec17a22f6bf5691d9a9a8dc5041d",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-004"
+            },
+            {
+              "output_digest": "b6f33dfbd164a1de89b5621fc328c4938ecc96f53fe26719d8c927e418e67997",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-005"
+            },
+            {
+              "output_digest": "5a891d19e48fb9969eee3a4bb77aa1fccf25990f2f089c19e073328d72d355d3",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-006"
+            },
+            {
+              "output_digest": "dcc93a90dd8af083d6e72c4a8d6becebb8cd38b827d12ad775743869002e883e",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-007"
+            },
+            {
+              "output_digest": "e98994eca40bb9888f23a788338b49f203f21be1b0a8399dbccae3d6c11bf954",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-smoke-task-008"
+            }
+          ],
+          "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+        },
+        "task_count": 8,
+        "workflow_id": "p3docker-rc2-20261220-223800-smoke"
+      }
+    },
+    {
+      "command": "wait",
+      "counts": {
+        "cancelled": 0,
+        "failed": 0,
+        "leased": 0,
+        "pending": 0,
+        "running": 0,
+        "succeeded": 24,
+        "total": 24
+      },
+      "elapsed_ms": 4,
+      "ok": true,
+      "status": "SUCCEEDED",
+      "tasks": [
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111258,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111597,
+          "created_at_ms": 1797778111258,
+          "current_checkpoint_id": "dc3e09f5-2c8e-4882-98c1-768f4d644a40",
+          "current_checkpoint_version": 3,
+          "fencing_token": 9,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-001:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-001",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-001",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111597,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111259,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111596,
+          "created_at_ms": 1797778111259,
+          "current_checkpoint_id": "7e07b907-34b6-4f9d-9f28-97dbf757f1e1",
+          "current_checkpoint_version": 3,
+          "fencing_token": 10,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-002:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-002",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-002",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111596,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111259,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111597,
+          "created_at_ms": 1797778111259,
+          "current_checkpoint_id": "e05d4f93-e2ba-4c5c-ba6b-7674a3954eb3",
+          "current_checkpoint_version": 3,
+          "fencing_token": 11,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-003:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-003",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-003",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111597,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111260,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111597,
+          "created_at_ms": 1797778111260,
+          "current_checkpoint_id": "8d93e5e4-2327-4e27-91f7-c1ff1025fd5d",
+          "current_checkpoint_version": 3,
+          "fencing_token": 12,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-004:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-004",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-004",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111597,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111260,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111596,
+          "created_at_ms": 1797778111260,
+          "current_checkpoint_id": "ad86f63f-9fac-4571-8fa1-43585098402f",
+          "current_checkpoint_version": 3,
+          "fencing_token": 13,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-005:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-005",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-005",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111596,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111261,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111596,
+          "created_at_ms": 1797778111261,
+          "current_checkpoint_id": "3ed883a5-ee3a-4c52-b807-7177e161ba76",
+          "current_checkpoint_version": 3,
+          "fencing_token": 14,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-006:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-006",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-006",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111596,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111261,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111596,
+          "created_at_ms": 1797778111261,
+          "current_checkpoint_id": "b20e1c24-97e2-45c6-93d8-283500d67e86",
+          "current_checkpoint_version": 3,
+          "fencing_token": 15,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-007:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-007",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-007",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111596,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111262,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111706,
+          "created_at_ms": 1797778111262,
+          "current_checkpoint_id": "e7f1844d-aeb1-4827-8fce-c7f9da535af8",
+          "current_checkpoint_version": 3,
+          "fencing_token": 16,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-008:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-008",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-008",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111706,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111262,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111708,
+          "created_at_ms": 1797778111262,
+          "current_checkpoint_id": "6fad43ba-dded-4823-9965-9c35bc21da68",
+          "current_checkpoint_version": 3,
+          "fencing_token": 17,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-009:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-009",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-009",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111708,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111263,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111707,
+          "created_at_ms": 1797778111263,
+          "current_checkpoint_id": "33266cb8-64fd-4850-b4cc-fb2bfdb49c59",
+          "current_checkpoint_version": 3,
+          "fencing_token": 18,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-010:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-010",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-010",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111707,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111263,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111710,
+          "created_at_ms": 1797778111263,
+          "current_checkpoint_id": "b75dc738-55cd-4892-8e15-8cf1db1cc486",
+          "current_checkpoint_version": 3,
+          "fencing_token": 19,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-011:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-011",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-011",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111710,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111263,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111709,
+          "created_at_ms": 1797778111263,
+          "current_checkpoint_id": "649f4802-308c-4314-9057-ba852b7d1f45",
+          "current_checkpoint_version": 3,
+          "fencing_token": 20,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-012:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-012",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-012",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111709,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111264,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111712,
+          "created_at_ms": 1797778111264,
+          "current_checkpoint_id": "e42b226c-af6e-442f-a37f-11e81f5983d0",
+          "current_checkpoint_version": 3,
+          "fencing_token": 21,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-013:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-013",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-013",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111712,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111264,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111709,
+          "created_at_ms": 1797778111264,
+          "current_checkpoint_id": "2406985f-f4e3-4cd0-896d-778a42dd5b8b",
+          "current_checkpoint_version": 3,
+          "fencing_token": 22,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-014:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-014",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-014",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111709,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111264,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111719,
+          "created_at_ms": 1797778111264,
+          "current_checkpoint_id": "0da11102-adff-41f5-916b-331dc4dbf8c1",
+          "current_checkpoint_version": 3,
+          "fencing_token": 23,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-015:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-015",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-015",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111719,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111265,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111719,
+          "created_at_ms": 1797778111265,
+          "current_checkpoint_id": "ef162999-1577-4751-aeab-5e1a1ce284bf",
+          "current_checkpoint_version": 3,
+          "fencing_token": 24,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-016:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-016",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-016",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111719,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111265,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111719,
+          "created_at_ms": 1797778111265,
+          "current_checkpoint_id": "bbb6e69e-8f80-49bf-9441-c763a8356c57",
+          "current_checkpoint_version": 3,
+          "fencing_token": 25,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-017:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-017",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-017",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111719,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111265,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111721,
+          "created_at_ms": 1797778111265,
+          "current_checkpoint_id": "caf1b2d2-d373-4265-8241-b21276b7aaea",
+          "current_checkpoint_version": 3,
+          "fencing_token": 26,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-018:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-018",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-018",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111721,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111266,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111721,
+          "created_at_ms": 1797778111266,
+          "current_checkpoint_id": "9e4888a7-dca2-4036-8cf8-b327b8ba48f3",
+          "current_checkpoint_version": 3,
+          "fencing_token": 27,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-019:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-019",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-019",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111721,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111266,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111721,
+          "created_at_ms": 1797778111266,
+          "current_checkpoint_id": "b966bb2e-65b3-4f4b-8313-a6644857f835",
+          "current_checkpoint_version": 3,
+          "fencing_token": 28,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-020:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-020",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-020",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111721,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111267,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111721,
+          "created_at_ms": 1797778111267,
+          "current_checkpoint_id": "6955856b-3680-4cdc-a810-20a2a56f8cd9",
+          "current_checkpoint_version": 3,
+          "fencing_token": 29,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-021:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-021",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-021",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111721,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111267,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111722,
+          "created_at_ms": 1797778111267,
+          "current_checkpoint_id": "2ed217ab-f8bb-46d1-a53c-b970c64b7234",
+          "current_checkpoint_version": 3,
+          "fencing_token": 30,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-022:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-022",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-022",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111722,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111267,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111716,
+          "created_at_ms": 1797778111267,
+          "current_checkpoint_id": "fa886271-97ca-4cce-8cd9-4ad22ccd8fc5",
+          "current_checkpoint_version": 3,
+          "fencing_token": 31,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-023:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-023",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-023",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111716,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778111268,
+          "checkpointable": true,
+          "completed_at_ms": 1797778111720,
+          "created_at_ms": 1797778111268,
+          "current_checkpoint_id": "b6e39827-6211-4f22-91fc-6028d5d4dd81",
+          "current_checkpoint_version": 3,
+          "fencing_token": 32,
+          "idempotency_key": "p3docker-rc2-20261220-223800-core-task-024:idem",
+          "input_digest": "44bed6f9fa30bd36266ac59e0010de94752164cb872bc3fcd9935343d3b058f0",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 70,
+            "steps": 3
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-core-task-024",
+          "state_version": 7,
+          "status": "SUCCEEDED",
+          "steps": 3,
+          "task_id": "p3docker-rc2-20261220-223800-core-task-024",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778111720,
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        }
+      ],
+      "timed_out": false,
+      "timeout_ms": 180000,
+      "workflow": {
+        "created_at_ms": 1797778111258,
+        "finished_at_ms": 1797778111750,
+        "metadata": {},
+        "state_version": 2,
+        "status": "SUCCEEDED",
+        "title": "Docker RC multi-scheduler core",
+        "updated_at_ms": 1797778111750,
+        "workflow_id": "p3docker-rc2-20261220-223800-core"
+      },
+      "workflow_id": "p3docker-rc2-20261220-223800-core",
+      "workflow_result": {
+        "aggregate_digest": "12596c3a61faaca1a0e034e5bdc021016a05614fe72cdfe2667f3f6299df9681",
+        "cancelled_count": 0,
+        "created_at_ms": 1797778111750,
+        "failed_count": 0,
+        "status": "SUCCEEDED",
+        "succeeded_count": 24,
+        "summary": {
+          "aggregate_digest": "12596c3a61faaca1a0e034e5bdc021016a05614fe72cdfe2667f3f6299df9681",
+          "cancelled_count": 0,
+          "failed_count": 0,
+          "status": "SUCCEEDED",
+          "succeeded_count": 24,
+          "task_count": 24,
+          "tasks": [
+            {
+              "output_digest": "6d4436226da83d207492c51700b7e1a6d479ef601a602a38a526037e1595a429",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-001"
+            },
+            {
+              "output_digest": "3c36395d130c34f0c1a33f9ed071904ccbb1d0cb71eecc0ea62dad60f3f26506",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-002"
+            },
+            {
+              "output_digest": "4f29e4556757cdc77184509d392f185480233d478855f2d5bc545162ce971d02",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-003"
+            },
+            {
+              "output_digest": "5531a376581b0dcc2e9e2b0c4fd7221e9100ff96feff9617ec162f8be4579ff5",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-004"
+            },
+            {
+              "output_digest": "b561609a62f5558bda2a82cec2369242ac51220afb303e3261cfeca734146965",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-005"
+            },
+            {
+              "output_digest": "e8bb422fce0d828948fb7fbb89e5cee8374ff107ad2bec885ede40361a4745c5",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-006"
+            },
+            {
+              "output_digest": "733e553185b34a66f5faa8f04a34cec34335a856b8a4a943d98f15118b6dd408",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-007"
+            },
+            {
+              "output_digest": "9e33e936369a7fd6e9541d0f4e8c2e78de5b37cb16d914687257a94b36114eb0",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-008"
+            },
+            {
+              "output_digest": "b21d15ed3a04aa4488d5c1d1920a6b94d0d0beb3bc52ec9d70d380a7b27395c8",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-009"
+            },
+            {
+              "output_digest": "977fd815629d00f4f0c0ea2b18a6864fe3cf0ab6e5440a4072aab514de28a8de",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-010"
+            },
+            {
+              "output_digest": "2fe8215b3aec88cd9e63fe8ea96bcf6167232c9aed94671338a4ccd8d8693a88",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-011"
+            },
+            {
+              "output_digest": "38c45244b7df782b1f90e56ed6cd9b57563d865105c561932dbf5c6da7f4ac3d",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-012"
+            },
+            {
+              "output_digest": "66adce98669757e13621dc483b131e0dcbdcee22d443afe98dd302441e826bfb",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-013"
+            },
+            {
+              "output_digest": "04b5b3ecf83110033f7b4d56934a4fd462d345ef3eba9edfa4d6e583766ca75d",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-014"
+            },
+            {
+              "output_digest": "e45e223701dec50b4869b6be0a9693155990c58f21dc492cdc113fe7573c634d",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-015"
+            },
+            {
+              "output_digest": "4254bd79abe331c99a9c35d758a4b06d3031fc249d5d054cf312e3c69963043d",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-016"
+            },
+            {
+              "output_digest": "5fdc7c49ad3b1bb48fb36b397b26d2bf6a4a1e447586ff56848b01fc98e66a7c",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-017"
+            },
+            {
+              "output_digest": "b346c64d7ba9e12b55cea99c18689261aca404fb22295f4d327bd6fa261a104f",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-018"
+            },
+            {
+              "output_digest": "a1e3037eaf75e811423c7af0cc31d9f18b189a00f3dcf91fe8b39debc119140b",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-019"
+            },
+            {
+              "output_digest": "bf302ee5850123173e0425260a1525a02b053d2f65d3557d6e02d282c0ded0fa",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-020"
+            },
+            {
+              "output_digest": "e133892be8acb77c50f5b5418fd895e3049ccebe3e1808484270433371a885fb",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-021"
+            },
+            {
+              "output_digest": "6db2d42fc660dbf0094be9f03bbe59562fac42530047fd2d06e1d93e0c0123e6",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-022"
+            },
+            {
+              "output_digest": "fb10f1df1e8b3868bd8128d194ccdc6b279f7ae8990ecba2e4792f9957af7c67",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-023"
+            },
+            {
+              "output_digest": "09e68c61e50df6b66423851df44c5370c9e25a0af27212eb957e4126a1ae79e8",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-core-task-024"
+            }
+          ],
+          "workflow_id": "p3docker-rc2-20261220-223800-core"
+        },
+        "task_count": 24,
+        "workflow_id": "p3docker-rc2-20261220-223800-core"
+      }
+    },
+    {
+      "command": "wait",
+      "counts": {
+        "cancelled": 0,
+        "failed": 0,
+        "leased": 0,
+        "pending": 0,
+        "running": 0,
+        "succeeded": 4,
+        "total": 4
+      },
+      "elapsed_ms": 2777,
+      "ok": true,
+      "status": "SUCCEEDED",
+      "tasks": [
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778113383,
+          "checkpointable": true,
+          "completed_at_ms": 1797778116728,
+          "created_at_ms": 1797778113383,
+          "current_checkpoint_id": "439f2e44-6deb-48e7-a4f5-9cc5932941c0",
+          "current_checkpoint_version": 20,
+          "fencing_token": 33,
+          "idempotency_key": "p3docker-rc2-20261220-223800-renew-task-001:idem",
+          "input_digest": "28947981ba8db8db7812f2d1fcb1a70ab99c7f0b16b8e84b06a1700e7cf92272",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 160,
+            "steps": 20
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-renew-task-001",
+          "state_version": 24,
+          "status": "SUCCEEDED",
+          "steps": 20,
+          "task_id": "p3docker-rc2-20261220-223800-renew-task-001",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778116728,
+          "workflow_id": "p3docker-rc2-20261220-223800-renew"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778113384,
+          "checkpointable": true,
+          "completed_at_ms": 1797778116729,
+          "created_at_ms": 1797778113384,
+          "current_checkpoint_id": "10bc1c62-0218-4c30-a6af-6cd6eb84cadd",
+          "current_checkpoint_version": 20,
+          "fencing_token": 34,
+          "idempotency_key": "p3docker-rc2-20261220-223800-renew-task-002:idem",
+          "input_digest": "28947981ba8db8db7812f2d1fcb1a70ab99c7f0b16b8e84b06a1700e7cf92272",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 160,
+            "steps": 20
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-renew-task-002",
+          "state_version": 24,
+          "status": "SUCCEEDED",
+          "steps": 20,
+          "task_id": "p3docker-rc2-20261220-223800-renew-task-002",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778116729,
+          "workflow_id": "p3docker-rc2-20261220-223800-renew"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778113384,
+          "checkpointable": true,
+          "completed_at_ms": 1797778116729,
+          "created_at_ms": 1797778113384,
+          "current_checkpoint_id": "42c269ad-335d-4866-a988-3d8ec1805fcf",
+          "current_checkpoint_version": 20,
+          "fencing_token": 35,
+          "idempotency_key": "p3docker-rc2-20261220-223800-renew-task-003:idem",
+          "input_digest": "28947981ba8db8db7812f2d1fcb1a70ab99c7f0b16b8e84b06a1700e7cf92272",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 160,
+            "steps": 20
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-renew-task-003",
+          "state_version": 24,
+          "status": "SUCCEEDED",
+          "steps": 20,
+          "task_id": "p3docker-rc2-20261220-223800-renew-task-003",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778116729,
+          "workflow_id": "p3docker-rc2-20261220-223800-renew"
+        },
+        {
+          "attempt": 1,
+          "available_at_ms": 1797778113384,
+          "checkpointable": true,
+          "completed_at_ms": 1797778116728,
+          "created_at_ms": 1797778113384,
+          "current_checkpoint_id": "4928db08-e77a-4bbb-8f63-acc343b42264",
+          "current_checkpoint_version": 20,
+          "fencing_token": 36,
+          "idempotency_key": "p3docker-rc2-20261220-223800-renew-task-004:idem",
+          "input_digest": "28947981ba8db8db7812f2d1fcb1a70ab99c7f0b16b8e84b06a1700e7cf92272",
+          "last_error": null,
+          "lease_generation": 1,
+          "max_attempts": 3,
+          "payload": {
+            "step_delay_ms": 160,
+            "steps": 20
+          },
+          "result_ref": "p3docker-rc2-20261220-223800-renew-task-004",
+          "state_version": 24,
+          "status": "SUCCEEDED",
+          "steps": 20,
+          "task_id": "p3docker-rc2-20261220-223800-renew-task-004",
+          "task_type": "checkpointable_chain",
+          "updated_at_ms": 1797778116728,
+          "workflow_id": "p3docker-rc2-20261220-223800-renew"
+        }
+      ],
+      "timed_out": false,
+      "timeout_ms": 180000,
+      "workflow": {
+        "created_at_ms": 1797778113383,
+        "finished_at_ms": 1797778116737,
+        "metadata": {},
+        "state_version": 2,
+        "status": "SUCCEEDED",
+        "title": "Docker RC lease renewal",
+        "updated_at_ms": 1797778116737,
+        "workflow_id": "p3docker-rc2-20261220-223800-renew"
+      },
+      "workflow_id": "p3docker-rc2-20261220-223800-renew",
+      "workflow_result": {
+        "aggregate_digest": "21fd754f5ae202069e646344042057cbba519d5e916bb3ee310855e8bee91523",
+        "cancelled_count": 0,
+        "created_at_ms": 1797778116737,
+        "failed_count": 0,
+        "status": "SUCCEEDED",
+        "succeeded_count": 4,
+        "summary": {
+          "aggregate_digest": "21fd754f5ae202069e646344042057cbba519d5e916bb3ee310855e8bee91523",
+          "cancelled_count": 0,
+          "failed_count": 0,
+          "status": "SUCCEEDED",
+          "succeeded_count": 4,
+          "task_count": 4,
+          "tasks": [
+            {
+              "output_digest": "7a9d3dc448370ce161026727498362af5cb1851f5d2d67b5e6f4478682a6e561",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-renew-task-001"
+            },
+            {
+              "output_digest": "08a3d6a1691835d98e3bcd3df1515a1daf238e6b6a046c1dee3643ab08bb9e50",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-renew-task-002"
+            },
+            {
+              "output_digest": "0b49a29bdd247de29c1525e06894d2bdae0240bb88e87f2222ff32a91cfcad14",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-renew-task-003"
+            },
+            {
+              "output_digest": "39f6ff396da72fa2fc5db0358ee6bdd7ca6395967395a2afe2d140da84e57441",
+              "status": "SUCCEEDED",
+              "task_id": "p3docker-rc2-20261220-223800-renew-task-004"
+            }
+          ],
+          "workflow_id": "p3docker-rc2-20261220-223800-renew"
+        },
+        "task_count": 4,
+        "workflow_id": "p3docker-rc2-20261220-223800-renew"
+      }
+    }
+  ],
+  "tools": [],
+  "finished_at": "2026-12-20T22:49:04.7405445+08:00",
+  "scheduler_stats": [
+    {
+      "id": "p3-scheduler-2",
+      "wins": 8,
+      "rejections": 24
+    },
+    {
+      "id": "p3-scheduler-1",
+      "wins": 24,
+      "rejections": 8
+    },
+    {
+      "id": "p3-scheduler-3",
+      "wins": 0,
+      "rejections": 32
+    }
+  ],
+  "probes": [
+    {
+      "name": "race",
+      "exit": 0,
+      "ok": true,
+      "result": {
+        "checks": [
+          {
+            "detail": "task p3docker-rc2-20261220-223800-race-task-1 status=PENDING (created_task=true, workflow=p3docker-rc2-20261220-223800-race-wf)",
+            "name": "fresh_task_ready",
+            "pass": true
+          },
+          {
+            "detail": "grants=1 (got 1), unique_owner=1, unique_lease=1, tokens=[37], elapsed_ms=31",
+            "name": "exactly_one_winner",
+            "pass": true
+          },
+          {
+            "detail": "contenders=24 held=23 errors=0 (expected held=23, errors=0)",
+            "name": "all_losers_lease_held",
+            "pass": true
+          },
+          {
+            "detail": "23/23 LeaseHeld errors reported the winner as lease owner",
+            "name": "held_errors_report_winner_owner",
+            "pass": true
+          },
+          {
+            "detail": "p3_rejections acquire/lease_held rows=23 == held errors=23 (expected 23)",
+            "name": "lease_held_rejections_recorded",
+            "pass": true
+          },
+          {
+            "detail": "grant events tokens=[37] (first_is_ACQUIRED=true, monotonic=true)",
+            "name": "acquisition_event_matches_winner",
+            "pass": true
+          },
+          {
+            "detail": "p3_leases: token=37 owner=race-agent-00 node=race-node-00 lease_id=08db0f90-6723-4a7d-ab35-058fa19fbd77 gen=1 status=EXPIRED; winner token=37",
+            "name": "lease_row_matches_winner",
+            "pass": true
+          },
+          {
+            "detail": "mark_running_ok=true committed=true result_row=true result_token=Some(37) effect_rows=1 commit={\"agent_id\":\"race-agent-00\",\"fencing_token\":37,\"lease_id\":\"08db0f90-6723-4a7d-ab35-058fa19fbd77\",\"outcome\":\"committed\"} error=None",
+            "name": "winner_mark_running_and_commit",
+            "pass": true
+          },
+          {
+            "detail": "committed result.output == p3_core::execute_pure(task_id, payload) and output_digest == sha256(output)",
+            "name": "committed_output_recomputed",
+            "pass": true
+          },
+          {
+            "detail": "counter=37 >= max_token_any=37; distinct_grant_tokens=37 == grant_events=37; quiescent=true counter_eq_max=true",
+            "name": "fencing_counter_authority",
+            "pass": true
+          }
+        ],
+        "command": "fault-race",
+        "commit": {
+          "agent_id": "race-agent-00",
+          "fencing_token": 37,
+          "lease_id": "08db0f90-6723-4a7d-ab35-058fa19fbd77",
+          "outcome": "committed"
+        },
+        "commit_error": null,
+        "contenders": 24,
+        "created_task": true,
+        "effect_fencing_tokens": [
+          37
+        ],
+        "effect_row_count": 1,
+        "elapsed_ms": 31,
+        "errors": [],
+        "grant_events": [
+          37
+        ],
+        "grants": 1,
+        "held": 23,
+        "held_agents": [
+          "race-agent-01",
+          "race-agent-02",
+          "race-agent-03",
+          "race-agent-04",
+          "race-agent-05",
+          "race-agent-06",
+          "race-agent-07",
+          "race-agent-08",
+          "race-agent-09",
+          "race-agent-10",
+          "race-agent-11",
+          "race-agent-12",
+          "race-agent-13",
+          "race-agent-14",
+          "race-agent-15",
+          "race-agent-16",
+          "race-agent-17",
+          "race-agent-18",
+          "race-agent-19",
+          "race-agent-20",
+          "race-agent-21",
+          "race-agent-22",
+          "race-agent-23"
+        ],
+        "ok": true,
+        "rejections": {
+          "acquire_total": 23,
+          "lease_held": 23,
+          "owners": [
+            "race-agent-00"
+          ]
+        },
+        "result_fencing_token": 37,
+        "result_row_count": 1,
+        "task_id": "p3docker-rc2-20261220-223800-race-task-1",
+        "task_status": "SUCCEEDED",
+        "token_monotonic": true,
+        "tokens": [
+          37
+        ],
+        "ttl_ms": 5000,
+        "unique_lease": 1,
+        "unique_owner": 1,
+        "winner": {
+          "acquired_at_ms": 1797778135633,
+          "agent": "race-agent-00",
+          "attempt": 1,
+          "fencing_token": 37,
+          "lease_generation": 1,
+          "lease_id": "08db0f90-6723-4a7d-ab35-058fa19fbd77",
+          "lease_until_ms": 1797778140633,
+          "node": "race-node-00",
+          "ttl_ms": 5000
+        },
+        "winner_committed": true,
+        "winner_mark_running_ok": true,
+        "workflow_id": "p3docker-rc2-20261220-223800-race-wf"
+      }
+    },
+    {
+      "name": "stale",
+      "exit": 0,
+      "ok": true,
+      "result": {
+        "b_commit": {
+          "fencing_token": 39,
+          "lease_id": "eb17b432-6f83-4e53-adee-cadec54821f7",
+          "outcome": "committed",
+          "output_digest": "ec6f67a9fa8f03d00b76948fe1908e97094769b515bd59f22ecf4b1155d4373c",
+          "workflow_status": "SUCCEEDED"
+        },
+        "checks": [
+          {
+            "detail": "task p3docker-rc2-20261220-223800-stale-task-1 PENDING before probe (created_task=true, workflow=p3docker-rc2-20261220-223800-stale-wf)",
+            "name": "fresh_task_ready",
+            "pass": true
+          },
+          {
+            "detail": "A agent=stale-agent-a node=stale-node-a token=38 lease_id=0aba9dfe-28a2-450b-bb90-167bb6b276b2 lease_until_ms=1797778136896 ttl_ms=600",
+            "name": "a_acquired_and_running",
+            "pass": true
+          },
+          {
+            "detail": "DB now_ms=1797778136929 > A lease_until_ms=1797778136896 (DB clock, not client clock)",
+            "name": "a_lease_expired_by_db_clock",
+            "pass": true
+          },
+          {
+            "detail": "old token=38 -> new token=39 (lease_generation 1 -> 2), B acquired_at_ms=1797778136931 >= A lease_until_ms=1797778136896, B status=RUNNING",
+            "name": "b_takeover_higher_token",
+            "pass": true
+          },
+          {
+            "detail": "B committed result: token=39 lease_id=eb17b432-6f83-4e53-adee-cadec54821f7 output_digest=ec6f67a9fa8f03d00b76948fe1908e97094769b515bd59f22ecf4b1155d4373c",
+            "name": "b_commit_committed",
+            "pass": true
+          },
+          {
+            "detail": "A old token=38 commit_result_fenced after B takeover => {\"error_kind\":\"fencing_rejected\",\"fencing_rejected\":true,\"lease_lost\":true,\"message\":\"fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (existing result token=39 lease_id=eb17b432-6f83-4e53-adee-cadec54821f7 owner=stale-agent-b@stale-node-b, caller token=38 lease_id=0aba9dfe-28a2-450b-bb90-167bb6b276b2 owner=stale-agent-a@stale-node-a)\",\"outcome\":\"rejected\",\"reason\":\"stale_fencing_token\",\"rejected\":true}",
+            "name": "old_token_result_commit_rejected",
+            "pass": true
+          },
+          {
+            "detail": "A old token=38 commit_effect_fenced while B holds the live lease (before B commit) => {\"error_kind\":\"fencing_rejected\",\"fencing_rejected\":true,\"lease_lost\":true,\"message\":\"fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (token=38 task_token=39 lease_token=39)\",\"outcome\":\"rejected\",\"reason\":\"stale_fencing_token\",\"rejected\":true}",
+            "name": "old_token_effect_precommit_rejected",
+            "pass": true
+          },
+          {
+            "detail": "A old token=38 commit_effect_fenced after B commit => {\"error_kind\":\"lease_lost\",\"fencing_rejected\":false,\"lease_lost\":true,\"message\":\"lease lost for task p3docker-rc2-20261220-223800-stale-task-1: task_terminal (task status=SUCCEEDED)\",\"outcome\":\"rejected\",\"reason\":\"task_terminal\",\"rejected\":true}",
+            "name": "old_token_effect_commit_rejected",
+            "pass": true
+          },
+          {
+            "detail": "old-token result rows=0 (p3_results), old-token effect rows=0 (p3_side_effect_ledger), old-key rows (pre+post)=0, RESULT_COMMITTED old-token events=0, EFFECT_COMMITTED old-token events=0",
+            "name": "old_token_effective_rows_zero",
+            "pass": true
+          },
+          {
+            "detail": "result_commit/stale_fencing_token rows for old token=1; effect_commit rejection rows for old token=2 (stale_fencing_token=1)",
+            "name": "stale_rejection_evidence",
+            "pass": true
+          },
+          {
+            "detail": "result token=Some(39) (B token=39), result rows=1, final effect tokens=[39], total effects=1",
+            "name": "only_new_owner_result_and_final_effect",
+            "pass": true
+          },
+          {
+            "detail": "grant token sequence=[38, 39] (expected [38, 39]); final p3_leases token=Some(39) owner=Some(\"stale-agent-b\") status=Some(\"EXPIRED\")",
+            "name": "lease_and_grant_sequence",
+            "pass": true
+          },
+          {
+            "detail": "task status=Some(Succeeded) token=Some(39) result_ref=Some(Some(\"p3docker-rc2-20261220-223800-stale-task-1\")) (expected SUCCEEDED/token 39/result_ref Some(task_id))",
+            "name": "task_succeeded_under_new_token",
+            "pass": true
+          },
+          {
+            "detail": "workflow status=Some(\"SUCCEEDED\"); workflow_result aggregate verified against compute_workflow_aggregate: true",
+            "name": "workflow_succeeded_aggregate",
+            "pass": true
+          },
+          {
+            "detail": "counter=39 >= max_token_any=39; distinct_grant_tokens=39 == grant_events=39; quiescent=true counter_eq_max=true",
+            "name": "fencing_counter_authority",
+            "pass": true
+          }
+        ],
+        "command": "fault-stale",
+        "created_task": true,
+        "db_now_after_expiry_ms": 1797778136929,
+        "grant_token_sequence": [
+          38,
+          39
+        ],
+        "new": {
+          "acquired_at_ms": 1797778136931,
+          "agent": "stale-agent-b",
+          "fencing_token": 39,
+          "lease_generation": 2,
+          "lease_id": "eb17b432-6f83-4e53-adee-cadec54821f7",
+          "lease_until_ms": 1797778137531,
+          "node": "stale-node-b"
+        },
+        "ok": true,
+        "old": {
+          "acquired_at_ms": 1797778136296,
+          "agent": "stale-agent-a",
+          "fencing_token": 38,
+          "lease_generation": 1,
+          "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+          "lease_until_ms": 1797778136896,
+          "node": "stale-node-a"
+        },
+        "old_token": {
+          "effect_attempt": {
+            "error_kind": "lease_lost",
+            "fencing_rejected": false,
+            "lease_lost": true,
+            "message": "lease lost for task p3docker-rc2-20261220-223800-stale-task-1: task_terminal (task status=SUCCEEDED)",
+            "outcome": "rejected",
+            "reason": "task_terminal",
+            "rejected": true
+          },
+          "effect_effective_rows": 0,
+          "effect_precommit_attempt": {
+            "error_kind": "fencing_rejected",
+            "fencing_rejected": true,
+            "lease_lost": true,
+            "message": "fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (token=38 task_token=39 lease_token=39)",
+            "outcome": "rejected",
+            "reason": "stale_fencing_token",
+            "rejected": true
+          },
+          "effective_rows": 0,
+          "fencing_token": 38,
+          "old_key_effective_rows": 0,
+          "result_attempt": {
+            "error_kind": "fencing_rejected",
+            "fencing_rejected": true,
+            "lease_lost": true,
+            "message": "fencing rejected for task p3docker-rc2-20261220-223800-stale-task-1: stale_fencing_token (existing result token=39 lease_id=eb17b432-6f83-4e53-adee-cadec54821f7 owner=stale-agent-b@stale-node-b, caller token=38 lease_id=0aba9dfe-28a2-450b-bb90-167bb6b276b2 owner=stale-agent-a@stale-node-a)",
+            "outcome": "rejected",
+            "reason": "stale_fencing_token",
+            "rejected": true
+          },
+          "result_effective_rows": 0
+        },
+        "rejections": {
+          "all_for_task": 3,
+          "effect_commit": [
+            {
+              "fencing_token": 38,
+              "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+              "lease_owner": "stale-agent-a",
+              "occurred_at_ms": 1797778136937,
+              "operation": "effect_commit",
+              "reason": "stale_fencing_token",
+              "seq": 96
+            },
+            {
+              "fencing_token": 38,
+              "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+              "lease_owner": "stale-agent-a",
+              "occurred_at_ms": 1797778136950,
+              "operation": "effect_commit",
+              "reason": "task_terminal",
+              "seq": 98
+            }
+          ],
+          "effect_commit_stale_count": 1,
+          "result_commit_stale": [
+            {
+              "fencing_token": 38,
+              "lease_id": "0aba9dfe-28a2-450b-bb90-167bb6b276b2",
+              "lease_owner": "stale-agent-a",
+              "occurred_at_ms": 1797778136948,
+              "operation": "result_commit",
+              "reason": "stale_fencing_token",
+              "seq": 97
+            }
+          ]
+        },
+        "task_id": "p3docker-rc2-20261220-223800-stale-task-1",
+        "task_status": "SUCCEEDED",
+        "ttl_ms": 600,
+        "workflow_id": "p3docker-rc2-20261220-223800-stale-wf",
+        "workflow_status": "SUCCEEDED"
+      }
+    },
+    {
+      "name": "takeover",
+      "exit": 0,
+      "ok": true,
+      "result": {
+        "b_commit": {
+          "fencing_token": 41,
+          "lease_id": "e51321b5-de93-4630-8f77-82f414fba216",
+          "outcome": "committed",
+          "output_digest": "5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b"
+        },
+        "checkpoint": {
+          "checkpoint_id": "5baed5e4-8e49-4c90-80fe-885056816745",
+          "checkpoint_version": 2,
+          "checkpoints_after": [
+            {
+              "checkpoint_id": "14590646-7248-4c04-84bb-7c89deb4718d",
+              "checkpoint_version": 1,
+              "fencing_token": 40,
+              "state_digest": "0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1"
+            },
+            {
+              "checkpoint_id": "5baed5e4-8e49-4c90-80fe-885056816745",
+              "checkpoint_version": 2,
+              "fencing_token": 41,
+              "state_digest": "83959b8be9e6ef9c25ffd9beacf1714bf2b1ba98ccfc92be5caf7083170f3505"
+            }
+          ],
+          "fencing_token_writer": 41,
+          "loaded_by_new_owner": true,
+          "loaded_checkpoint_version": 1,
+          "loaded_v1_step": 1,
+          "output_matches_pure": true,
+          "pure_output_digest": "5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b",
+          "resumed": true,
+          "resumed_output_digest": "5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b",
+          "state": {
+            "step": 2,
+            "value": 15522591290988972354
+          },
+          "state_digest": "83959b8be9e6ef9c25ffd9beacf1714bf2b1ba98ccfc92be5caf7083170f3505",
+          "step": 2,
+          "v1": {
+            "checkpoint_id": "14590646-7248-4c04-84bb-7c89deb4718d",
+            "checkpoint_version": 1,
+            "fencing_token_writer": 40,
+            "state": {
+              "step": 1,
+              "value": 15486845225210009602
+            },
+            "state_digest": "0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1",
+            "step": 1,
+            "value": 15486845225210009602,
+            "written_by_old_token": true
+          },
+          "v2_error": null,
+          "v2_saved": true,
+          "value": 15522591290988972354,
+          "version": 2
+        },
+        "checks": [
+          {
+            "detail": "task p3docker-rc2-20261220-223800-takeover-task-1 PENDING before probe (created_task=true, workflow=p3docker-rc2-20261220-223800-takeover-wf, steps=3)",
+            "name": "fresh_task_ready",
+            "pass": true
+          },
+          {
+            "detail": "A checkpoint v1 id=14590646-7248-4c04-84bb-7c89deb4718d token=40 state step=1 value=15486845225210009602 state_digest=0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1 (after 1 step)",
+            "name": "a_checkpoint_v1_saved",
+            "pass": true
+          },
+          {
+            "detail": "DB now_ms=1797778138209 > A lease_until_ms=1797778138177",
+            "name": "a_lease_expired_by_db_clock",
+            "pass": true
+          },
+          {
+            "detail": "old token=40 -> new token=41 (lease_generation 1 -> 2), B acquired_at_ms=1797778138211 >= A lease_until_ms=1797778138177, B status=RUNNING",
+            "name": "b_takeover_higher_token",
+            "pass": true
+          },
+          {
+            "detail": "B loaded checkpoint v1 id=14590646-7248-4c04-84bb-7c89deb4718d step=1 value=15486845225210009602 state_digest=0f34a14f890b7df9939402297ba8a1cc2386e1c3ab0ac1f8a32c6779d521dcb1 (written under old token 40); payload/steps available for resume",
+            "name": "b_checkpoint_loaded",
+            "pass": true
+          },
+          {
+            "detail": "B saved checkpoint v2 id=5baed5e4-8e49-4c90-80fe-885056816745 token=41 state step=2 value=15522591290988972354 state_digest=83959b8be9e6ef9c25ffd9beacf1714bf2b1ba98ccfc92be5caf7083170f3505 (resumed from A's v1)",
+            "name": "b_resumed_checkpoint_v2_saved",
+            "pass": true
+          },
+          {
+            "detail": "code resumed from v2 checkpoint at step 2 => value Some(Number(2859356181602228168)); execute_pure => value Some(Number(2859356181602228168)); equal=true (v1 loaded at step 1)",
+            "name": "b_resume_matches_pure",
+            "pass": true
+          },
+          {
+            "detail": "B committed resumed result: token=41 lease_id=e51321b5-de93-4630-8f77-82f414fba216 output matches pure=true output_digest=5932f9780ff94d03d989a4b7096316ba7d64c0956d075044b8d503f21bcc117b",
+            "name": "b_commit_committed",
+            "pass": true
+          },
+          {
+            "detail": "A old token=40 save_checkpoint(expected_version=1, state step=2) after B takeover => {\"error_kind\":\"fencing_rejected\",\"fencing_rejected\":true,\"lease_lost\":true,\"message\":\"fencing rejected for task p3docker-rc2-20261220-223800-takeover-task-1: stale_fencing_token (token=40 task_token=41 lease_token=41)\",\"outcome\":\"rejected\",\"reason\":\"stale_fencing_token\",\"rejected\":true}",
+            "name": "old_token_checkpoint_save_rejected",
+            "pass": true
+          },
+          {
+            "detail": "p3_checkpoints for task=2 (versions [1, 2], writers [40, 41]); CHECKPOINT_SAVED events=2; v1 blob sha256==state_digest true; v2 blob sha256==state_digest true; old-token save created no row (rows==2: true)",
+            "name": "checkpoint_chain_v1_v2_old_token_not_saved",
+            "pass": true
+          },
+          {
+            "detail": "checkpoint_save/stale_fencing_token rejection rows for old token=1 (checkpoint_load succeeded under new token=41)",
+            "name": "old_token_checkpoint_rejection_evidence",
+            "pass": true
+          },
+          {
+            "detail": "task status=Some(Succeeded) token=Some(41) result_ref=Some(Some(\"p3docker-rc2-20261220-223800-takeover-task-1\")) current_checkpoint_version=Some(2) current_checkpoint_id=Some(Some(5baed5e4-8e49-4c90-80fe-885056816745)); result token=Some(41) output==pure=true",
+            "name": "task_succeeded_under_new_token",
+            "pass": true
+          },
+          {
+            "detail": "workflow status=Some(\"SUCCEEDED\"); workflow_result aggregate verified against compute_workflow_aggregate: true",
+            "name": "workflow_succeeded_aggregate",
+            "pass": true
+          },
+          {
+            "detail": "grant token sequence=[40, 41]; final lease token=Some(41) status=Some(\"EXPIRED\")",
+            "name": "grant_sequence_monotonic",
+            "pass": true
+          },
+          {
+            "detail": "counter=41 >= max_token_any=41; distinct_grant_tokens=41 == grant_events=41; quiescent=true counter_eq_max=true",
+            "name": "fencing_counter_authority",
+            "pass": true
+          }
+        ],
+        "command": "fault-takeover",
+        "created_task": true,
+        "db_now_after_expiry_ms": 1797778138209,
+        "grant_token_sequence": [
+          40,
+          41
+        ],
+        "new": {
+          "acquired_at_ms": 1797778138211,
+          "agent": "takeover-agent-b",
+          "fencing_token": 41,
+          "lease_generation": 2,
+          "lease_id": "e51321b5-de93-4630-8f77-82f414fba216",
+          "lease_until_ms": 1797778138811,
+          "node": "takeover-node-b"
+        },
+        "ok": true,
+        "old": {
+          "acquired_at_ms": 1797778137577,
+          "agent": "takeover-agent-a",
+          "fencing_token": 40,
+          "lease_generation": 1,
+          "lease_id": "06653acc-4cc7-4c72-ad36-2edbb740f616",
+          "lease_until_ms": 1797778138177,
+          "node": "takeover-node-a"
+        },
+        "old_token_checkpoint_attempted_state": {
+          "step": 2,
+          "value": 15522591290988972354
+        },
+        "old_token_checkpoint_save": {
+          "error_kind": "fencing_rejected",
+          "fencing_rejected": true,
+          "lease_lost": true,
+          "message": "fencing rejected for task p3docker-rc2-20261220-223800-takeover-task-1: stale_fencing_token (token=40 task_token=41 lease_token=41)",
+          "outcome": "rejected",
+          "reason": "stale_fencing_token",
+          "rejected": true
+        },
+        "rejections": {
+          "all_for_task": 1,
+          "checkpoint_save_stale": [
+            {
+              "fencing_token": 40,
+              "lease_id": "06653acc-4cc7-4c72-ad36-2edbb740f616",
+              "lease_owner": "takeover-agent-a",
+              "occurred_at_ms": 1797778138217,
+              "operation": "checkpoint_save",
+              "reason": "stale_fencing_token",
+              "seq": 99
+            }
+          ]
+        },
+        "task_id": "p3docker-rc2-20261220-223800-takeover-task-1",
+        "task_status": "SUCCEEDED",
+        "ttl_ms": 600,
+        "workflow_id": "p3docker-rc2-20261220-223800-takeover-wf",
+        "workflow_status": "SUCCEEDED"
+      }
+    }
+  ],
+  "all_pass": true,
+  "db_stats": {
+    "tasks": 39,
+    "succeeded": 39,
+    "failed": 0,
+    "non_terminal": 0,
+    "results": 39,
+    "effects": 39,
+    "checkpoints": 178,
+    "checkpoint_blobs": 178,
+    "leases": 39,
+    "events": 341,
+    "rejections": 99,
+    "outbox_pending": 45,
+    "outbox_total": 45,
+    "counter": 41,
+    "workflows": 6,
+    "workflows_succeeded": 6,
+    "active_agents": 100
+  }
+}

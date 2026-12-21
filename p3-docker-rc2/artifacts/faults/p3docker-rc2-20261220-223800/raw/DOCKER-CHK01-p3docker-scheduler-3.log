@@ -1,0 +1,6 @@
+
+---STDERR---
+2026-12-20T14:50:52.977509982Z {"admin_bind":"0.0.0.0:19303","boot_id":"2b143f65-a22b-419e-8259-b650b5dd7f13","claim_batch":64,"deployment_class":"LOCAL_MULTI_PROCESS","event":"scheduler_starting","heartbeat_ms":300,"lease_ttl_ms":3000,"level":"info","node_offline_ms":2500,"pid":1,"scheduler_id":"p3-scheduler-3","tick_ms":60,"ts_ms":1797778252977}
+2026-12-20T14:50:52.988112034Z {"attempt":1,"boot_id":"2b143f65-a22b-419e-8259-b650b5dd7f13","event":"store_ready","level":"info","pid":1,"scheduler_id":"p3-scheduler-3","ts_ms":1797778252987}
+2026-12-20T14:50:52.993977992Z {"boot_id":"2b143f65-a22b-419e-8259-b650b5dd7f13","event":"scheduler_registered","level":"info","pid":1,"restart_count":6,"scheduler_id":"p3-scheduler-3","started_at_ms":1797778252989,"ts_ms":1797778252993}
+2026-12-20T14:50:52.996952793Z {"admin_bind":"0.0.0.0:19303","boot_id":"2b143f65-a22b-419e-8259-b650b5dd7f13","event":"scheduler_active","level":"info","pid":1,"restart_count":6,"scheduler_id":"p3-scheduler-3","ts_ms":1797778252996}

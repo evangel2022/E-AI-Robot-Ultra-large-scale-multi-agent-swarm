@@ -1,0 +1,164 @@
+{
+  "global": {
+    "captured_at": "2026-12-20T22:50:42.890762+08:00",
+    "counter": 459,
+    "tasks": {
+      "total": 406,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 406,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "workflows": {
+      "total": 13,
+      "running": 0,
+      "succeeded": 13,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "results": 406,
+    "effects": 406,
+    "checkpoints": 4340,
+    "leases": {
+      "total": 406,
+      "active": 0,
+      "expired": 406,
+      "released": 0
+    },
+    "outbox": {
+      "total": 419,
+      "pending": 419,
+      "published": 0
+    },
+    "rejections": 837,
+    "events": 6673,
+    "schedulers": [
+      {
+        "id": "p3-scheduler-1",
+        "status": "ACTIVE",
+        "restart_count": 5,
+        "boot_id": "d6980950-9e1c-46bc-abb1-da13515b5e91",
+        "last_seen_at": "2026-12-20T22:50:42.819918+08:00"
+      },
+      {
+        "id": "p3-scheduler-2",
+        "status": "ACTIVE",
+        "restart_count": 4,
+        "boot_id": "43146788-bf08-4965-afe2-84cad30cbc96",
+        "last_seen_at": "2026-12-20T22:50:42.644583+08:00"
+      },
+      {
+        "id": "p3-scheduler-3",
+        "status": "ACTIVE",
+        "restart_count": 5,
+        "boot_id": "4e2a949c-97cd-4243-a2d1-bae51a7948fa",
+        "last_seen_at": "2026-12-20T22:50:42.788663+08:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "p3-node-1",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "ce86a5f2-b135-44db-91a5-80e0d5571849",
+        "last_seen_at": "2026-12-20T22:50:42.68777+08:00"
+      },
+      {
+        "node_id": "p3-node-2",
+        "status": "ACTIVE",
+        "restart_count": 1,
+        "boot_id": "0b0c5072-9500-47cd-9f41-87714d31a92a",
+        "last_seen_at": "2026-12-20T22:50:42.649801+08:00"
+      },
+      {
+        "node_id": "p3-node-3",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "e022455e-48cb-4410-80e3-4389ef20e24c",
+        "last_seen_at": "2026-12-20T22:50:42.647997+08:00"
+      },
+      {
+        "node_id": "p3-node-4",
+        "status": "ACTIVE",
+        "restart_count": 0,
+        "boot_id": "84d097a7-c782-4f88-bcfd-955949be7599",
+        "last_seen_at": "2026-12-20T22:50:42.650876+08:00"
+      }
+    ]
+  },
+  "workflow": {
+    "captured_at": "2026-12-20T22:50:43.013799+08:00",
+    "workflow_id": "fault-takeover-rc2df-2249-lease03",
+    "workflow": {
+      "status": "SUCCEEDED",
+      "state_version": 2,
+      "finished_at": "2026-12-20T22:50:36.360039+08:00",
+      "created_at": "2026-12-20T22:50:35.701908+08:00"
+    },
+    "counts": {
+      "total": 1,
+      "pending": 0,
+      "leased": 0,
+      "running": 0,
+      "succeeded": 1,
+      "failed": 0,
+      "cancelled": 0
+    },
+    "tasks": [
+      {
+        "task_id": "rc2df-2249-lease03",
+        "status": "SUCCEEDED",
+        "attempt": 2,
+        "fencing_token": 459,
+        "lease_generation": 2,
+        "checkpoint_version": 2,
+        "result_ref": "rc2df-2249-lease03",
+        "last_error": ""
+      }
+    ],
+    "leases": [
+      {
+        "task_id": "rc2df-2249-lease03",
+        "owner": "takeover-agent-b",
+        "node": "takeover-node-b",
+        "token": 459,
+        "generation": 2,
+        "status": "EXPIRED",
+        "attempt": 2
+      }
+    ],
+    "results": {
+      "count": 1,
+      "distinct_tasks": 1,
+      "min_token": 459,
+      "max_token": 459
+    },
+    "effects": {
+      "count": 1,
+      "distinct_tasks": 1
+    },
+    "checkpoints": {
+      "count": 2,
+      "tasks_with_checkpoint": 1,
+      "max_version": 2
+    },
+    "outbox": {
+      "count": 2,
+      "pending": 2,
+      "published": 0
+    },
+    "rejections": 1,
+    "events": 9,
+    "event_types": {
+      "ACQUIRED": 1,
+      "CHECKPOINT_SAVED": 2,
+      "RESULT_COMMITTED": 1,
+      "STARTED": 2,
+      "TAKEOVER": 1,
+      "WORKFLOW_CREATED": 1,
+      "WORKFLOW_FINALIZED": 1
+    }
+  }
+}

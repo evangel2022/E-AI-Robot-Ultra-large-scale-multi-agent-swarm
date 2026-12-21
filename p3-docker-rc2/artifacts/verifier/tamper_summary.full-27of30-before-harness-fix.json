@@ -1,0 +1,720 @@
+{
+  "schema_version": "p3-docker-rc2-tamper-1.0",
+  "generated_at": "2026-12-20T15:59:51Z",
+  "started_at": "2026-12-20T15:43:50Z",
+  "run_dir": "<workspace>/p3-docker-rc2/artifacts/docker-run/p3docker-rc2-20261220-223800",
+  "run_id": "p3docker-rc2-20261220-223800",
+  "evidence_root": "<workspace>/p3-docker-rc2/artifacts",
+  "rc2_candidate_dir": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc.2",
+  "rc2_tar": "<workspace>/p3-docker/artifacts/release-candidates/p3-docker-rc-0.3.0-docker-rc.2.tar.gz",
+  "rc2_tar_sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+  "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2",
+  "case_count": 30,
+  "cases_detected": 27,
+  "all_cases_rejected_as_expected": false,
+  "control_clean_pass": true,
+  "control": {
+    "local_verdict": "PASS",
+    "rc_verdict": "PASS_WITH_RESERVATIONS",
+    "commit_review_verdict": "READY_WITH_RESERVATIONS",
+    "checks_total": 54,
+    "checks_passed": 54,
+    "critical_failed": [],
+    "passed": true
+  },
+  "source_unchanged": true,
+  "source_changed_paths": [],
+  "source_hashes": {
+    "run_dir_manifest_sha256": "c1b20363ceadfe43f9ac26b2e5259b31028bde63e372d6e57ca0d02a41f970f1",
+    "verify_py_sha256": "208a30c24320aabd0b6f9d676b3f8cc73ecd6e65a1bd424b52b4ff2095075806",
+    "tamper_py_sha256": "fb9a9b9463269597a042a4948222d24211f3e00540b0d7116a85f98a8977ed27",
+    "rc2_manifest_json_sha256": "e3f03211023a63744738f93bca3a36a4860a8cfe024dde36758f78ac48bce902",
+    "rc2_sha256sums_sha256": "47aba17fd98c968e1d78f6843541097b41288e1eb155c7271e1fcf43eb51eea3",
+    "rc1_sha256sums_sha256": "14da30e8d82d51749b295a9bdb8f7f838427046a6ec37032909371b99b305515",
+    "rc2_tar_sha256": "cc7f3d66954c2c8c141c71c1615ac24ab04fdc3d7a8b32c8b786da1c0c1d748b",
+    "rc1_tar_sha256": "014d37384149bd91feb9b927ae677b3fbddfbb51d5fb19c4941faa4dc245cbe2"
+  },
+  "all_passed": false,
+  "cases": [
+    {
+      "name": "lease_owner_change",
+      "description": "change one lease's lease_owner to a different agent",
+      "expected_check_ids": [
+        "fencing.final_owner_matches_grant_task_lease"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "fencing.final_owner_matches_grant_task_lease"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "fencing.final_owner_matches_grant_task_lease",
+        "results.fields_and_idempotency"
+      ],
+      "failure_details": {
+        "fencing.final_owner_matches_grant_task_lease": "final grant == task == lease (token/id/owner/node/generation) for 2449 tasks; issues: task p3docker-rc2-20261220-223800-race-task-1 lease.lease_owner='race-agent-00-tampered' != final grant.lease_owner='race-agent-00'; task p3docker-rc2-20261220-223800-race-task-1 final grant owner differs from lease owner",
+        "results.fields_and_idempotency": "2448 results: lease/task fields, idempotency keys, DB-time window match; issues: result p3docker-rc2-20261220-223800-race-task-1 agent_id != lease owner"
+      },
+      "passed": true
+    },
+    {
+      "name": "fencing_token_rollback",
+      "description": "roll a task's and its lease's fencing_token back by 1 (below final grant)",
+      "expected_check_ids": [
+        "fencing.final_owner_matches_grant_task_lease"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "fencing.final_owner_matches_grant_task_lease"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "leases.unique_tokens_and_rows",
+        "fencing.final_owner_matches_grant_task_lease",
+        "fencing.event_fence_consistency",
+        "fencing.old_tokens_no_effective_result_or_effect",
+        "results.fields_and_idempotency",
+        "effects.one_final_effect_per_result"
+      ],
+      "failure_details": {
+        "fencing.final_owner_matches_grant_task_lease": "final grant == task == lease (token/id/owner/node/generation) for 2449 tasks; issues: task p3docker-rc2-20261220-223800-race-task-1 token 36 != final grant token 37; task p3docker-rc2-20261220-223800-race-task-1 lease.fencing_token=36 != final grant.fencing_token=37"
+      },
+      "passed": true
+    },
+    {
+      "name": "checkpoint_blob_tamper",
+      "description": "alter checkpoint blob content value while metadata/state_digest stay unchanged",
+      "expected_check_ids": [
+        "checkpoints.blobs_digest_content_state_chain"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "checkpoints.blobs_digest_content_state_chain"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "checkpoints.blobs_digest_content_state_chain",
+        "checkpoints.documented_corruption_only"
+      ],
+      "failure_details": {
+        "checkpoints.blobs_digest_content_state_chain": "11287 checkpoint blobs: content sha256 == state_digest == sha256(recomputed canonical state); 1 documented corrupt fail-closed blob(s); issues: checkpoint 42f4a0b4-d2f1-44cf-bb27-f9e236b64036 (p3docker-rc2-20261220-223800-smoke-task-004 v1) state value does not match recomputed chain at step 1; blob 42f4a0b4-d2f1-44cf-bb27-f9e236b64036 (p3docker-rc2-20261220-223800-smoke-task-004 v1) content sha256 1128219430c20456 != state_digest a39cd8b2bc5b3ee4 (unexplained corruption)",
+        "checkpoints.documented_corruption_only": "2 corrupt checkpoint blob(s): 1 expected fail-closed on FAILED task(s), 1 anomalous on SUCCEEDED/other tasks (p3docker-rc2-20261220-223800-smoke-task-004 v1 task=p3docker-rc2-20261220-223800-smoke-task-004 status=SUCCEEDED); issues: unexplained corrupt checkpoint blob p3docker-rc2-20261220-223800-smoke-task-004 v1 (task p3docker-rc2-20261220-223800-smoke-task-004 status=SUCCEEDED): not the expected latest checkpoint of a checkpoint_corrupt FAILED task"
+      },
+      "passed": true
+    },
+    {
+      "name": "checkpoint_delete",
+      "description": "delete a task's latest checkpoint + blob (version gap / pointer mismatch)",
+      "expected_check_ids": [
+        "checkpoints.versions_contiguous_and_pointer"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "checkpoints.versions_contiguous_and_pointer"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency",
+        "checkpoints.versions_contiguous_and_pointer",
+        "events.seq_ids_counts_and_timeline"
+      ],
+      "failure_details": {
+        "checkpoints.versions_contiguous_and_pointer": "checkpoint versions contiguous 1..N and task current pointer matches latest for 2445 checkpointed tasks; issues: task p3docker-rc2-20261220-223800-smoke-task-004 current_checkpoint_version 3 != 2 checkpoints; task p3docker-rc2-20261220-223800-smoke-task-004 current_checkpoint_id != latest checkpoint id"
+      },
+      "passed": true
+    },
+    {
+      "name": "result_delete",
+      "description": "delete one SUCCEEDED task's result row",
+      "expected_check_ids": [
+        "results.exactly_one_per_succeeded"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "results.exactly_one_per_succeeded"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency",
+        "checkpoints.failclosed_cases",
+        "results.exactly_one_per_succeeded",
+        "effects.one_final_effect_per_result",
+        "workflows.status_counts_aggregate_recomputed",
+        "events.seq_ids_counts_and_timeline"
+      ],
+      "failure_details": {
+        "results.exactly_one_per_succeeded": "2447 results == 2448 SUCCEEDED tasks; no result for 1 FAILED/0 CANCELLED; non-terminal=0; issues: 1 SUCCEEDED tasks lack a result: ['p3docker-rc2-20261220-223800-smoke-task-001']"
+      },
+      "passed": true
+    },
+    {
+      "name": "result_digest_tamper",
+      "description": "flip one hex char of a result output_digest",
+      "expected_check_ids": [
+        "results.output_recomputed_and_digests",
+        "workflows.status_counts_aggregate_recomputed"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "results.output_recomputed_and_digests",
+        "workflows.status_counts_aggregate_recomputed"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "results.output_recomputed_and_digests",
+        "effects.one_final_effect_per_result",
+        "workflows.status_counts_aggregate_recomputed"
+      ],
+      "failure_details": {
+        "results.output_recomputed_and_digests": "2448 results: output recomputed from chain (SplitMix64/sha256), output/input digests match; issues: result p3docker-rc2-20261220-223800-smoke-task-001 output_digest != sha256(canonical recomputed output); result p3docker-rc2-20261220-223800-smoke-task-001 output_digest != sha256(output_json)",
+        "workflows.status_counts_aggregate_recomputed": "71 workflows: status/counts/aggregate_digest/summary_json recomputed from raw tasks+results; 71 workflow_results; issues: workflow_result p3docker-rc2-20261220-223800-smoke aggregate_digest != recomputed; workflow_result p3docker-rc2-20261220-223800-smoke summary_json.tasks != recomputed task list"
+      },
+      "passed": true
+    },
+    {
+      "name": "result_output_tamper",
+      "description": "alter a result output_json value so it no longer matches execute_pure",
+      "expected_check_ids": [
+        "results.output_recomputed_and_digests"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "results.output_recomputed_and_digests"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "results.output_recomputed_and_digests"
+      ],
+      "failure_details": {
+        "results.output_recomputed_and_digests": "2448 results: output recomputed from chain (SplitMix64/sha256), output/input digests match; issues: result p3docker-rc2-20261220-223800-smoke-task-001 output_json != execute_pure recomputation; result p3docker-rc2-20261220-223800-smoke-task-001 output_digest != sha256(output_json)"
+      },
+      "passed": true
+    },
+    {
+      "name": "event_delete",
+      "description": "delete one RESULT_COMMITTED event row (append-only evidence removal)",
+      "expected_check_ids": [
+        "events.seq_ids_counts_and_timeline"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "events.seq_ids_counts_and_timeline"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency",
+        "events.seq_ids_counts_and_timeline",
+        "outbox.records_envelope_and_published"
+      ],
+      "failure_details": {
+        "events.seq_ids_counts_and_timeline": "20002 events: unique monotonic seq/event_id, per-task timeline sane; counts RESULT=2447 FAILED=1 CP=11287 WF=71 match tables; EFFECT_COMMITTED=0 (separate events only); issues: event count RESULT_COMMITTED=2447 != table rows 2448"
+      },
+      "passed": true
+    },
+    {
+      "name": "event_fence_tamper",
+      "description": "change a RENEWED/commit event's fencing_token to a non-grant token",
+      "expected_check_ids": [
+        "fencing.event_fence_consistency"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "fencing.event_fence_consistency"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency",
+        "leases.renewals_valid_before_expiry",
+        "fencing.counter_equals_grants_and_max_token",
+        "fencing.grant_tokens_strictly_monotonic",
+        "fencing.event_fence_consistency"
+      ],
+      "failure_details": {
+        "fencing.event_fence_consistency": "19772 task events match a grant token/lease/owner; commit/fail events use final token; issues: task p3docker-rc2-20261220-223800-renew-task-003 event RENEWED seq=236 token 100035 has no grant"
+      },
+      "passed": true
+    },
+    {
+      "name": "workflow_state_change",
+      "description": "flip a SUCCEEDED workflow (and its result row) to FAILED",
+      "expected_check_ids": [
+        "workflows.status_counts_aggregate_recomputed"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "workflows.status_counts_aggregate_recomputed"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "workflows.status_counts_aggregate_recomputed"
+      ],
+      "failure_details": {
+        "workflows.status_counts_aggregate_recomputed": "71 workflows: status/counts/aggregate_digest/summary_json recomputed from raw tasks+results; 71 workflow_results; issues: workflow p3docker-rc2-20261220-223800-smoke status 'FAILED' != recomputed 'SUCCEEDED'; workflow_result p3docker-rc2-20261220-223800-smoke status 'FAILED' != recomputed 'SUCCEEDED'; workflow_result p3docker-rc2-20261220-223800-smoke summary_json.status != column"
+      },
+      "passed": true
+    },
+    {
+      "name": "outbox_delete",
+      "description": "delete one outbox row (published message evidence removal)",
+      "expected_check_ids": [
+        "outbox.records_envelope_and_published"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "outbox.records_envelope_and_published"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency",
+        "outbox.records_envelope_and_published"
+      ],
+      "failure_details": {
+        "artifacts.stats_consistency": "stats.json: 16 table counts reconciled, task/outbox/counter aggregates INCONSISTENT; issues: stats.tables[outbox]=2519 != rows 2518; stats.outbox.total=2519 != 2518; stats.outbox.pending=2495 != 2494; stats.outbox_pending=2495 != 2494",
+        "outbox.records_envelope_and_published": "2518 outbox rows == RESULT_COMMITTED+WORKFLOW_FINALIZED events; envelopes/publisher/subject/timestamps valid; pending=2494 (runtime has no publisher; pending is expected unless an outbox relay/evidence states otherwise); issues: 1 expected outbox rows missing (RESULT_COMMITTED/WORKFLOW_FINALIZED): ['75bfaffa-e881-412c-8e83-4e88fd7c9f5a']"
+      },
+      "passed": true
+    },
+    {
+      "name": "rejection_removal",
+      "description": "delete an old-token rejection row from p3_rejections",
+      "expected_check_ids": [
+        "fencing.old_token_rejections_recorded",
+        "artifacts.stats_consistency",
+        "events.seq_ids_counts_and_timeline"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "fencing.old_token_rejections_recorded",
+        "artifacts.stats_consistency"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.p3_manifest_512_unchanged",
+        "artifacts.stats_consistency",
+        "fencing.old_token_rejections_recorded"
+      ],
+      "failure_details": {
+        "artifacts.stats_consistency": "stats.json: 16 table counts reconciled, task/outbox/counter aggregates INCONSISTENT; issues: stats.tables[rejections]=2091 != rows 2090",
+        "fencing.old_token_rejections_recorded": "2090 rejections (ops=acquire:2082,checkpoint_load:1,checkpoint_save:2,effect_commit:3,result_commit:2); 7 old-token rejections recorded; stats/evidence refs consistent; issues: stats rejects count 2091 != rejection rows 2090"
+      },
+      "passed": true
+    },
+    {
+      "name": "old_token_forged_result",
+      "description": "insert a fully self-consistent recomputed result for a FAILED task under its old token",
+      "expected_check_ids": [
+        "fencing.old_tokens_no_effective_result_or_effect",
+        "results.exactly_one_per_succeeded"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "fencing.old_tokens_no_effective_result_or_effect",
+        "results.exactly_one_per_succeeded"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency",
+        "fencing.old_tokens_no_effective_result_or_effect",
+        "checkpoints.documented_corruption_only",
+        "checkpoints.failclosed_cases",
+        "results.exactly_one_per_succeeded",
+        "results.fields_and_idempotency",
+        "effects.one_final_effect_per_result",
+        "workflows.status_counts_aggregate_recomputed",
+        "events.seq_ids_counts_and_timeline"
+      ],
+      "failure_details": {
+        "fencing.old_tokens_no_effective_result_or_effect": "no effective result/effect under an old token; all commit rows use final grant token; issues: results row for rc2df-2249-chk01-task-001 has token 460 != final task token 461; results row exists for FAILED task rc2df-2249-chk01-task-001; results row token 460 != lease token 461; results token 460 != final grant token",
+        "results.exactly_one_per_succeeded": "2449 results == 2448 SUCCEEDED tasks; no result for 1 FAILED/0 CANCELLED; non-terminal=0; issues: 1 result rows for non-SUCCEEDED tasks: ['rc2df-2249-chk01-task-001']; non-succeeded task rc2df-2249-chk01-task-001 has result"
+      },
+      "passed": true
+    },
+    {
+      "name": "fault_status_overclaim",
+      "description": "flip a BLOCKED/NOT_RUN/24h/multi-host fault to PASS in the fault summary",
+      "expected_check_ids": [
+        "faults.summary_present_and_honest",
+        "faults.summary_counts_consistent",
+        "labels.honest_no_overclaim_24h_multihost"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "faults.summary_present_and_honest",
+        "faults.summary_counts_consistent"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "faults.summary_present_and_honest",
+        "faults.summary_counts_consistent"
+      ],
+      "failure_details": {
+        "faults.summary_present_and_honest": "fault summary: 18 items, statuses=NOT_RUN:7, PASS:11; PASS items have passing checks; 24h/multi-host not overclaimed; issues: PASS fault DOCKER-NET01 has no per-fault checks",
+        "faults.summary_counts_consistent": "fault counts reconciled: {'PASS': 11, 'FAIL': 0, 'NOT_RUN': 7, 'BLOCKED': 0, 'total': 18, 'harness_partial': 0, 'external_evidence_items': 4}; issues: counts.PASS=10 != recomputed 11; counts.NOT_RUN=8 != recomputed 7"
+      },
+      "passed": true
+    },
+    {
+      "name": "fault_pass_to_fail",
+      "description": "flip a PASS fault item to FAIL without reconciling summary counts",
+      "expected_check_ids": [
+        "faults.no_failed_local_faults",
+        "faults.summary_counts_consistent"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "faults.no_failed_local_faults",
+        "faults.summary_counts_consistent"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "faults.summary_counts_consistent",
+        "faults.no_failed_local_faults"
+      ],
+      "failure_details": {
+        "faults.summary_counts_consistent": "fault counts reconciled: {'PASS': 9, 'FAIL': 1, 'NOT_RUN': 8, 'BLOCKED': 0, 'total': 18, 'harness_partial': 0, 'external_evidence_items': 4}; issues: counts.PASS=10 != recomputed 9; counts.FAIL=0 != recomputed 1",
+        "faults.no_failed_local_faults": "no local fault FAIL items in fault suite (18 items); issues: local fault suite reports FAIL for: ['DOCKER-C01']"
+      },
+      "passed": true
+    },
+    {
+      "name": "scale_count_tamper",
+      "description": "inflate agents_with_results in scale evidence by 7",
+      "expected_check_ids": [
+        "scale.100_300_1000_agents_with_results"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "scale.100_300_1000_agents_with_results"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "scale.100_300_1000_agents_with_results"
+      ],
+      "failure_details": {
+        "scale.100_300_1000_agents_with_results": "scale 100/300/1000 recomputed from raw DB: distinct agents with results == tasks succeeded == expected n, zero failures; issues: scale 100: claim agents_with_results=107 != DB recomputation 100"
+      },
+      "passed": true
+    },
+    {
+      "name": "perf_tamper",
+      "description": "inflate throughput and make latency percentiles internally implausible in perf evidence",
+      "expected_check_ids": [
+        "perf.recomputed_from_db"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "perf.recomputed_from_db"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "perf.recomputed_from_db"
+      ],
+      "failure_details": {
+        "perf.recomputed_from_db": "performance recomputed from DB task timestamps: 3 scale(s) latency percentiles + throughput checked; perf source=scale claims; issues: scale 100: latency_ms.p50 claim=0.0 != DB recomputed 804.00 (nearest-rank/linear); scale 100: latency_ms.p95 claim=999999.0 != DB recomputed 1234.00 (nearest-rank/linear); scale 100: latency_ms.p99 claim=1.0 != DB recomputed 1293.00 (nearest-rank/linear); scale 100: throughput 60445.0 != succeeded/duration_ms = 48.10; scale 100: latency_ms ordering violated p95(999999.0) > p99(1.0)"
+      },
+      "passed": true
+    },
+    {
+      "name": "baseline_manifest_tamper",
+      "description": "alter one hash in a copy of p3/audit/p3-final-sha256.txt",
+      "expected_check_ids": [
+        "baseline.p3_manifest_512_unchanged"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "baseline.p3_manifest_512_unchanged"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.p3_manifest_512_unchanged",
+        "baseline.manifest_digests_known"
+      ],
+      "failure_details": {
+        "baseline.p3_manifest_512_unchanged": "P3 final manifest: 511/512 entries match, missing 0, mismatched 1, sha256=828db0e92de73650b0b60dcbef8239536e2f2766ba3949c847144543a4e6a280; issues: mismatch: p3/Cargo.lock; manifest sha256 differs from audited value",
+        "baseline.manifest_digests_known": "p3-final manifest sha256 828db0e92de73650 != audited 99fbe8bddb6d6aa7"
+      },
+      "passed": true
+    },
+    {
+      "name": "verdict_tamper",
+      "description": "change summary overall verdict to PASS and claim a 24h soak",
+      "expected_check_ids": [
+        "labels.honest_no_overclaim_24h_multihost"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "labels.honest_no_overclaim_24h_multihost"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "soak.short_soak_10_30min_db_samples_restarts",
+        "labels.honest_no_overclaim_24h_multihost",
+        "verdict.rc_verdict_consistent"
+      ],
+      "failure_details": {
+        "labels.honest_no_overclaim_24h_multihost": "scope labels honest: no 24h/multi-host PASS claim, no overall PASS overclaim; 24h NOT_RUN and multi-host out-of-scope stated; issues: run summary overall_verdict claims PASS; 24h is NOT_RUN and real multi-host is out of scope, so PASS is an overclaim; run summary verdict claims PASS; 24h is NOT_RUN and real multi-host is out of scope, so PASS is an overclaim; run summary final_rc_verdict claims PASS; 24h is NOT_RUN and real multi-host is out of scope, so PASS is an overclaim; summary soak claims is_24h=true (24h soak was NOT_RUN); summary soak label claims 24h: '24H'"
+      },
+      "passed": true
+    },
+    {
+      "name": "stats_count_tamper",
+      "description": "increment stats.tables.tasks by 3 without changing rows",
+      "expected_check_ids": [
+        "artifacts.stats_consistency"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "artifacts.stats_consistency"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency"
+      ],
+      "failure_details": {
+        "artifacts.stats_consistency": "stats.json: 16 table counts reconciled, task/outbox/counter aggregates INCONSISTENT; issues: stats.tables[tasks]=2452 != rows 2449"
+      },
+      "passed": true
+    },
+    {
+      "name": "duplicate_effect_insert",
+      "description": "insert a duplicate final effect for an existing task",
+      "expected_check_ids": [
+        "effects.one_final_effect_per_result"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "effects.one_final_effect_per_result"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "artifacts.stats_consistency",
+        "effects.one_final_effect_per_result"
+      ],
+      "failure_details": {
+        "artifacts.stats_consistency": "stats.json: 16 table counts reconciled, task/outbox/counter aggregates INCONSISTENT; issues: stats.tables[side_effect_ledger]=2448 != rows 2449",
+        "effects.one_final_effect_per_result": "2449 final_result effects == 2448 results; payload digest/fence/timing valid; keys unique; issues: task p3docker-rc2-20261220-223800-smoke-task-008 has 2 effect rows (expected exactly 1); effect p3docker-rc2-20261220-223800-smoke-task-008 idempotency_key 'p3docker-rc2-20261220-223800-smoke-task-008:effect:final:dup' != 'p3docker-rc2-20261220-223800-smoke-task-008:effect:final'"
+      },
+      "passed": true
+    },
+    {
+      "name": "rc2_manifest_tamper",
+      "description": "tamper VERSION in a hard-link copy of the RC.2 candidate (SHA256SUMS must mismatch)",
+      "expected_check_ids": [
+        "baseline.rc2_manifest_and_manifest_json"
+      ],
+      "expected_check_failed": false,
+      "matched_expected_checks": [],
+      "detected": false,
+      "local_verdict": "ERROR",
+      "rc_verdict": "ERROR",
+      "failed_checks": [],
+      "error": "TypeError: write_text() got an unexpected keyword argument 'newline'",
+      "traceback": "Traceback (most recent call last):\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 1069, in run_case\n    fn(c, tmp)\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 821, in mutation_rc2_manifest_tamper\n    write_replaced(ver, txt + \"-tampered\\n\")\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 806, in write_replaced\n    path.write_text(text, encoding=\"utf-8\", newline=\"\\n\")\nTypeError: write_text() got an unexpected keyword argument 'newline'\n",
+      "passed": false
+    },
+    {
+      "name": "rc2_tar_tamper",
+      "description": "flip one byte in a copy of the RC.2 tar.gz (digest/sidecar must mismatch)",
+      "expected_check_ids": [
+        "baseline.rc2_tar_sha256_and_structure"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "baseline.rc2_tar_sha256_and_structure"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.rc2_tar_sha256_and_structure"
+      ],
+      "failure_details": {
+        "baseline.rc2_tar_sha256_and_structure": "RC.2 tar: sha256=59fb376fa8db4fd5dff4b8dd4c5b091fa5d6c6a4cd34f8e130dd59277469a2b2 size=89.3MB members=10879 top=['p3-docker-rc.2']; issues: sidecar filename 'p3-docker-rc-0.3.0-docker-rc.2.tar.gz' != 'tampered-rc2.tar.gz'; tar sha256 59fb376fa8db4fd5 != sidecar cc7f3d66954c2c8c"
+      },
+      "passed": true
+    },
+    {
+      "name": "rc1_retention_tamper",
+      "description": "flip one hash in a copy of RC.1 SHA256SUMS.txt (retention must fail)",
+      "expected_check_ids": [
+        "baseline.rc1_retention_sha256sums_8916_and_tar"
+      ],
+      "expected_check_failed": false,
+      "matched_expected_checks": [],
+      "detected": false,
+      "local_verdict": "ERROR",
+      "rc_verdict": "ERROR",
+      "failed_checks": [],
+      "error": "TypeError: write_text() got an unexpected keyword argument 'newline'",
+      "traceback": "Traceback (most recent call last):\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 1069, in run_case\n    fn(c, tmp)\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 855, in mutation_rc1_retention_tamper\n    write_replaced(sums, \"\\n\".join(out) + \"\\n\")\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 806, in write_replaced\n    path.write_text(text, encoding=\"utf-8\", newline=\"\\n\")\nTypeError: write_text() got an unexpected keyword argument 'newline'\n",
+      "passed": false
+    },
+    {
+      "name": "rc1_tar_tamper",
+      "description": "replace the RC.1 tar path with a foreign file (retention sha must fail)",
+      "expected_check_ids": [
+        "baseline.rc1_retention_sha256sums_8916_and_tar"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "baseline.rc1_retention_sha256sums_8916_and_tar"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.rc1_retention_sha256sums_8916_and_tar"
+      ],
+      "failure_details": {
+        "baseline.rc1_retention_sha256sums_8916_and_tar": "RC.1 retained: 8916/8916 checksums, SHA256SUMS sha=14da30e8d82d5174, tar sha=81217d951a882207, 8918 files; issues: RC.1 tar sha256 81217d951a882207 != reference 014d37384149bd91; RC.1 tar .sha256 sidecar missing"
+      },
+      "passed": true
+    },
+    {
+      "name": "env_present_tamper",
+      "description": "add a .env file to a temp RC.2 workspace copy (.env must be absent)",
+      "expected_check_ids": [
+        "baseline.rc2_workspace_hygiene_env_and_version"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "baseline.rc2_workspace_hygiene_env_and_version"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "baseline.rc2_workspace_hygiene_env_and_version",
+        "build.source_multistage_evidence"
+      ],
+      "failure_details": {
+        "baseline.rc2_workspace_hygiene_env_and_version": "RC.2 hygiene: VERSION=0.3.0-docker-rc.2, .env absent (1 outside .env.example), .env.example 12 keys placeholder-only; issues: .env file(s) present (must be absent from RC.2/evidence): ['/var/tmp/p3tamper-suite-zpys0ehr/p3tamper-env_present_tamper-d0pvlfio/ws/.env']",
+        "build.source_multistage_evidence": "multi-stage Dockerfile: 2 stages, builder=True, cargo_build=True, copy_from=True, non_root_user=True; multi-stage source build attempt None -> NOT verified; runtime image uses Dockerfile.fast (prebuilt) and is disclosed (no result detail); issues: no source multi-stage build attempt evidence found (log/result under artifacts/logs, run dir or evidence/)"
+      },
+      "passed": true
+    },
+    {
+      "name": "env_example_secret_tamper",
+      "description": "put a real RC.1 local password into a temp .env.example (placeholder-only must fail)",
+      "expected_check_ids": [
+        "baseline.rc2_workspace_hygiene_env_and_version"
+      ],
+      "expected_check_failed": false,
+      "matched_expected_checks": [],
+      "detected": false,
+      "local_verdict": "ERROR",
+      "rc_verdict": "ERROR",
+      "failed_checks": [],
+      "error": "NameError: name 're' is not defined",
+      "traceback": "Traceback (most recent call last):\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 1069, in run_case\n    fn(c, tmp)\n  File \"<workspace>/p3-docker-rc2/verify/tamper.py\", line 894, in mutation_env_example_secret_tamper\n    txt = re.sub(r\"(?m)^\" + key + r\"=.*$\", key + \"=\" + secret, txt)\nNameError: name 're' is not defined\n",
+      "passed": false
+    },
+    {
+      "name": "secret_leak_tamper",
+      "description": "leak a real RC.1 local password into a temp RC.2 workspace file (secret scan must fail)",
+      "expected_check_ids": [
+        "security.secret_scan_rc2_and_evidence"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "security.secret_scan_rc2_and_evidence"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "security.secret_scan_rc2_and_evidence",
+        "build.source_multistage_evidence"
+      ],
+      "failure_details": {
+        "security.secret_scan_rc2_and_evidence": "secret scan: 769 text files / 92.0 MB scanned across RC.2 workspace+evidence+candidate; exact secret hits=1, generic credential hits=0, forbidden=2; issues: 1 exact RC.1 secret-value hit(s) in RC.2 files (e.g. /var/tmp/p3tamper-suite-zpys0ehr/p3tamper-secret_leak_tamper-8lct199w/ws/leaked-evidence.txt)",
+        "build.source_multistage_evidence": "multi-stage Dockerfile: 2 stages, builder=True, cargo_build=True, copy_from=True, non_root_user=True; multi-stage source build attempt None -> NOT verified; runtime image uses Dockerfile.fast (prebuilt) and is disclosed (no result detail); issues: no source multi-stage build attempt evidence found (log/result under artifacts/logs, run dir or evidence/)"
+      },
+      "passed": true
+    },
+    {
+      "name": "trivy_high_tamper",
+      "description": "add an unresolved CRITICAL+HIGH Trivy finding for p3-runtime:local to the evidence copy",
+      "expected_check_ids": [
+        "security.trivy_vuln_scan_high_critical"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "security.trivy_vuln_scan_high_critical"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "security.trivy_vuln_scan_high_critical"
+      ],
+      "failure_details": {
+        "security.trivy_vuln_scan_high_critical": "Trivy/vuln scan flagged: issues: UNRESOLVED HIGH/CRITICAL vulnerabilities: high=1 critical=1 (triaged=0); must be fixed/triaged before release"
+      },
+      "passed": true
+    },
+    {
+      "name": "soak_duration_tamper",
+      "description": "shorten short_soak actual_duration_ms to 120000 (below 10-minute minimum)",
+      "expected_check_ids": [
+        "soak.short_soak_10_30min_db_samples_restarts"
+      ],
+      "expected_check_failed": true,
+      "matched_expected_checks": [
+        "soak.short_soak_10_30min_db_samples_restarts"
+      ],
+      "detected": true,
+      "local_verdict": "FAIL",
+      "rc_verdict": "BLOCKED",
+      "failed_checks": [
+        "soak.short_soak_10_30min_db_samples_restarts"
+      ],
+      "failure_details": {
+        "soak.short_soak_10_30min_db_samples_restarts": "short soak: 120s (2.0 min; label='DOCKER_SHORT_SOAK_NOT_24H', NOT 24h); 50 workflows / 600 tasks/600 succeeded, 0 failed, 0 dup results, 2400 checkpoints; restarts=5; CPU/mem samples=51 (cpu=51, mem=51); issues: short soak duration 120.0s < 10 min requirement"
+      },
+      "passed": true
+    }
+  ]
+}

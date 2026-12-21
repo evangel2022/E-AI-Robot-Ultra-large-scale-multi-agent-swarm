@@ -1,0 +1,22 @@
+{
+  "waited_ms": 1095,
+  "lease_until_ms": 1797778251809,
+  "db_now_ms_before_wait": 1797778251064,
+  "task": {
+    "task_id": "rc2df-2249-chk01-task-001",
+    "task_status": "RUNNING",
+    "owner_node": "p3-node-1",
+    "lease_status": "ACTIVE",
+    "lease_until_ms": 1797778251809,
+    "db_now_ms": 1797778252361,
+    "checkpoint_id": "0b6f54b4-67cf-4230-bd22-1eaace8e5f4d",
+    "checkpoint_version": 17,
+    "checkpoint_count": 17,
+    "blob_sha256": "63ff35a4438472f98d083b2474a17840d8c5a1a2163f8ee357bbe870b7cff41b",
+    "blob_content": "<<CORRUPTED_BY_P3_DOCKER_TOOLS>>{\"step\":17,\"value\":7814926310426488401}",
+    "blob_len": 71
+  },
+  "owner_state": "exited",
+  "owner_policy": "no",
+  "schedulers_paused": true
+}

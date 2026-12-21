@@ -1,0 +1,179 @@
+{
+  "checks": [
+    {
+      "detail": "workflow p3docker-rc2-20261220-223800-renew found (status=SUCCEEDED, state_version=2)",
+      "name": "workflow_exists",
+      "pass": true
+    },
+    {
+      "detail": "4 task(s) terminal",
+      "name": "all_tasks_terminal",
+      "pass": true
+    },
+    {
+      "detail": "workflow.status=SUCCEEDED expected=SUCCEEDED (succeeded=4, failed=0, cancelled=0)",
+      "name": "workflow_status_matches_tasks",
+      "pass": true
+    },
+    {
+      "detail": "status=SUCCEEDED state_version=2 finished_at_ms=Some(1797778116737)",
+      "name": "workflow_terminal_fields",
+      "pass": true
+    },
+    {
+      "detail": "4 task(s): input_digest==sha256(payload), steps mirror, task-scoped unique idempotency_key (dup_keys=0)",
+      "name": "task_inputs_and_keys",
+      "pass": true
+    },
+    {
+      "detail": "4 terminal task(s): completed_at/state_version/result_ref/last_error consistent",
+      "name": "task_terminal_fields",
+      "pass": true
+    },
+    {
+      "detail": "4 succeeded task(s): result.output == p3_core::execute_pure and output_digest recomputed (4 checked)",
+      "name": "outputs_recomputed",
+      "pass": true
+    },
+    {
+      "detail": "results=4 final_effects=4 succeeded=4 failed=0 cancelled=0; failed/cancelled have 0 results/effects",
+      "name": "one_result_one_effect_per_succeeded",
+      "pass": true
+    },
+    {
+      "detail": "4 grant event(s): per-task tokens strictly increasing, first=ACQUIRED, later=TAKEOVER with previous_* links, generation/attempt rank, task token==latest grant",
+      "name": "lease_event_tokens_monotonic",
+      "pass": true
+    },
+    {
+      "detail": "4 distinct lease_id(s), 4 distinct grant token(s): one owner/node/token/generation per lease, one owner/lease per token",
+      "name": "lease_single_owner_per_lease_and_token",
+      "pass": true
+    },
+    {
+      "detail": "4 task(s), 4 p3_leases row(s): latest grant owner/node/token/generation/lease_id match; terminal SUCCEEDED/FAILED lease EXPIRED; CANCELLED lease not ACTIVE",
+      "name": "lease_table_matches_latest_grant",
+      "pass": true
+    },
+    {
+      "detail": "every result and final effect uses the task's latest fencing token/lease/owner/node/generation; generic effects only use actual grant tokens",
+      "name": "results_effects_use_latest_fence",
+      "pass": true
+    },
+    {
+      "detail": "0 stale_fencing_token rejection(s) {}: rejection token older than current grant; no result/final effect/RESULT_COMMITTED event under a stale token",
+      "name": "stale_token_rejections_never_committed",
+      "pass": true
+    },
+    {
+      "detail": "80 checkpoint(s) across 4 task(s): surviving versions contiguous, blob sha256==state_digest re-hashed (strict: any tampered blob fails), canonical state, validate_state passes, resume==execute_pure, CHECKPOINT_SAVED events and current_* pointers match (80 resume recomputations)",
+      "name": "checkpoint_chains_valid",
+      "pass": true
+    },
+    {
+      "detail": "terminal events result=4 failed=0 cancelled=0 match task statuses; state_version monotonic and terminal event==task.state_version; RESULT_COMMITTED token/digest/lease match",
+      "name": "terminal_events_and_state_versions",
+      "pass": true
+    },
+    {
+      "detail": "workflow_result row: status/counts/aggregate_digest/summary match p3_store::compute_workflow_aggregate (all-success digest over sorted (task_id, output_digest); else status/counts digest) aggregate=21fd754f5ae202069e646344042057cbba519d5e916bb3ee310855e8bee91523",
+      "name": "workflow_result_aggregate",
+      "pass": true
+    },
+    {
+      "detail": "WORKFLOW_CREATED x1, WORKFLOW_FINALIZED x1, WORKFLOW_CANCELLED x0; finalized detail counts/aggregate match",
+      "name": "workflow_events",
+      "pass": true
+    },
+    {
+      "detail": "5 outbox row(s): result_committed=4 (one per succeeded task, fence/digest match), workflow_finalized=1 (exactly 1), unknown=0; each event_id maps to p3_events",
+      "name": "outbox_exactly_once",
+      "pass": true
+    },
+    {
+      "detail": "counter=36 max_token_any=36 (task=36, lease=36, result=36, checkpoint=36, effect=36, event=36), grant_events=36 distinct_tokens=36, active_tasks=0, active_leases=0, quiescent=true",
+      "name": "fencing_counter_authority",
+      "pass": true
+    }
+  ],
+  "checks_passed": 19,
+  "checks_total": 19,
+  "command": "validate",
+  "counts": {
+    "checkpoint_blobs": 80,
+    "checkpoints": 80,
+    "effects": 4,
+    "final_effects": 4,
+    "grants": 4,
+    "outbox": {
+      "pending": 5,
+      "published": 0,
+      "result_committed": 4,
+      "total": 5,
+      "workflow_finalized": 1
+    },
+    "rejections": 8,
+    "results": 4,
+    "tasks": {
+      "cancelled": 0,
+      "failed": 0,
+      "leased": 0,
+      "pending": 0,
+      "running": 0,
+      "succeeded": 4,
+      "total": 4
+    },
+    "workflow_status": "SUCCEEDED"
+  },
+  "ok": true,
+  "stats": {
+    "active_leases_global": 0,
+    "active_tasks_global": 0,
+    "aggregate_digest": "21fd754f5ae202069e646344042057cbba519d5e916bb3ee310855e8bee91523",
+    "cancelled": 0,
+    "checkpoints": 80,
+    "counter_eq_max_token": true,
+    "counter_ge_all_tokens": true,
+    "counter_max_token": 36,
+    "effects": 4,
+    "failed": 0,
+    "grants": 4,
+    "lease_held_rejections": 8,
+    "max_rejection_fencing_token": 0,
+    "max_token_any": 36,
+    "quiescent": true,
+    "rejections_total": 8,
+    "results": 4,
+    "stale_fencing_token_rejections": 0,
+    "succeeded": 4,
+    "task_count": 4,
+    "tokens_by_task": {
+      "p3docker-rc2-20261220-223800-renew-task-001": [
+        33
+      ],
+      "p3docker-rc2-20261220-223800-renew-task-002": [
+        34
+      ],
+      "p3docker-rc2-20261220-223800-renew-task-003": [
+        35
+      ],
+      "p3docker-rc2-20261220-223800-renew-task-004": [
+        36
+      ]
+    },
+    "workflow_id": "p3docker-rc2-20261220-223800-renew",
+    "workflow_result_aggregate_digest": "21fd754f5ae202069e646344042057cbba519d5e916bb3ee310855e8bee91523",
+    "workflow_status": "SUCCEEDED"
+  },
+  "workflow": {
+    "created_at_ms": 1797778113383,
+    "finished_at_ms": 1797778116737,
+    "metadata": {},
+    "state_version": 2,
+    "status": "SUCCEEDED",
+    "title": "Docker RC lease renewal",
+    "updated_at_ms": 1797778116737,
+    "workflow_id": "p3docker-rc2-20261220-223800-renew"
+  },
+  "workflow_id": "p3docker-rc2-20261220-223800-renew"
+}
