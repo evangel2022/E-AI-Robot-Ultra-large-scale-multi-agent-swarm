@@ -3,7 +3,7 @@
   "version": "0.3.0-docker-rc.2",
   "release": "P3 Docker RC.2 — open-source release tree",
   "author": "Lei Meng <evangel2022@163.com>",
-  "generated_at": "2026-12-21T18:09:04+08:00",
+  "generated_at": "2026-12-21T18:34:49+08:00",
   "scope": "single-host Docker multi-container research/development release; NOT real multi-host; 24h soak NOT RUN; NOT production-security-certified; P3 overall BLOCKED",
   "verification": {
     "local_docker_verdict": "PASS",
@@ -15,8 +15,8 @@
     "reservations": 13
   },
   "file_count": 9070,
-  "total_bytes": 438857147,
-  "sha256sums_sha256": "4d160cbf5cbb057df2dda3201340fe0b5f966b16565807fc5fdd81b718dc3f09",
+  "total_bytes": 438857912,
+  "sha256sums_sha256": "4b0f99a744c0aedcdb5515609aee57ae46872a02566a43b4ca460f879d7315ca",
   "sha256sums_bytes": 1272969,
   "sha256sums_excludes": [
     "PUBLIC_SHA256SUMS.txt",

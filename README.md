@@ -7,7 +7,7 @@ P3 Docker RC.2 packages a compact reliability kernel — database-authoritative 
 > **Author: Lei Meng**  
 > **Email: [evangel2022@163.com](mailto:evangel2022@163.com)**
 >
-> Open-source research/development release: **v0.3.0-docker-rc.2**.  
+> Open-source research/development release: **v0.3.1-docker-rc.2**.  
 > Verification verdict: **`READY_WITH_RESERVATIONS`** (local Docker verdict `PASS`; 54/54 independent checks).  
 > **Not production-ready. Not production-security-certified. Not real multi-host. 24-hour soak NOT RUN. P3 overall remains `BLOCKED`.**  
 > No Git commit/tag/push, GitHub Release, Docker Hub push, or public publication has been executed. This tree is prepared for commit review.
@@ -243,13 +243,13 @@ More: [docs/03-TROUBLESHOOTING.md](docs/03-TROUBLESHOOTING.md).
 
 The runtime image used by the scheduler, node and tools containers is published on Docker Hub:
 
-- `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0` — release tag, matching Git tag `v0.3.0`
+- `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1` — release tag, matching Git tag `v0.3.1`
 - `ninjaclan/ultra-large-scale-multi-agent-swarm:latest` — same digest
 - Docker Hub: <https://hub.docker.com/r/ninjaclan/ultra-large-scale-multi-agent-swarm>
 
 ```bash
-docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0
-docker tag ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0 p3-runtime:local
+docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1
+docker tag ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1 p3-runtime:local
 
 # build the PostgreSQL and NATS helper images from this repository once
 # (the published image is the runtime; PG/NATS helpers are built from reviewed repo files)
@@ -260,7 +260,7 @@ docker compose -p p3docker --env-file p3-docker-rc2/.env.example -f p3-docker-rc
 pwsh -File p3-docker-rc2/scripts/deploy.ps1 -NoBuild -Wait
 ```
 
-The published image is the RC.2 runtime built via `Dockerfile.fast`; it carries image label `0.3.0-docker-rc.2` (source `VERSION=0.3.0-docker-rc.2`; formal Git release tag `v0.3.0`). It contains no `.env`, credentials or development logs. The multi-stage source-build `Dockerfile` remains **UNVERIFIED**; the Docker Hub image is not a source-build claim. PostgreSQL and NATS images are built from the reviewed repository files on top of upstream base images and are not separately published. For a fully local build, use §3.4.
+The published image is the RC.2 runtime built via `Dockerfile.fast`; it carries image label `0.3.0-docker-rc.2` (source `VERSION=0.3.0-docker-rc.2`; formal Git release tag `v0.3.1`). It contains no `.env`, credentials or development logs. The multi-stage source-build `Dockerfile` remains **UNVERIFIED**; the Docker Hub image is not a source-build claim. PostgreSQL and NATS images are built from the reviewed repository files on top of upstream base images and are not separately published. For a fully local build, use §3.4.
 ---
 
 ## 4. Architecture and core flow
@@ -316,7 +316,7 @@ The **full verifier** is an acceptance tool: it expects the original RC.1/RC.2 a
 
 - **Network:** `p3docker-net` (private bridge). **No host ports** are published for DB, NATS, node or scheduler admin endpoints. There is **no `docker.sock` mount** in any application container.
 - **Volumes:** `p3rc2-pg-primary-data`, `p3rc2-pg-standby-data`, `p3rc2-nats-1..3-data`, `p3rc2-evidence` (clean RC.2 run; RC.1 volumes preserved under `p3-*`).
-- **Images:** `p3-runtime:local` (351 MB; label `0.3.0-docker-rc.2`; non-root UID 10001, read-only rootfs, tmpfs, `cap_drop ALL`), `p3-postgres:local`, `p3-nats:local` (UID 10002), `p3-netfault:local` (test-only sidecar, not part of the default stack). The runtime image is published on Docker Hub as `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0` / `:latest` (see §3.11); local builds never push automatically.
+- **Images:** `p3-runtime:local` (351 MB; label `0.3.0-docker-rc.2`; non-root UID 10001, read-only rootfs, tmpfs, `cap_drop ALL`), `p3-postgres:local`, `p3-nats:local` (UID 10002), `p3-netfault:local` (test-only sidecar, not part of the default stack). The runtime image is published on Docker Hub as `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1` / `:latest` (see §3.11); local builds never push automatically.
 - **Build path:** the official image is built with **`Dockerfile.fast`** — prebuilt Linux binaries in `build/prebuilt/` compiled from the same vendored Rust workspace (`build/workspace/`, Rust 1.100.1, 175 crates). The multi-stage source-build `Dockerfile` is retained for a network where apt/Docker builds succeed, but **it was NOT verified in the acceptance environment** (Debian apt downloads stalled before compilation). Do not present the source-build path as validated.
 - **Deviations from a classic HA topology:** no permanent validator/fault-controller container (finalization is transactional and independently recomputed; fault injection is host-side script with no docker.sock). PG/NATS HA is same-host lab only; manual promotion; no automatic DSN cutover. NATS is not on the fenced path and has no runtime outbox relay/consumer.
 

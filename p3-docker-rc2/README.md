@@ -17,7 +17,7 @@ python3 p3-docker-rc2/verify/check_public_evidence.py
 bash p3-docker-rc2/scripts/stop.sh
 ```
 
-Published runtime image: `docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0` (release tag `v0.3.0`; see [`../README.md`](../README.md) §3.11 and [`../docs/01-DEPLOYMENT.md`](../docs/01-DEPLOYMENT.md) §3.4).`n`nFull documentation: [`../docs/01-DEPLOYMENT.md`](../docs/01-DEPLOYMENT.md) · [`../docs/02-OPERATIONS.md`](../docs/02-OPERATIONS.md) · [`../docs/03-TROUBLESHOOTING.md`](../docs/03-TROUBLESHOOTING.md) · [`../docs/04-VERIFICATION.md`](../docs/04-VERIFICATION.md) · [`../docs/08-REPRODUCE.md`](../docs/08-REPRODUCE.md) · [`../docs/09-EVIDENCE.md`](../docs/09-EVIDENCE.md).
+Published runtime image: `docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1` (release tag `v0.3.1`; see [`../README.md`](../README.md) §3.11 and [`../docs/01-DEPLOYMENT.md`](../docs/01-DEPLOYMENT.md) §3.4).`n`nFull documentation: [`../docs/01-DEPLOYMENT.md`](../docs/01-DEPLOYMENT.md) · [`../docs/02-OPERATIONS.md`](../docs/02-OPERATIONS.md) · [`../docs/03-TROUBLESHOOTING.md`](../docs/03-TROUBLESHOOTING.md) · [`../docs/04-VERIFICATION.md`](../docs/04-VERIFICATION.md) · [`../docs/08-REPRODUCE.md`](../docs/08-REPRODUCE.md) · [`../docs/09-EVIDENCE.md`](../docs/09-EVIDENCE.md).
 
 ## Layout
 

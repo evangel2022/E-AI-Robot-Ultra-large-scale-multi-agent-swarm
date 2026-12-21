@@ -7,7 +7,7 @@ P3 Docker RC.2 将一套紧凑的可靠性内核——数据库权威租约（le
 > **作者：Lei Meng（孟磊）**  
 > **邮箱：[evangel2022@163.com](mailto:evangel2022@163.com)**
 >
-> 开源研究/开发版本：**v0.3.0-docker-rc.2**。  
+> 开源研究/开发版本：**v0.3.1-docker-rc.2**。  
 > 验证结论：**`READY_WITH_RESERVATIONS`**（本地 Docker 判定 `PASS`；独立验证 54/54）。  
 > **非生产可用版本，非生产安全认证；不是真实多主机；24 小时 soak 未执行；P3 整体状态仍为 `BLOCKED`。**  
 > 未执行 Git commit/tag/push、GitHub Release、Docker Hub push 或任何公开发布；当前代码树处于提交前评审状态。
@@ -243,13 +243,13 @@ RC.2 使用全新的 **`p3rc2-*`** 命名卷（RC.1 的 `p3-*` 卷单独保留�
 
 Scheduler、Node 与 tools 容器使用的运行时镜像已发布到 Docker Hub：
 
-- `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0` — 正式发布标签，与 Git Tag `v0.3.0` 一致
+- `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1` — 正式发布标签，与 Git Tag `v0.3.1` 一致
 - `ninjaclan/ultra-large-scale-multi-agent-swarm:latest` — 相同 digest
 - Docker Hub：<https://hub.docker.com/r/ninjaclan/ultra-large-scale-multi-agent-swarm>
 
 ```bash
-docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0
-docker tag ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0 p3-runtime:local
+docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1
+docker tag ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1 p3-runtime:local
 
 # 从本仓库构建一次 PostgreSQL / NATS 辅助镜像
 # （发布的是 runtime 镜像；PG/NATS 辅助镜像由已审核的仓库文件构建，不单独发布）
@@ -260,7 +260,7 @@ docker compose -p p3docker --env-file p3-docker-rc2/.env.example -f p3-docker-rc
 pwsh -File p3-docker-rc2/scripts/deploy.ps1 -NoBuild -Wait
 ```
 
-该镜像是基于 RC.2 运行时经 `Dockerfile.fast` 构建的正式发布镜像，镜像 label 为 `0.3.0-docker-rc.2`（源码 `VERSION=0.3.0-docker-rc.2`，正式 Git tag 为 `v0.3.0`）。镜像不包含 `.env`、凭据或开发日志。多阶段源码构建 `Dockerfile` 仍为 **UNVERIFIED**；Docker Hub 镜像不代表源码构建已被验证。PostgreSQL 与 NATS 镜像基于上游基础镜像、由已审核仓库文件构建，不单独发布。若希望完全本地构建，请使用 §3.4。
+该镜像是基于 RC.2 运行时经 `Dockerfile.fast` 构建的正式发布镜像，镜像 label 为 `0.3.0-docker-rc.2`（源码 `VERSION=0.3.0-docker-rc.2`，正式 Git tag 为 `v0.3.1`）。镜像不包含 `.env`、凭据或开发日志。多阶段源码构建 `Dockerfile` 仍为 **UNVERIFIED**；Docker Hub 镜像不代表源码构建已被验证。PostgreSQL 与 NATS 镜像基于上游基础镜像、由已审核仓库文件构建，不单独发布。若希望完全本地构建，请使用 §3.4。
 ---
 
 ## 4. 架构与核心流程
@@ -316,7 +316,7 @@ pwsh -File p3-docker-rc2/scripts/deploy.ps1 -NoBuild -Wait
 
 - **网络：** `p3docker-net`（私有 bridge）。数据库、NATS、Node/Scheduler 管理端口**均不发布到宿主**；任何应用容器都不挂载 `docker.sock`。
 - **卷：** `p3rc2-pg-primary-data`、`p3rc2-pg-standby-data`、`p3rc2-nats-1..3-data`、`p3rc2-evidence`（RC.2 干净运行；RC.1 卷以 `p3-*` 单独保留）。
-- **镜像：** `p3-runtime:local`（351 MB；label `0.3.0-docker-rc.2`；非 root UID 10001、只读 rootfs、tmpfs、`cap_drop ALL`）、`p3-postgres:local`、`p3-nats:local`（UID 10002）、`p3-netfault:local`（仅测试 sidecar，不属于默认栈）。运行时镜像同时发布在 Docker Hub：`ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0` / `:latest`（见 §3.11）；本地构建不会自动推送。
+- **镜像：** `p3-runtime:local`（351 MB；label `0.3.0-docker-rc.2`；非 root UID 10001、只读 rootfs、tmpfs、`cap_drop ALL`）、`p3-postgres:local`、`p3-nats:local`（UID 10002）、`p3-netfault:local`（仅测试 sidecar，不属于默认栈）。运行时镜像同时发布在 Docker Hub：`ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1` / `:latest`（见 §3.11）；本地构建不会自动推送。
 - **构建路径：** 官方镜像由 **`Dockerfile.fast`** 构建——`build/prebuilt/` 中预编译的 Linux 二进制来自同一 vendored Rust workspace（`build/workspace/`，Rust 1.100.1，175 crates）。多阶段源码构建 `Dockerfile` 保留给 apt/Docker 构建可用的网络环境，但在验收环境**未验证成功**（Debian apt 下载在编译前停滞）；**不得将源码构建路径描述为已验证**。
 - **相对经典 HA 拓扑的差异：** 无常驻 validator/fault-controller 容器（收尾为事务化并独立复算；故障注入为宿主侧脚本，无 docker.sock）。PG/NATS HA 仅为同主机 LAB；手工提升；无自动 DSN 切换。NATS 不在 fenced 路径，也没有运行时 outbox relay/consumer。
 

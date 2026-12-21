@@ -79,11 +79,11 @@ pwsh -File p3-docker-rc2/scripts/deploy.ps1 -Wait -TimeoutSeconds 180
 
 ### 3.4 Published Docker Hub image (optional)
 
-The runtime image is published as `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0` (and `:latest`; same digest) — see <https://hub.docker.com/r/ninjaclan/ultra-large-scale-multi-agent-swarm>. The PostgreSQL and NATS helper images are built from the reviewed repository files and are not separately published.
+The runtime image is published as `ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1` (and `:latest`; same digest) — see <https://hub.docker.com/r/ninjaclan/ultra-large-scale-multi-agent-swarm>. The PostgreSQL and NATS helper images are built from the reviewed repository files and are not separately published.
 
 ```bash
-docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0
-docker tag ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0 p3-runtime:local
+docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1
+docker tag ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1 p3-runtime:local
 # build PG/NATS helper images once from this repo
 docker compose -p p3docker --env-file p3-docker-rc2/.env.example -f p3-docker-rc2/compose.yaml \
   build p3-postgres-primary p3-postgres-standby p3-nats-1 p3-nats-2 p3-nats-3
@@ -91,7 +91,7 @@ docker compose -p p3docker --env-file p3-docker-rc2/.env.example -f p3-docker-rc
 pwsh -File p3-docker-rc2/scripts/deploy.ps1 -NoBuild -Wait
 ```
 
-The published image is built from RC.2 via the verified `Dockerfile.fast` path (image label `0.3.0-docker-rc.2`; formal release tag `v0.3.0`). It contains no `.env`, credentials or dev logs. It is **not** a source-build claim: the multi-stage `Dockerfile` remains UNVERIFIED.
+The published image is built from RC.2 via the verified `Dockerfile.fast` path (image label `0.3.0-docker-rc.2`; formal release tag `v0.3.1`). It contains no `.env`, credentials or dev logs. It is **not** a source-build claim: the multi-stage `Dockerfile` remains UNVERIFIED.
 ## 4. Deploy, verify, and stop
 
 ```powershell

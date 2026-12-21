@@ -1,18 +1,20 @@
-# Release Notes — Ultra-large-scale Multi-Agent Swarm v0.3.0 (Docker RC.2 basis)
+# Release Notes — Ultra-large-scale Multi-Agent Swarm v0.3.1 (Docker RC.2 basis)
 
-**Release date:** 2026-12-20 (Asia/Shanghai) · **Formal release:** Git tag / GitHub Release **`v0.3.0`** (source/runtime version `0.3.0-docker-rc.2`; Docker image tags `v0.3.0` / `latest`).  
+**Release date:** 2026-12-20 (Asia/Shanghai) · **Formal release:** Git tag / GitHub Release **`v0.3.1`** (source/runtime version `0.3.0-docker-rc.2`; Docker image tags `v0.3.1` / `latest`).  
 **Author:** Lei Meng · evangel2022@163.com  
+
+> **v0.3.1 erratum (current release):** The initial `v0.3.0` tag/release had a line-ending normalization defect in Git objects for 216 CRLF text files (Git `core.autocrlf` normalized them to LF before the `.gitattributes` byte-preservation rule took effect), so `PUBLIC_SHA256SUMS.txt` did not validate for those files when checked out from the `v0.3.0` tag. `v0.3.1` is the corrected release: all public files are stored byte-exact in Git, the release archive is regenerated from tag `v0.3.1`, and per-file checksums validate. `v0.3.0` tag/release are kept for audit history and marked superseded; do not use `v0.3.0` for new deployments. Docker Hub `v0.3.1` and `latest` point to the corrected release image; the old `v0.3.0` image tag remains for history only.
 **Scope:** single-host Docker multi-container reference runtime. **Not real multi-host. Not 24-hour soak. Not production-security-certified. P3 overall remains BLOCKED.**
 
-## Published artifacts (v0.3.0)
+## Published artifacts (v0.3.1)
 
 - **GitHub repository:** <https://github.com/evangel2022/E-AI-Robot-Ultra-large-scale-multi-agent-swarm> (public)
-- **GitHub Release:** <https://github.com/evangel2022/E-AI-Robot-Ultra-large-scale-multi-agent-swarm/releases/tag/v0.3.0> — assets: `ultra-large-scale-multi-agent-swarm-v0.3.0.tar.gz` and `SHA256SUMS`
+- **GitHub Release:** <https://github.com/evangel2022/E-AI-Robot-Ultra-large-scale-multi-agent-swarm/releases/tag/v0.3.1> — assets: `ultra-large-scale-multi-agent-swarm-v0.3.1.tar.gz` and `SHA256SUMS`
 - **Docker Hub runtime image:** <https://hub.docker.com/r/ninjaclan/ultra-large-scale-multi-agent-swarm>
-  - tags `v0.3.0` and `latest` (same digest); built from the RC.2 source tree via `Dockerfile.fast` (image label `0.3.0-docker-rc.2`)
-  - `docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.0`
+  - tags `v0.3.1` and `latest` (same digest); built from the RC.2 source tree via `Dockerfile.fast` (image label `0.3.0-docker-rc.2`)
+  - `docker pull ninjaclan/ultra-large-scale-multi-agent-swarm:v0.3.1`
   - Full-stack deployment: pull the runtime image, build the PostgreSQL/NATS helper images from this repository once, then deploy with the published image as described in README §3.11 / `docs/01-DEPLOYMENT.md`.
-- **Version mapping:** formal release/tag `v0.3.0` = source/runtime RC.2 (`VERSION` = `0.3.0-docker-rc.2`, image label `0.3.0-docker-rc.2`). RC.2 evidence/testing below was executed on `p3docker-rc2-20261220-223800` before this formal release; no test result was re-generated for the tag.
+- **Version mapping:** formal release/tag `v0.3.1` = source/runtime RC.2 (`VERSION` = `0.3.0-docker-rc.2`, image label `0.3.0-docker-rc.2`). RC.2 evidence/testing below was executed on `p3docker-rc2-20261220-223800` before this formal release; no test result was re-generated for the tag.
 
 ---
 ## Highlights
